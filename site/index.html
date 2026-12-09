@@ -605,7 +605,9 @@
     const allSeen = G.missions.filter(m => m.type !== "story" && !cutOf.has(m.id) && m.type === "encounter"), seenOnly = allSeen.filter(m => !hidden(m));
     cut += allPickups.length - pickups.length + allSeen.length - seenOnly.length;
     // a deadline at or before your progress has passed (the story mission has started, or finished)
-    const pp = limit() < 99 ? progressPos() : -1, passed = k => storyPos.get(k.split("|")[0]) <= pp;
+    // with no mission chosen you're somewhere in the chapter, so it has begun: its first mission has started
+    const pp = limit() < 99 ? progressPos() : -1, passed = k => { const [mid, at] = k.split("|"), p = storyPos.get(mid);
+      return p <= pp || (limit() < 99 && !limitMission() && at === "start" && p === pp + 1); };
     const groups = ks => { let h = "", lastCh = null; for (const k of ks) {
       const [mid, at] = k.split("|"), t = M.get(mid);
       if (t.chapter !== lastCh) { h += `<div class="bandlabel">${esc(hidden(t) ? chapShort(t.chapter) : chapName(t.chapter))}</div>`; lastCh = t.chapter; }

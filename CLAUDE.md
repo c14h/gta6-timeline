@@ -51,22 +51,27 @@ npm run dev     # build + serve site/ locally
 
 - Views are hash-routed: `#mission/<id>`, `#unlock/<id>`, `#all`, `#missables`. No hash = the landing page
   (`showHome`, `body.is-home`): straight into the Prologue + Chapter 1 tree, with a button to Chapter 2 and later
-  (or a hidden-content note when "Up to" is Chapter 1 or earlier).
+  (or a hidden-content note when "Your progress" is Chapter 1 or earlier).
 - Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
   assumed story missions are folded. Each side entry is placed in a branch lane next to the requirement
   that comes latest in the story (see `anchorOf`). Chapter-start entries get their own row at the top of their chapter.
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
-- A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Up to"
-  (chapter `#spoil` + optional story mission `#spoilm`) and the "Time sensitive" switch (`#ts`), which toggles
+- A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Your progress"
+  (chapter `#spoil` + optional last story mission played `#spoilm`) and the "Time sensitive" switch (`#ts`), which toggles
   the `#missables` view. The Full tree switch (`#all`, toggles the `#all` view) and the Legend popup sit at the top right of the content, below the bar.
-  The "Up to" choice lives only in the bar (no second copy on the landing page).
-- "Up to" (stored in localStorage, default Chapter 1, all missions) is one global setting. `hidden()` leaves out
-  later chapters, and within the chosen chapter anything past the chosen mission (a side entry counts from the
-  story mission that last gates it, `anchorOf`). Every view leaves hidden content out rather than blurring it,
-  and `hiddenNote` says how much was left out. Paths to hidden targets show a "further into the story" message
-  with a button to raise the setting.
-- With a mission chosen in "Up to", the tree ends with "Expand N more missions", a temporary peek at the rest of
-  the chapter (`peek`) that doesn't change the saved setting.
+  The "Your progress" choice lives only in the bar (no second copy on the landing page).
+- "Your progress" (stored in localStorage; new visitors get Chapter 1, mission #4) is one global setting.
+  `hidden()` = a later chapter: left out of every view, and `hiddenNote` says how much. `blurred()` = in the chosen
+  chapter but past the chosen mission (a side entry counts from the story mission that last gates it, `anchorOf`):
+  shown, with the name replaced and blurred. `masked()` = either, so its name is never shown (story missions keep
+  their number). Tapping a blurred card asks first, then reveals it (`revealed`, until reload). Paths to targets
+  in later chapters show a "further into the story" message with a button to raise the setting.
+- With blurred missions, the tree ends with "Unblur the rest of Chapter N", a temporary peek (`peek`) that doesn't
+  change the saved setting.
+- Time sensitive follows the setting too: deadlines at or before your progress (`progressPos()`) fold into an
+  "Already gone at your progress" section at the end.
+- First visit (no `seenSpoilerNote` in localStorage): a spoiler notice over a blurred page explains "Your progress".
+  "Set my progress" closes it and highlights the controls; "Start there" just closes it.
 - Path views (`#mission/…`, `#unlock/…`) show "✕ Clear selection" at the top left of the content. It goes back to the
   view they were opened from (`backHash`: the tree, full tree or missables). Clearing the search box does the same.
 - Contributing goes through one dialog (`openContribute`): "Report a mistake" (the correction issue form, pre-filled

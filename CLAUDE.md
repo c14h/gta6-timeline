@@ -53,7 +53,8 @@ npm run dev     # build + serve site/ locally
   (`showHome`, `body.is-home`): straight into the Prologue + Chapter 1 tree, with a button to Chapter 2 and later
   (or a hidden-content note when "Your progress" is Chapter 1 or earlier).
 - Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
-  assumed story missions are folded. Each side entry is placed in a branch lane next to the requirement
+  assumed story missions are folded. Story missions in the same layer (none needs the others) sit in one dashed
+  "Any order" block, and lines between rows go to and from the block, one per pair. Each side entry is placed in a branch lane next to the requirement
   that comes latest in the story (see `anchorOf`). Chapter-start entries get their own row at the top of their chapter.
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
 - A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Your progress"

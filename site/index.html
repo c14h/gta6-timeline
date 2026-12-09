@@ -119,6 +119,11 @@
   .lane.single { grid-template-columns: minmax(0, 1fr); }
   .spine { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .lane:not(.single) .spine .node { width: 100%; min-width: 0; max-width: 300px; }
+  /* story missions with no order between them: one dashed block, so they don't read as a sequence */
+  .together { position: relative; width: 100%; max-width: 318px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 8px 8px; border: 1px dashed #2fe0d066; border-radius: 16px; background: linear-gradient(#2fe0d00a, #2fe0d00a), var(--bg); z-index: 1; }
+  .lane.single .together { max-width: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .together .tg { position: absolute; top: 6px; left: 12px; font-size: 11px; letter-spacing: .04em; color: var(--teal); }
+  .legend i.tg { width: 22px; height: 12px; border: 1px dashed #2fe0d0aa; border-radius: 4px; margin-right: 10px; }
   .branches { display: flex; flex-direction: column; gap: 8px; }
   .br { position: relative; }
   .br > .node { width: 100%; min-width: 0; max-width: none; padding: 7px 11px; }
@@ -228,6 +233,7 @@
           <span><i class="as"></i>assumed (story order or unconfirmed)</span>
           <span><i class="dp"></i>disputed (guides disagree)</span>
           <span><i class="it"></i>unlock (tool, app, feature)</span>
+          <span><i class="tg"></i>dashed box: play these in any order</span>
         </div>
       </details>
   </div>
@@ -494,7 +500,9 @@
       if (row.chapter !== lastCh) { html += `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`; lastCh = row.chapter; }
       const spine = row.collapsed
         ? `<button class="node collapsed" data-run="${k}" data-first="${row.ids[0]}" data-last="${row.ids.at(-1)}">⋯ ${row.ids.length} story missions in a row ⋯<div class="m">tap to expand</div></button>`
-        : row.ids.map(id => nodeHTML(id, target)).join("");
+        : row.ids.length > 1
+          ? `<div class="together" data-group title="None of these needs the others, so you can play them in any order"><div class="tg">Any order</div>${row.ids.map(id => nodeHTML(id, target)).join("")}</div>`
+          : row.ids.map(id => nodeHTML(id, target)).join("");
       const br = row.starts ? `<div class="startlabel">Available once ${esc(chapShort(row.chapter))} begins</div>${branchHTML(row.starts)}` : row.collapsed ? "" : row.ids.map(branchHTML).join("");
       html += `<div class="lane${lane ? "" : " single"}"><div class="spine">${spine}</div>${lane ? `<div class="branches">${br}</div>` : ""}</div>`;
       k++;
@@ -522,14 +530,18 @@
       const style = cls === "as" ? `stroke="#6d5f88" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : cls === "it" ? `stroke="#ffb347"` : `stroke="#2fe0d0"`;
       return `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke-width="2" ${style}/>`;
     };
-    const shown = new Set(view.flatMap(r => r.ids));
+    const shown = new Set(view.flatMap(r => r.ids)), grp = new Map();
+    tree.querySelectorAll("[data-group]").forEach(g => { const r = g.getBoundingClientRect(); g.querySelectorAll("[data-id]").forEach(el => grp.set(el.dataset.id, r)); });
     let p = "";
+    const drawn = new Map(), rank = { as: 0, dp: 1, ok: 2 }; // one line per pair of cards or blocks, the firmest link wins
     for (const e of G.edges) {
       if (!shown.has(e.from) || !shown.has(e.to)) continue;
-      const a = at(e.from, true), b = at(e.to, false);
-      if (a === b) continue; // inside a collapsed run
-      p += line(a, b, e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok");
+      const a = grp.get(e.from) || at(e.from, true), b = grp.get(e.to) || at(e.to, false);
+      if (!a || !b || a === b) continue; // inside a collapsed run or a block
+      const cls = e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok", d = drawn.get(a)?.get(b);
+      if (d === undefined || rank[cls] > rank[d]) (drawn.get(a) || drawn.set(a, new Map()).get(a)).set(b, cls);
     }
+    for (const [a, m] of drawn) for (const [b, cls] of m) p += line(a, b, cls);
     // side entries: connect each card to what it hangs off (a story mission, the chapter start or a parent side entry)
     const styleOf = (from, to) => { const e = G.edges.find(x => x.from === from && x.to === to); return !e ? "as" : e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok"; };
     const spineNode = tree.querySelector(".spine .node:not(.collapsed)"), spineX = spineNode ? spineNode.getBoundingClientRect().left + spineNode.getBoundingClientRect().width / 2 - box.left : null;

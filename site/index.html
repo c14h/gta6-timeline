@@ -41,6 +41,8 @@
   .switch.teal input:checked + .sw { background: #2fe0d026; border-color: var(--teal); }
   .switch.teal input:checked + .sw::after { background: var(--teal); }
   .tools .legend { left: auto; right: 0; }
+  .tools .clearsel { margin-right: auto; border-color: var(--pink); }
+  .tools .clearsel[hidden] { display: none; }
   @media (max-width: 720px) {
     .barin { padding: 8px 14px 7px; gap: 7px 8px; }
     .logo { font-size: 17px; }
@@ -200,6 +202,7 @@
 </header>
 <main>
   <div class="tools">
+    <button class="btn clearsel" data-back hidden>✕ Clear selection</button>
       <label class="switch teal" title="Every chapter up to your setting, not just the Prologue and Chapter 1"><input type="checkbox" id="all"><span class="sw" aria-hidden="true"></span>Full tree</label>
       <details class="key">
         <summary class="btn" aria-label="What the colours, lines and symbols mean">Legend</summary>
@@ -474,7 +477,8 @@
     tree.querySelectorAll("[data-run]").forEach(b => b.onclick = () => { const ch = view.children; view = view.flatMap((r, i) => i === +b.dataset.run ? r.ids.map(id => ({ chapter: r.chapter, ids: [id] })) : [r]); view.children = ch; window.__last = [view, { target, items }]; render(view, { target, items }); });
     tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
     tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
-    requestAnimationFrame(() => drawEdges(view, target, items));
+    const svg = tree.querySelector("svg.edges"); // skip if another view replaced this tree before the next frame
+    requestAnimationFrame(() => { if (svg.isConnected) drawEdges(view, target, items); });
   }
 
   function drawEdges(view, target, items) {
@@ -526,6 +530,10 @@
   addEventListener("resize", () => { if (window.__last) render(...window.__last); });
 
   // ---- views ----
+  // a path view ("Show path here", a search hit) can always be left with "Clear selection": back to the view you came from
+  let backHash = /^#(mission|unlock)\//.test(location.hash) ? "" : location.hash; // the view the page opened on
+  const isPath = h => /^#(mission|unlock)\//.test(h);
+  const goBack = () => { q.value = ""; location.hash = backHash; };
   function showPath(missionId, item) {
     const target = missionId, anc = ancestors(target);
     if (hidden(M.get(target))) {
@@ -703,6 +711,7 @@
     close();
     document.body.classList.toggle("is-home", !location.hash.slice(1));
     const [kind, id] = location.hash.slice(1).split("/");
+    document.querySelector(".tools .clearsel").hidden = !isPath(location.hash);
     ts.checked = kind === "missables";
     full.checked = kind === "all";
     if (kind === "unlock" && I.has(id)) { const by = unlockedBy.get(id) || []; q.value = I.get(id).name; return showPath(by[0], id); }
@@ -712,7 +721,10 @@
     document.body.classList.add("is-home"); q.value = "";
     showHome();
   }
-  addEventListener("hashchange", () => { peek = false; route(); });
+  addEventListener("hashchange", () => { peek = false; if (!isPath(location.hash)) backHash = location.hash; route(); });
+  document.querySelector(".tools .clearsel").onclick = goBack;
+  // emptying the search box on a path view (it holds the mission's name) also goes back
+  q.addEventListener("input", () => { if (!q.value && isPath(location.hash)) goBack(); });
   document.getElementById("tree").addEventListener("click", ev => { const b = ev.target.closest("[data-peek]"); if (b) { peek = b.dataset.peek === "1"; route(); } });
   route();
 })();

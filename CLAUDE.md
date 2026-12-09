@@ -67,6 +67,8 @@ npm run dev     # build + serve site/ locally
   with a button to raise the setting.
 - With a mission chosen in "Up to", the tree ends with "Expand N more missions", a temporary peek at the rest of
   the chapter (`peek`) that doesn't change the saved setting.
+- Path views (`#mission/…`, `#unlock/…`) show "✕ Clear selection" at the top left of the content. It goes back to the
+  view they were opened from (`backHash`: the tree, full tree or missables). Clearing the search box does the same.
 - Contributing goes through one dialog (`openContribute`): "Report a mistake" (the correction issue form, pre-filled
   via `template=…&mission=…`) and "Edit it yourself" (GitHub's web editor for the entry's file). It always says a free
   GitHub account is needed and the username is public. The drawer's "Suggest edit" offers both; the sticky bar at the

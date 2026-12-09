@@ -58,7 +58,7 @@ npm run dev     # build + serve site/ locally
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
 - A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Your progress"
   (chapter `#spoil` + optional last story mission played `#spoilm`) and the "Time sensitive" switch (`#ts`), which toggles
-  the `#missables` view. The Full tree switch (`#all`, toggles the `#all` view) and the Legend popup sit at the top right of the content, below the bar.
+  the `#missables` view. The Full tree switch (`#fulltree`, toggles the `#all` view; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.
   The "Your progress" choice lives only in the bar (no second copy on the landing page).
 - "Your progress" (stored in localStorage; new visitors get Chapter 1, mission #4) is one global setting.
   `hidden()` = a later chapter: left out of every view, and `hiddenNote` says how much. `blurred()` = in the chosen

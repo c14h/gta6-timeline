@@ -214,7 +214,7 @@
 <main>
   <div class="tools">
     <button class="btn clearsel" data-back hidden>✕ Clear selection</button>
-      <label class="switch teal" title="Every chapter up to your setting, not just the Prologue and Chapter 1"><input type="checkbox" id="all"><span class="sw" aria-hidden="true"></span>Full tree</label>
+      <label class="switch teal" title="Every chapter up to your setting, not just the Prologue and Chapter 1"><input type="checkbox" id="fulltree"><span class="sw" aria-hidden="true"></span>Full tree</label>
       <details class="key">
         <summary class="btn" aria-label="What the colours, lines and symbols mean">Legend</summary>
         <div class="legend" role="note">
@@ -371,7 +371,7 @@
 
   document.getElementById("expand").onclick = () => { location.hash = "all"; };
   // Full tree: every chapter up to "Your progress"; off goes back to the landing tree
-  const full = document.getElementById("all");
+  const full = document.getElementById("fulltree"); // not id="all": the #all address would scroll to it
   full.onchange = () => { q.value = ""; location.hash = full.checked ? "all" : ""; };
   // Time sensitive: switches to the "Before it's gone" list and back to the tree
   const ts = document.getElementById("ts");
@@ -755,7 +755,8 @@
     document.body.classList.add("is-home"); q.value = "";
     showHome();
   }
-  addEventListener("hashchange", () => { peek = false; if (!isPath(location.hash)) backHash = location.hash; route(); });
+  // a new view starts at the top (reveals and the unblur button re-render in place instead)
+  addEventListener("hashchange", () => { peek = false; if (!isPath(location.hash)) backHash = location.hash; route(); window.scrollTo({ top: 0 }); });
   document.querySelector(".tools .clearsel").onclick = goBack;
   // emptying the search box on a path view (it holds the mission's name) also goes back
   q.addEventListener("input", () => { if (!q.value && isPath(location.hash)) goBack(); });

@@ -55,7 +55,7 @@
     .switch { margin-left: 2px; gap: 6px; font-size: 12px; }
   }
   @media (max-width: 420px) { .lim { display: none; } }
-  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 32px; }
   .search { position: relative; }
   .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
   .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #ff4fa333; }
@@ -150,7 +150,11 @@
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .actions a { text-decoration: none; }
   .linkbtn { background: none; border: 0; color: var(--teal); font: inherit; padding: 0; cursor: pointer; text-decoration: underline; }
-  footer { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
+  footer { max-width: 980px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+  footer .fl { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0; }
+  footer .fl + .fl { margin-top: 4px; }
+  footer .fl > span + span::before { content: "·"; margin: 0 8px; opacity: .6; }
+  @media (max-width: 640px) { footer .fl > span { flex-basis: 100%; } footer .fl > span + span::before { display: none; } }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   footer a { color: var(--muted); }
 
@@ -281,10 +285,11 @@
 
   // ---- header ----
   const nStatus = st => G.edges.filter(e => e.status === st).length;
+  const fline = parts => `<div class="fl">${parts.map(x => `<span>${x}</span>`).join("")}</div>`;
   document.getElementById("foot").innerHTML =
-    `${G.missions.filter(m => m.type === "story").length} story missions · ${G.missions.filter(m => m.type !== "story").length} side missions &amp; encounters · ${G.items.length} unlocks · ` +
-    `${nStatus("confirmed")} confirmed / ${nStatus("assumed")} assumed${nStatus("disputed") ? ` / ${nStatus("disputed")} disputed` : ""} links (<a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">help confirm them</a>).<br>` +
-    `Community project, not affiliated with Rockstar Games. Data updated ${new Date(G.generated).toLocaleDateString()}. <a href="https://github.com/${REPO}">Source &amp; contributions on GitHub</a>. Anonymous visit counts via Cloudflare Web Analytics, no cookies.`;
+    fline([`${G.missions.filter(m => m.type === "story").length} story missions · ${G.missions.filter(m => m.type !== "story").length} side entries · ${G.items.length} unlocks`,
+      `${nStatus("confirmed")} of ${G.edges.length} links confirmed (<a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">help check the rest</a>)`]) +
+    fline(["Fan-made, not affiliated with Rockstar Games", `Updated ${new Date(G.generated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })} · <a href="https://github.com/${REPO}">Source on GitHub</a>`, "No cookies, anonymous visit counts via Cloudflare"]);
 
   // ---- spoiler limit ----
   const spoil = document.getElementById("spoil");

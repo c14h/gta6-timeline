@@ -278,7 +278,7 @@
   document.getElementById("foot").innerHTML =
     `${G.missions.filter(m => m.type === "story").length} story missions · ${G.missions.filter(m => m.type !== "story").length} side missions &amp; encounters · ${G.items.length} unlocks · ` +
     `${nStatus("confirmed")} confirmed / ${nStatus("assumed")} assumed${nStatus("disputed") ? ` / ${nStatus("disputed")} disputed` : ""} links (<a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">help confirm them</a>).<br>` +
-    `Community project, not affiliated with Rockstar Games. Data updated ${new Date(G.generated).toLocaleDateString()}. <a href="https://github.com/${REPO}">Source &amp; contributions on GitHub</a>.`;
+    `Community project, not affiliated with Rockstar Games. Data updated ${new Date(G.generated).toLocaleDateString()}. <a href="https://github.com/${REPO}">Source &amp; contributions on GitHub</a>. Anonymous visit counts via Cloudflare Web Analytics, no cookies.`;
 
   // ---- spoiler limit ----
   const spoil = document.getElementById("spoil");
@@ -774,6 +774,15 @@
     note.hidden = false; note.querySelector("[data-setup]").focus();
   }
 })();
+</script>
+<!-- Cloudflare Web Analytics (cookieless). Only on the published site, so local previews don't count as visits. -->
+<script>
+  if (location.protocol === "https:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    const s = document.createElement("script");
+    s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", '{"token": "8721d5edb9e4488a9d28260077f9939c"}');
+    document.body.appendChild(s);
+  }
 </script>
 </body>
 </html>

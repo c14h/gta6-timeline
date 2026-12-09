@@ -3,5 +3,10 @@ title: Here, Kitty Kitty
 type: story
 objectives:
   - Speak with Tyrone
+requires:
+  - mission: dubious-provenance
+    source: https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/
+    note: Needs Dubious Provenance Part 1. Jason. PowerPyx has no separate Tyrone mission.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/

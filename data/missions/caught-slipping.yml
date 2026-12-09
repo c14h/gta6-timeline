@@ -1,5 +1,12 @@
 id: caught-slipping
 title: Caught Slipping
 type: story
+requires:
+  - mission: boobie-time
+    source: https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/
+    note: Starts on returning to the Bayside apartment. VGC's Caught Slipping page says the same.
+  - mission: first-impressions
+    source: https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/

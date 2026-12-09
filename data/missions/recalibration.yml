@@ -3,5 +3,10 @@ title: Recalibration
 type: story
 objectives:
   - Talk to Lucia
+requires:
+  - mission: don-gone
+    source: https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/
+    note: Lucia phones during or after Don Gone and Donnie's Lost Drugs; see notes.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/

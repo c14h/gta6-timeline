@@ -1,5 +1,10 @@
 id: tie-up-loose-ends
 title: Tie Up Loose Ends
 type: story
+requires:
+  - mission: vcia-takedown
+    source: https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/
+    note: Wait step for Valentina's message.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/

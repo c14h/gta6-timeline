@@ -3,8 +3,31 @@ title: Slam Dunk
 type: story
 objectives:
   - Find Painkillers
+requires:
+  - mission: painkiller-supplier
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: Also needs every earlier Chapter 2 main task done (the page doesn't name them) and two calls from Dunk.
+  - mission: ambulance-chaser
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: take-care-of-jason
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: new-look
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: how-do-i-look
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: daily-driver
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: behind-on-payments
+    source: https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
 notes: Search the airstrip for Dr. Bill before you leave with the painkillers for some extra cash (KeenGamer, FandomWire).
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
   - https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/
+  - https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/

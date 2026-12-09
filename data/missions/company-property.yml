@@ -3,5 +3,10 @@ title: Company Property
 type: story
 objectives:
   - Meet Brian
+requires:
+  - mission: security-expert
+    source: https://www.powerpyx.com/gta-6-company-property-walkthrough/
+    note: How it goes sets how many explosives Hidden Charges has.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-company-property-walkthrough/

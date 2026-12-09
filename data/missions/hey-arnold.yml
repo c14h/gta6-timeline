@@ -3,5 +3,10 @@ title: Hey Arnold!
 type: story
 objectives:
   - Meet Brian
+requires:
+  - mission: pipework
+    source: https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/
+    note: Brian phones a few minutes after Pipework.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/

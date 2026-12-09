@@ -1,5 +1,10 @@
 id: painkiller-supplier
 title: Painkiller Supplier
 type: story
+requires:
+  - mission: girls-trip
+    source: https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/
+    note: "A waiting task: Dunk's first call renames it 'Dunk Will Be in Touch', and his second call opens Slam Dunk. Doing other main tasks (Pick Up A Gun, Moses, New Look, How Do I Look?, Ambulance Chaser) helps bring the first call."
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/

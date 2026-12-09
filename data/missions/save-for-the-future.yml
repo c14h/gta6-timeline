@@ -1,7 +1,12 @@
 id: save-for-the-future
 title: Save for the Future
 type: story
+requires:
+  - mission: buck-me
+    source: https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/
+    note: Story-long savings chain; page says it isn't needed for story progress.
 unlocks:
   - buckme-perks
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-save-for-the-future-walkthrough/

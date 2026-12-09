@@ -3,5 +3,10 @@ title: Cooties
 type: story
 objectives:
   - Shoot the Music Video
+requires:
+  - mission: ride-or-die
+    source: https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/
+    note: Dre'Quan calls a couple of in-game days after Ride or Die.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/

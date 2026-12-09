@@ -3,5 +3,10 @@ title: Tourist Trap
 type: story
 objectives:
   - Take Up Mattia's Offer
+requires:
+  - mission: recalibration
+    source: https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/
+    note: Begins right after Recalibration; point of no return for Chapter 1.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/

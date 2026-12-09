@@ -1,5 +1,10 @@
 id: send-more-money-to-lorena
 title: Send More Money to Lorena
 type: story
+requires:
+  - mission: send-money-to-lorena
+    source: https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/
+    note: A few in-game days later, when Lorena sends a photo.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/

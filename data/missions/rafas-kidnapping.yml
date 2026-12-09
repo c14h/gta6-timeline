@@ -1,5 +1,10 @@
 id: rafas-kidnapping
 title: Rafa's Kidnapping
 type: story
+requires:
+  - mission: adventures-in-babysitting
+    source: https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/
+    note: Wait step; page text says Andrés calls once Jason's other missions (incl. Watch It, Fresh Evidence) are done, then Child's Play is marked.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/

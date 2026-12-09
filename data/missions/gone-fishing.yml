@@ -1,5 +1,10 @@
 id: gone-fishing
 title: Gone Fishing
 type: story
+requires:
+  - mission: prologue
+    source: https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/
+    note: Follows straight on from the Prologue.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/

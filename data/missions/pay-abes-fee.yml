@@ -1,7 +1,12 @@
 id: pay-abes-fee
 title: Pay Abe's Fee
 type: story
+requires:
+  - mission: party-hard
+    source: https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/
+    note: Text from the law group right after Party Hard; pay $75,000 in BuckMe.
 notes: "The first of Abe's two fees, $75,000. Chapter 5 asks for $150,000 more (Magic Game World)."
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.magicgameworld.com/gta-6-pay-abes-fee-guide/
+  - https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/

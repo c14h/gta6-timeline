@@ -3,7 +3,12 @@ title: Daily Driver
 type: story
 objectives:
   - Steal the Crawler for Moses
+requires:
+  - mission: moses
+    source: https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/
+    note: Moses texts you a photo of the car shortly after Moses.
 unlocks:
   - vice-city-real-estate-app
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/

@@ -3,5 +3,12 @@ title: Sinfrontera National Bank
 type: story
 objectives:
   - Scope Out the Bank
+requires:
+  - mission: credit-check
+    source: https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/
+    note: Requirement line names Credit Check; the Raul's Next Job page says that task's call is what hands you this mission.
+  - mission: rauls-next-job
+    source: https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/

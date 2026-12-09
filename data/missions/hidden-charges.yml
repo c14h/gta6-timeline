@@ -4,5 +4,12 @@ type: story
 objectives:
   - Meet at the Planning Room
   - Prepping the Explosives
+requires:
+  - mission: company-property
+    source: https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/
+    note: On the map after Company Property, but Karim only calls once most other main missions (including Cooties) are done.
+  - mission: cooties
+    source: https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/

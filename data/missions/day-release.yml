@@ -3,7 +3,12 @@ title: Day Release
 type: story
 objectives:
   - Meet Mattia & Kat
+requires:
+  - mission: down-to-earth
+    source: https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/
+    note: Starts by phone call after Down to Earth.
 unlocks:
   - lucia-sunglasses
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/

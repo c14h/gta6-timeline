@@ -3,5 +3,10 @@ title: Party Hard
 type: story
 objectives:
   - Work Personal Security
+requires:
+  - mission: lawyer-up
+    source: https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/
+    note: Parallel with Heavy Lifting.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/

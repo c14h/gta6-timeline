@@ -3,5 +3,10 @@ title: Coming Home
 type: story
 objectives:
   - Lucia's Release
+requires:
+  - mission: feng-shui
+    source: https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
+    note: Optional errands for Lucia can be done before it.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/

@@ -3,5 +3,11 @@ title: Cash Injections
 type: story
 objectives:
   - Hang Out With Nate
+requires:
+  - mission: amateur-hour
+    source: https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/
+  - mission: call-nate
+    source: https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/

@@ -3,5 +3,10 @@ title: Gear Up
 type: story
 objectives:
   - Pick Up Another Gun
+requires:
+  - mission: gone-fishing
+    source: https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/
+    note: Only Gone Fishing; opens alongside the other three errands.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/

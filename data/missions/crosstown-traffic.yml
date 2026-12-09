@@ -4,5 +4,10 @@ type: story
 objectives:
   - Meet Raul (Lucia)
   - Meet Karim (Jason)
+requires:
+  - mission: car-service
+    source: https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/
+    note: Requirement line names only Car Service (not First Impressions).
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/

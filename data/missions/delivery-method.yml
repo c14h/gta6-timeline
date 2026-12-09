@@ -3,5 +3,9 @@ title: Delivery Method
 type: story
 objectives:
   - Help Andrea
+requires:
+  - mission: power-play
+    source: https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/

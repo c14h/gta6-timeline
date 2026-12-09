@@ -1,5 +1,9 @@
 id: pool-day
 title: Pool Day
 type: story
+requires:
+  - mission: another-life
+    source: https://www.powerpyx.com/gta-6-pool-day-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-pool-day-walkthrough/

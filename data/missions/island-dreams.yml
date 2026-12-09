@@ -3,5 +3,9 @@ title: Island Dreams
 type: story
 objectives:
   - Work for Kenton
+requires:
+  - mission: hey-arnold
+    source: https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/

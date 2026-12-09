@@ -3,5 +3,12 @@ title: Power Play
 type: story
 objectives:
   - Help Kordell's Crew
+requires:
+  - mission: childs-play
+    source: https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/
+    note: PowerPyx and VGC state Child's Play; Nate's call (Nate Will Be in Touch) starts it per PowerPyx's Nate Will Be in Touch page.
+  - mission: nate-will-be-in-touch
+    source: https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/

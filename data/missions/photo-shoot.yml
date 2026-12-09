@@ -3,5 +3,9 @@ title: Photo/Shoot
 type: story
 objectives:
   - Shoot a Promo
+requires:
+  - mission: party-hard
+    source: https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/

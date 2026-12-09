@@ -4,5 +4,13 @@ type: story
 objectives:
   - Start the Heist
   - Wait for Raul to get in Touch
+requires:
+  - mission: hidden-charges
+    source: https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/
+    note: Also needs all other Chapter 3 main missions (so Bricked Up and South Leonida Real Estate too). GameWith says the same. Leads into Ocean Beach (Chapter 4).
+  - mission: bricked-up
+    source: https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/

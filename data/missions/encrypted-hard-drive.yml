@@ -1,5 +1,10 @@
 id: encrypted-hard-drive
 title: Encrypted Hard Drive
 type: story
+requires:
+  - mission: dealers-choice
+    source: https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/
+    note: Triggers when Cal visits Bayside, some time after Dealer's Choice or Dubious Provenance; ends with Brian's call, which starts Meet the Heders. Jason only.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/

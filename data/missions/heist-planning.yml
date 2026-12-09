@@ -1,5 +1,10 @@
 id: heist-planning
 title: Heist Planning
 type: story
+requires:
+  - mission: security-expert
+    source: https://www.powerpyx.com/gta-6-heist-planning-walkthrough/
+    note: Umbrella entry over the six heist preps; auto-completes when The Cartel Heist starts.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-heist-planning-walkthrough/

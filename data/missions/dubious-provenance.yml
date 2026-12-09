@@ -3,5 +3,10 @@ title: Dubious Provenance
 type: story
 objectives:
   - Visit the Antique Store
+requires:
+  - mission: dealers-choice
+    source: https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/
+    note: Part 1 is required for the story; Parts 2-3 (via Halifax) are optional and expire at the end of Chapter 3.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/

@@ -3,5 +3,9 @@ title: Fully Catered
 type: story
 objectives:
   - Steal a Catering Truck
+requires:
+  - mission: power-play
+    source: https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/

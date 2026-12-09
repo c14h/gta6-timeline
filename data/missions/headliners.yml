@@ -3,5 +3,25 @@ title: Headliners
 type: story
 objectives:
   - Help With The Launch Party
+requires:
+  - mission: close-surveillance
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+    note: Page says all other Ch4 main missions before VCIA Takedown; listed here as the prep missions.
+  - mission: delivery-method
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+  - mission: team-building
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+  - mission: fully-catered
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+  - mission: company-cars
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: pay-abes-fee
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
+  - mission: photo-shoot
+    source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+    note: The guide says it also needs every other main task of the chapter before it.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/

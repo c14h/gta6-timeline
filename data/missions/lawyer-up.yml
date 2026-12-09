@@ -3,5 +3,10 @@ title: Lawyer Up
 type: story
 objectives:
   - Meet Abe Gonzalez
+requires:
+  - mission: pool-day
+    source: https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/
+    note: "Needs Pool Day, not Company Cars: the two run in parallel."
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/

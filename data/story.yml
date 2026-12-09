@@ -11,22 +11,22 @@ chapters:
     missions:
       - gone-fishing
       - gear-up
+      - just-a-scratch
+      - lab-fees
       - unwanted-attention
       - pipework
-      - lab-fees
-      - just-a-scratch
       - hey-arnold
       - island-dreams
       - feng-shui
       - coming-home
-      - clean-up-after-donnie
       - buck-me
+      - clean-up-after-donnie
       - down-to-earth
       - deposit-cash-into-buckme
       - save-for-the-future
-      - day-release
       - clear-skies
       - building-a-life
+      - day-release
       - swamped
       - don-gone
       - recalibration
@@ -59,7 +59,6 @@ chapters:
     missions:
       - welcome-to-vice-city
       - dealers-choice
-      - meet-the-heders
       - dubious-provenance
       - mami-knows-best
       - south-leonida-real-estate
@@ -67,6 +66,7 @@ chapters:
       - here-kitty-kitty
       - send-money-to-lorena
       - encrypted-hard-drive
+      - meet-the-heders
       - car-service
       - send-more-money-to-lorena
       - top-billing
@@ -85,8 +85,8 @@ chapters:
       - the-missing-link
       - safe-word
       - cooties
-      - bricked-up
       - hidden-charges
+      - bricked-up
       - the-cartel-heist
   - chapter: 4
     name: Vice City, Baby
@@ -96,31 +96,31 @@ chapters:
       - pool-day
       - company-cars
       - lawyer-up
+      - heavy-lifting
       - its-a-date
       - party-hard
-      - heavy-lifting
       - pay-abes-fee
       - photo-shoot
       - making-gainz
       - blood-sweat-and-gear
+      - too-much-baggage
       - watch-it
+      - amateur-hour
       - call-nate
       - cash-injections
-      - amateur-hour
       - dirty-work
       - nate-will-be-in-touch
-      - too-much-baggage
       - adventures-in-babysitting
-      - rafas-kidnapping
       - fresh-evidence
-      - power-play
+      - rafas-kidnapping
       - childs-play
-      - headliners
+      - power-play
       - close-surveillance
       - delivery-method
       - team-building
       - fully-catered
       - heist-plans-in-place
+      - headliners
       - vcia-takedown
       - tie-up-loose-ends
       - call-valentina-back

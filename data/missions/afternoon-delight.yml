@@ -3,5 +3,10 @@ title: Afternoon Delight
 type: story
 objectives:
   - Rob Vicki's Boss
+requires:
+  - mission: coffee-break
+    source: https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/
+    note: Also needs other pending main tasks cleared, then a call from Vicki while you're saving toward $15,000.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/

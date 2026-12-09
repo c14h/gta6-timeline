@@ -3,5 +3,10 @@ title: Ride or Die
 type: story
 objectives:
   - Meet Dre'Quan
+requires:
+  - mission: credit-check
+    source: https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/
+    note: Dre'Quan texts Jason about a day after Credit Check.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/

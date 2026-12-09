@@ -3,5 +3,10 @@ title: South Leonida Real Estate
 type: story
 objectives:
   - Meet Mia
+requires:
+  - mission: mami-knows-best
+    source: https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/
+    note: Shows up only many in-game days after Mami Knows Best (Mia contacts Lucia); Lucia only.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/

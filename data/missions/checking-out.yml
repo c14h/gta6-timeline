@@ -3,8 +3,15 @@ title: Checking Out
 type: story
 objectives:
   - Move to Vice City
+requires:
+  - mission: prepare-for-vice-city
+    source: https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/
+    note: Needs every Chapter 2 main task plus $15,000, then a call about Cal's article. gta.guide says it won't start without Prepare for Vice City.
+  - mission: afternoon-delight
+    source: https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/
 unlocks:
   - motel-bed-shotgun
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://beebom.com/gta-6-chapter-2-missables-items/
+  - https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/

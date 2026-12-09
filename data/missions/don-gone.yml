@@ -3,8 +3,13 @@ title: Don Gone
 type: story
 objectives:
   - Head to Donnie's Trailer
+requires:
+  - mission: swamped
+    source: https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/
+    note: Begins automatically right after Swamped.
 unlocks:
   - donnies-aviators
   - hl-38-revolver
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/

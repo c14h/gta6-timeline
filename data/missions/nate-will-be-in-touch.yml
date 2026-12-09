@@ -3,5 +3,10 @@ title: Nate Will Be in Touch
 type: story
 objectives:
   - Help Kordell's Crew
+requires:
+  - mission: dirty-work
+    source: https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/
+    note: Wait step; page also says Nate's call only comes after Child's Play, and it starts Power Play.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/

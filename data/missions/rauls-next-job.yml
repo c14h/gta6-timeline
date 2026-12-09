@@ -1,5 +1,10 @@
 id: rauls-next-job
 title: Raul's Next Job
 type: story
+requires:
+  - mission: credit-check
+    source: https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/
+    note: Wait for Raul's message (within about a day); completes when his call gives Sinfrontera National Bank.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/

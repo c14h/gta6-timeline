@@ -3,5 +3,10 @@ title: Sunset
 type: story
 objectives:
   - Stop by the Front Desk
+requires:
+  - mission: vcia-takedown
+    source: https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/
+    note: Point of no return.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/

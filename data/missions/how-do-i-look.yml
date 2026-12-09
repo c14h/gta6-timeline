@@ -1,5 +1,9 @@
 id: how-do-i-look
 title: How Do I Look?
 type: story
+requires:
+  - mission: girls-trip
+    source: https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/

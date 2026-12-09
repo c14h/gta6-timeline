@@ -3,5 +3,10 @@ title: Boobie Time
 type: story
 objectives:
   - Talk to Boobie
+requires:
+  - mission: dubious-provenance
+    source: https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/
+    note: Needs Dubious Provenance Part 1. Jason.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/

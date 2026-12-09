@@ -3,5 +3,10 @@ title: First Impressions
 type: story
 objectives:
   - Meeting with Raul
+requires:
+  - mission: car-service
+    source: https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/
+    note: Raul calls after Car Service.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/

@@ -3,5 +3,10 @@ title: Just a Scratch
 type: story
 objectives:
   - Fix Your Car
+requires:
+  - mission: gone-fishing
+    source: https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/
+    note: Only Gone Fishing; opens alongside the other three errands.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/

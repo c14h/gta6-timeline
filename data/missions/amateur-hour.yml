@@ -3,5 +3,9 @@ title: Amateur Hour
 type: story
 objectives:
   - Workout
+requires:
+  - mission: blood-sweat-and-gear
+    source: https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/

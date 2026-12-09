@@ -1,5 +1,10 @@
 id: prepare-for-vice-city
 title: Prepare for Vice City
 type: story
+requires:
+  - mission: coffee-break
+    source: https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/
+    note: "A savings goal: earn at least $15,000."
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/

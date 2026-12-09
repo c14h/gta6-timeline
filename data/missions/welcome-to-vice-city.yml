@@ -1,5 +1,10 @@
 id: welcome-to-vice-city
 title: Welcome to Vice City
 type: story
+requires:
+  - mission: checking-out
+    source: https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/
+    note: Starts automatically after Checking Out.
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/

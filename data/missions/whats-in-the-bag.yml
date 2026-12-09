@@ -1,5 +1,9 @@
 id: whats-in-the-bag
 title: What's in the Bag?
 type: story
+requires:
+  - mission: discharge-time
+    source: https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/

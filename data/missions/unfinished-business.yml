@@ -1,0 +1,12 @@
+id: unfinished-business
+title: Unfinished Business
+type: story
+giver: Giorgio
+requires:
+  - mission: honest-abe
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: Starts with Giorgio's message after the meeting with Abe. It has no map marker of its own (Gamertagmythras).
+sources:
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough

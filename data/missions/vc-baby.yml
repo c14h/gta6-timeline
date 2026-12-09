@@ -1,0 +1,23 @@
+id: vc-baby
+title: VC Baby
+type: story
+giver: Mattia
+objectives:
+  - Talk to Mattia
+requires:
+  - mission: taking-liberties
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: Taking Liberties opens this and Doggie Bag at the same time. games.gg says the two can be played in either order.
+start:
+  - do: Talk to Kat and Mattia on the outdoor sofas, then follow Mattia
+    where: Giorgio's penthouse
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+conditions:
+  characters:
+    - Jason
+notes: You choose whether to help Mattia, and refusing ends the mission early. Guides disagree on whether helping changes a scene in the credits.
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough

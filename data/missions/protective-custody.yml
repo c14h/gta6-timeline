@@ -1,0 +1,25 @@
+id: protective-custody
+title: Protective Custody
+type: story
+giver: Abe Gonzalez
+objectives:
+  - Meet with Abe
+requires:
+  - mission: pay-abes-second-fee
+    source: https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+start:
+  - do: Follow Meet with Abe and choose Proceed. Postpone lets you keep playing first
+    where: Abe's office, Downtown Vice City
+    source: https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+    note: games.gg, Vice and FandomWire start it at Abe's office, FinalBoss at the penthouse.
+conditions:
+  characters:
+    - Jason
+    - Lucia
+notes: "Point of no return: once you proceed, this and The End of the Road play back to back (games.gg, PowerPyx). Save first, and games.gg suggests moving spare cash into Family Savings, since cash can be lost when the finale starts. It includes a decision that affects the ending (VGC)."
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://www.powerpyx.com/?p=370021
+  - https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/

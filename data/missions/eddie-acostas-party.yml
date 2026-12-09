@@ -16,10 +16,9 @@ start:
     where: Heathcliff Heights, Catalan Island
     source: https://etalongame.com/en/gta-6-walkthrough/
 cutoff:
-  - mission: starting-from-zero
-    at: finish
+  - chapter: 5
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom says it's missable once Chapter 4 ends. Starting from Zero is the last Chapter 4 mission in our data.
+    note: Beebom says it's missable once Chapter 4 ends.
   - never: true
     status: disputed
     source: https://allthings.how/gta-6-optional-missions/

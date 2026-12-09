@@ -1,0 +1,18 @@
+id: taking-liberties
+title: Taking Liberties
+type: story
+giver: Giorgio
+requires:
+  - mission: bird-in-the-hand
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+start:
+  - do: Go back to Giorgio's penthouse and meet him
+    where: Giorgio's penthouse
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: FinalBoss says the lounge, Gamertagmythras the spa on the gym floor.
+notes: Giorgio offers a presidential pardon (games.gg).
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough

@@ -15,10 +15,9 @@ start:
     where: Canal docks near the Y Hotel, Washington Beach
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
 cutoff:
-  - mission: starting-from-zero
-    at: finish
+  - chapter: 5
     source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-    note: games.gg says Chapter 4 only, and Timesaver repeats it. Starting from Zero is the last Chapter 4 mission in our data.
+    note: games.gg says Chapter 4 only, and Timesaver repeats it.
   - never: true
     status: disputed
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/

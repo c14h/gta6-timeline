@@ -1,0 +1,22 @@
+id: doggie-bag
+title: Doggie Bag
+type: story
+giver: Vinny
+objectives:
+  - Meet Vinny
+requires:
+  - mission: taking-liberties
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: Opens alongside VC Baby. games.gg says the order of the two may be reversed.
+start:
+  - do: Talk to Vinny, then meet him at the cruise terminal to get Rocco off the ship
+    where: Giorgio's penthouse, then the cruise terminal
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+conditions:
+  characters:
+    - Lucia
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough

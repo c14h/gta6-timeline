@@ -1,0 +1,19 @@
+id: pay-abes-second-fee
+title: Pay Abe's Fee
+aka:
+  - Pay Abe's Fee (Chapter 5)
+type: story
+giver: Abe Gonzalez
+requires:
+  - mission: honest-abe
+    source: https://www.magicgameworld.com/gta-6-pay-abes-fee-guide/
+    note: The meeting with Abe sets the fee.
+start:
+  - do: Answer the BuckMe payment request and send $150,000 to Abe's firm, from anywhere
+    source: https://www.vice.com/en/article/gta-6-chapter-5-mission-list/
+notes: "The second of Abe's two fees: Chapter 4 asks for $75,000, this one for $150,000 (Magic Game World). Paying it opens Protective Custody."
+sources:
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://www.vice.com/en/article/gta-6-chapter-5-mission-list/
+  - https://www.magicgameworld.com/gta-6-pay-abes-fee-guide/

@@ -1,0 +1,18 @@
+id: honest-abe
+title: Honest Abe
+type: story
+giver: Abe Gonzalez
+objectives:
+  - Negotiate a Deal with Abe
+requires:
+  - mission: operation-savage-glory
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+start:
+  - do: Leave Giorgio's penthouse, then go to Abe's office for a short scene
+    where: Abe's office, Downtown Vice City
+    source: https://www.vice.com/en/article/gta-6-chapter-5-mission-list/
+notes: A story task rather than a full mission, which is why guides count 7 or 10 Chapter 5 missions.
+sources:
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://www.vice.com/en/article/gta-6-chapter-5-mission-list/

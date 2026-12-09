@@ -1,0 +1,17 @@
+id: the-end-of-the-road
+title: The End of the Road
+type: story
+requires:
+  - mission: protective-custody
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: Starts straight after Protective Custody.
+conditions:
+  characters:
+    - Jason
+    - Lucia
+unlocks:
+  - trophy-you-gotta-know-when-to-get-off
+notes: The final mission. It starts in Giorgio's penthouse and ends at a roadblock on the way to Flemming Key.
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough

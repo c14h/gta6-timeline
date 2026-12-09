@@ -23,10 +23,9 @@ conditions:
     - Jason
     - Lucia
 cutoff:
-  - mission: starting-from-zero
-    at: finish
+  - chapter: 5
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom says the vaults are missable after Chapter 4. Starting from Zero is the last Chapter 4 mission in our data.
+    note: Beebom says the vaults are missable after Chapter 4.
   - never: true
     status: disputed
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/

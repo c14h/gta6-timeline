@@ -21,10 +21,9 @@ conditions:
 unlocks:
   - pete-hangar-kz-59
 cutoff:
-  mission: starting-from-zero
-  at: finish
+  chapter: 5
   source: https://beebom.com/gta-6-chapter-4-missables-items/
-  note: Beebom says it's missable once Chapter 4 ends. ConquestCapped says Pete's strand isn't missable, and AllThingsHow still lists later Pete jobs as optional in Chapter 5. Starting from Zero is the last Chapter 4 mission in our data.
+  note: Beebom says it's missable once Chapter 4 ends. ConquestCapped says Pete's strand isn't missable, and AllThingsHow still lists later Pete jobs as optional in Chapter 5.
 notes: First of Pete's five missions. Pays $12,000 through BuckMe. The hangar has a KZ-59 in the back room and a safe (code 3718); both can only be taken during the mission. Guides disagree on whether it ends at Wild Hog Airfield or back at Sundown.
 sources:
   - https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/

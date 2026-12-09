@@ -1,0 +1,18 @@
+id: operation-savage-glory
+title: Operation Savage Glory
+type: story
+requires:
+  - mission: vc-baby
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+    note: FinalBoss says to finish both VC Baby and Doggie Bag before the shipment briefing.
+  - mission: doggie-bag
+    source: https://finalboss.io/gta-6-chapter-5-walkthrough
+unlocks:
+  - pegassi-residences-garage
+  - trophy-snow-storm
+notes: "Free roam opens again afterwards (games.gg). Gamertagmythras says it also unlocks a second garage, on NE 15th Street (one source so far). One guide gives a $50,000 payout that others don't confirm."
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/
+  - https://finalboss.io/gta-6-chapter-5-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/gta-6-chapter-5-mission-list/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough

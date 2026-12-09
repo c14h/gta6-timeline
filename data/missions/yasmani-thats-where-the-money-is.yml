@@ -27,10 +27,9 @@ cutoff:
     at: start
     source: https://gamertagmythras.com/blog/gta-6/gta-6-chapter-4-walkthrough
     note: Gamertagmythras says to do it before Sunset.
-  - mission: starting-from-zero
-    at: finish
+  - chapter: 5
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom says the vault jobs are missable after Chapter 4. Starting from Zero is the last Chapter 4 mission in our data.
+    note: Beebom says the vault jobs are missable after Chapter 4.
   - never: true
     status: disputed
     source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/

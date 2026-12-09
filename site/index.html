@@ -589,7 +589,7 @@
   }
   function showAll() {
     const ids = G.missions.filter(m => !hidden(m)).map(m => m.id), cut = G.missions.length - ids.length;
-    document.getElementById("summary").innerHTML = `<div class="summary"><h2>Full tree${limit() < 99 ? ` up to ${esc(limitLabel(limit()))}` : ""}</h2><p>Every mission and how it connects. Long stretches of assumed story order are folded; tap them to expand.</p></div>`;
+    document.getElementById("summary").innerHTML = `<div class="summary"><h2>Full tree: ${esc(limit() === 99 ? "every chapter" : limit() === 0 ? "Prologue" : limit() === 1 ? "Prologue and Chapter 1" : `Prologue to Chapter ${limit()}`)}</h2><p>Every mission and how it connects. Long stretches of assumed story order are folded; tap them to expand.</p></div>`;
     const view = buildView(ids, { collapse: true });
     window.__last = [view, { items: [] }];
     render(view, { items: [] });

@@ -1,14 +1,23 @@
 id: its-a-date
 title: It's a Date!
-type: story
+type: side
 requires:
   - mission: heavy-lifting
     source: https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
-    note: Optional; marked on the map right after Heavy Lifting, no consequence.
-notes: "PowerPyx and etalongame list this as optional: drinks with Jason and Lucia at the Courtyard Bar, after Heavy Lifting. Do it early: per games.gg, from Making Gainz until VCIA Takedown the two can't go out together. It may belong in side content rather than the story."
+    note: Marked on the map right after Heavy Lifting.
+start:
+  - do: Meet up for drinks together
+    where: Courtyard Bar
+    source: https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+notes: "Optional, with no effect on the story (PowerPyx), and the in-game story recap leaves it out. Playday says to do it early: games.gg says Jason and Lucia can't go out together from Making Gainz until VCIA Takedown. Bloxodes lists it as a story mission."
 sources:
-  - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
   - https://www.powerpyx.com/gta-6-full-walkthrough/
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-  - https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
+  - https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
+  - https://bloxodes.com/wiki/gta-6/story-missions

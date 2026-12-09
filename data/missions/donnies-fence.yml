@@ -1,0 +1,14 @@
+id: donnies-fence
+title: Sell Stolen Goods at Donnie's Fence
+type: activity
+requires:
+  - chapter: 1
+    source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+start:
+  - where: Donnie's trailer
+cutoff:
+  mission: swamped
+  at: finish
+  source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+sources:
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/

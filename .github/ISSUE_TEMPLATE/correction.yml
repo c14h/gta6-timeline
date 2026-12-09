@@ -1,0 +1,15 @@
+name: Correction or missing info
+description: Something is wrong or missing, but you'd rather not edit the files yourself
+labels: [correction]
+body:
+  - type: input
+    id: mission
+    attributes: { label: Mission or unlock, placeholder: "e.g. Clonin' Keys, Makin' GS" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What's wrong or missing?", placeholder: "e.g. It only appeared after I finished Credit Check, not Crosstown Traffic" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source, description: "Link, video timestamp, or 'my own playthrough'" }

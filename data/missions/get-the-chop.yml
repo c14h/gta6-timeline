@@ -1,0 +1,28 @@
+id: get-the-chop
+title: Get The Chop
+aka:
+  - haircut
+  - Barnacle Beauties
+type: task
+giver: Lucia
+requires:
+  - mission: feng-shui
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+    note: One of Lucia's errands before her release. etalongame also places it after Feng Shui.
+start:
+  - do: Get a haircut (paid per style); the task ends when it's done
+    where: Barnacle Beauties salon, next to The Siren's Chest jeweler, south Key Lento
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: coming-home
+  at: start
+  status: assumed
+  note: games.gg lists it among the errands that come before Coming Home (Lucia's release), but no guide states a cutoff.
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

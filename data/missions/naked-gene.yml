@@ -1,0 +1,18 @@
+id: naked-gene
+title: Naked Gene
+type: encounter
+giver: Gene
+requires:
+  - chapter: 3
+    source: https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide
+    note: GamertagMythras says it's commonly seen in Chapters 3 and 4.
+start:
+  - do: A naked man asks for a lift home while women chase your car
+    where: Near Ocean Beach
+    source: https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide
+conditions:
+  time: Evening
+notes: Cover for him with his wife to get a Novak Laurent Haute Grandeur luxury watch. Random encounters may still turn up after Chapter 4.
+sources:
+  - https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide
+  - https://www.dexerto.com/wikis/gta-6/npc-encounters/

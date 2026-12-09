@@ -1,0 +1,17 @@
+id: shirley-steal-the-scooter
+title: Steal the Scooter
+type: stranger
+giver: Shirley
+requires:
+  - mission: shirley-get-rum
+    source: https://finalboss.io/gta-6-strangers-and-freaks
+    note: Return to Shirley later after the rum delivery.
+start:
+  - where: Shirley's house, Key Lento
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://finalboss.io/gta-6-strangers-and-freaks

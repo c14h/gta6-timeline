@@ -1,0 +1,47 @@
+id: 1010-murals
+title: Photograph the 1010 Murals
+aka:
+  - 1010 x Grotti
+  - New 1010 X Grotti Collab
+  - 1010 Cheetah
+  - Snapmatic murals
+type: task
+requires:
+  - mission: dealers-choice
+    source: https://beebom.com/gta-6-1010-mural-locations/
+    note: Beebom says the post appears after Dealer's Choice, at about 41% story progress. PowerPyx says "early in Chapter 3"; Shacknews says it seems to appear when Chapter 3 starts.
+  - event: Open the @1010 "New 1010 X Grotti Collab" post on Snapmatic
+    source: https://powerpyx.com/gta-6-all-1010-mural-locations
+    note: Photos taken before you've opened the post don't count.
+start:
+  - do: Open Snapmatic and read the @1010 post, then photograph all five murals with the phone camera (the WAiNK scanner doesn't count)
+    source: https://www.magicgameworld.com/gta-6-1010-murals-guide-all-five-photos-garage-code-and-cheetah/
+  - do: Collect the reward by opening the garage with keypad code 1010
+    where: Southside Storage, SW 6th Street, south tip of Salton (just north of Slator Towing Inc)
+    source: https://www.magicgameworld.com/gta-6-1010-murals-guide-all-five-photos-garage-code-and-cheetah/
+unlocks:
+  - grotti-cheetah-1010
+  - southside-storage-garage
+cutoff:
+  - mission: tyrone
+    at: start
+    status: assumed
+    source: https://beebom.com/gta-6-1010-mural-locations/
+    note: "Beebom says the post can disappear between 46% and 55% story progress. Its 41% matches Dealer's Choice (#45 of 109), so 46% is roughly #50 (Tyrone) and 55% roughly #60 (Crosstown Traffic). That mapping is our estimate."
+  - mission: sinfrontera-national-bank
+    at: start
+    source: https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/
+    note: FandomWire puts the deadline at the bank heist. Get every mural before Sinfrontera National Bank starts.
+  - chapter: 4
+    source: https://stealthygaming.com/gta-6-1010-murals/
+    note: StealthyGaming says it's missable once Chapter 4 begins; Beebom says to read the post before Chapter 4. PowerPyx only says the post disappears "later in the story".
+notes: The cutoff is for the Snapmatic post. No guide says whether you can still finish the photos after the post is gone. Doesn't count toward 100% completion (KeenGamer).
+sources:
+  - https://beebom.com/gta-6-1010-mural-locations/
+  - https://powerpyx.com/gta-6-all-1010-mural-locations
+  - https://www.shacknews.com/article/151516/1010-murals-locations-grotti-snapmatic-gta6
+  - https://stealthygaming.com/gta-6-1010-murals/
+  - https://www.magicgameworld.com/gta-6-1010-murals-guide-all-five-photos-garage-code-and-cheetah/
+  - https://www.keengamer.com/articles/guides/gta-6-all-5-1010-mural-locations-and-cheetah-garage-code/
+  - https://thedroidguy.com/gta-6-1010-murals-locations-1302183
+  - https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/

@@ -1,0 +1,15 @@
+id: alans-missing-wife
+title: Alan's Missing Wife
+type: encounter
+requires:
+  - mission: down-to-earth
+    source: https://thegameswiki.com/gta6/wiki/random-events
+start:
+  - where: Key Lento, near Sunbelt Hwy
+conditions:
+  characters:
+    - Jason
+notes: Help a stranded tourist find his wife Janet (about 10 minutes). There's half a brick of cocaine under a picnic table, and Alan may pay you (about $300). Sportskeeda says to aim at the man in sunglasses without firing, which gets you paid later; violence forfeits the money. Seen in Chapter 1; whether it can trigger later is unknown.
+sources:
+  - https://thegameswiki.com/gta6/wiki/random-events
+  - https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide

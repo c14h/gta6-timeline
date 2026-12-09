@@ -1,0 +1,23 @@
+id: sell-cars-to-moses
+title: Sell Cars to Moses
+aka:
+  - Fence Vehicles
+  - Moses' car sales
+type: activity
+giver: Moses Watkins
+requires:
+  - mission: moses
+    source: https://www.powerpyx.com/gta-6-all-fence-locations/
+start:
+  - do: Drive a vehicle with no tracker into the garage to sell it
+    where: Moses' garage, Port Gellhorn
+    source: https://www.powerpyx.com/gta-6-all-fence-locations/
+cutoff:
+  never: true
+  source: https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
+  note: KeenGamer says it isn't missable and Moses still buys cars after the move. Readdork and PowerPyx agree he stays.
+notes: 100% needs $200,000 from fenced vehicles (PowerPyx). Cars with an advanced tracker go to Randy instead, after Clonin' Keys, Makin' GS in Chapter 3. For narcotics and jewelry, see Fence Narcotics and Jewelry.
+sources:
+  - https://www.powerpyx.com/gta-6-all-fence-locations/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
+  - https://readdork.com/features/what-do-before-gta-6s-chapter-2

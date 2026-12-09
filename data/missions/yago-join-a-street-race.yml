@@ -1,0 +1,31 @@
+id: yago-join-a-street-race
+title: Join a Street Race
+aka:
+  - Shoreline Race
+type: stranger
+giver: Manuel
+requires:
+  - mission: dealers-choice
+    source: https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/
+    note: FinalBoss, etalongame and Gtaboom also say after Dealer's Choice.
+start:
+  - do: Read Manuel's text, which adds Jason to a racing group chat. Talk to the organizer at the meetup and rent one of three cars.
+    where: Race meetup, Salton, Vice City
+    source: https://finalboss.io/gta-6-yago-questline
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: the-cartel-heist
+  at: start
+  source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  note: Games.gg says to do the Yago races before The Cartel Heist, and that some parts are unavailable for hours in Chapter 4. PowerPyx and FinalBoss give no deadline.
+notes: Part 1 of Yago's street racing strand. First place pays up to $3,000, minus the rental. PowerPyx puts the rental at $600-$900; AllThingsHow gives a $300+ buy-in. It opens Bumper to Bumper.
+sources:
+  - https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/
+  - https://finalboss.io/gta-6-yago-questline
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://www.gtaboom.com/gta-6-side-missions-and-errands
+  - https://allthings.how/gta-6-optional-missions/

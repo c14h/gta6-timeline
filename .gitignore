@@ -1,0 +1,12 @@
+node_modules/
+site/graph.json
+.claude/settings.local.json
+.DS_Store
+
+# maintainers' local working docs: a symlink (no trailing slash, or the link itself isn't matched)
+Project
+# private instructions for Claude Code, loaded after CLAUDE.md
+CLAUDE.local.md
+# shared conventions, symlinked in per machine
+ai-knowledge
+.env*

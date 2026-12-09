@@ -1,0 +1,13 @@
+id: hamlet-gang-warning
+title: Gang Warning (La Marabunta)
+type: encounter
+requires:
+  - mission: unwanted-attention
+    source: https://thegameswiki.com/gta6/wiki/random-events
+start:
+  - where: Hamlet
+conditions:
+  time: Around 6 PM
+notes: A local warns you about La Marabunta (M7). No reward. Seen in Chapter 1; whether it can trigger later is unknown.
+sources:
+  - https://thegameswiki.com/gta6/wiki/random-events

@@ -1,0 +1,24 @@
+id: andy-meet-at-the-warehouse
+title: Meet at the Warehouse
+aka:
+  - Puff Puff Pass
+type: stranger
+giver: Cecilia
+requires:
+  - mission: andy-retrieve-the-cellerica-van
+    source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+    note: PowerPyx lists it as Andy's final mission. FinalBoss says it starts with Cecilia's call.
+start:
+  - do: Answer Cecilia's call. Go to the warehouse, then to Cecilia's mansion.
+    source: https://finalboss.io/gta-6-chapter-3-walkthrough
+conditions:
+  characters:
+    - Lucia
+unlocks:
+  - trophy-road-to-rehabilitation
+notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. Last of Andy's Cellerica missions. Pays $10,000 (Bloxodes).
+sources:
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://finalboss.io/gta-6-chapter-3-walkthrough
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/

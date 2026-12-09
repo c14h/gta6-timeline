@@ -1,0 +1,25 @@
+id: papa-audacity-quit-your-job-sell-your-house
+title: Quit Your Job, Sell Your House
+aka:
+  - Help Papa Audacity
+type: stranger
+giver: Papa Audacity
+requires:
+  - mission: papa-audacity-trial-by-tire
+    source: https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/
+    note: Papa Audacity calls after Trial by Tire.
+start:
+  - do: Answer Papa Audacity's call and go there with Jason and Lucia together
+    where: Roof of Peacock Bay Condominiums
+    source: https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+unlocks:
+  - audacity-sandking
+notes: Part 3 of Papa Audacity's strand. Needs both Jason and Lucia together. You're paid in DacityCoin (DCTY), not cash, but you keep the AudaCity Sandking. Guides describe the stunt differently, one as a skydive into a stadium and another as a helicopter stunt over Catalan Key.
+sources:
+  - https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.gtaboom.com/gta-6-quit-your-job-sell-your-house-walkthrough-22db

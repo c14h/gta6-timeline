@@ -1,0 +1,28 @@
+id: bayside-apartment-magazines
+title: Collect the Bayside Apartment Magazines
+aka:
+  - Passion B.C.
+  - Two Pricks in the Bush
+type: task
+requires:
+  - mission: welcome-to-vice-city
+    status: assumed
+    note: Our estimate. Guides only say the magazines are in the Bayside apartment, the Chapter 3 home.
+start:
+  - do: Look by the bathtub for Passion B.C. and on the coffee table facing the TV for Two Pricks in the Bush
+    where: Bayside apartment
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+cutoff:
+  - mission: the-cartel-heist
+    at: start
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+  - mission: ocean-beach
+    at: start
+    source: https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+    note: KeenGamer says Ocean Beach is the cutoff.
+notes: Two magazine collectibles (Magazines, Books & Comics). Gamerblurb says 100% is still possible if you miss them, and Beatcop mentions reports of other locations.
+sources:
+  - https://beebom.com/gta-6-chapter-3-missables-items/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://gamerblurb.com/articles/gta-6-what-to-do-before-chapter-3-ends
+  - https://beatcopgame.com/gta-6-chapter-3-missables-guide/

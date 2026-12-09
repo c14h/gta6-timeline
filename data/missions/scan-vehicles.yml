@@ -1,0 +1,20 @@
+id: scan-vehicles
+title: Scan Base Model Vehicles (WAiNK)
+type: activity
+requires:
+  - chapter: 1
+    source: https://www.gameleap.com/articles/gta-6-phone-apps
+    note: GameLeap says WAiNK unlocks on its own during Chapter 1. KeenGamer says Unwanted Attention introduces vehicle scanning; AllThingsHow says the game teaches it in Moses (Chapter 2).
+start:
+  - do: Hold D-pad Up near a car to open WAiNK and scan it
+    source: https://finalboss.io/gta-6-vehicle-scanning
+conditions:
+  characters:
+    - Jason
+    - Lucia
+notes: 277 base models (Standout variants don't count); 100% needs 200. Counts toward the Whip It Good trophy (discover 100 vehicles).
+sources:
+  - https://www.gameleap.com/articles/gta-6-phone-apps
+  - https://www.keengamer.com/articles/guides/gta-6-unwanted-attention-walkthrough/
+  - https://allthings.how/?p=367092
+  - https://finalboss.io/gta-6-vehicle-scanning

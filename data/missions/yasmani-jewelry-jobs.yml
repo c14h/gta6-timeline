@@ -1,0 +1,26 @@
+id: yasmani-jewelry-jobs
+title: Yasmani's Jewelry Jobs
+type: stranger
+giver: Yasmani
+requires:
+  - mission: boobie-time
+    source: https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+    note: FinalBoss also says finish Boobie Time first.
+start:
+  - do: After Yasmani gets in touch, rob Casa de Empeno, Richardson Jewelry and Donovan Banks & Co. in any order, then sell the loot to Yasmani
+    where: Yasmani's shop, Little Cuba
+    source: https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+unlocks:
+  - snap-gun
+cutoff:
+  never: true
+  source: https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+notes: Pays $20,000 for the objective items, plus any extra loot. Hand in the first item to get the Snap Gun (FandomWire). Afterwards Yasmani buys jewelry, and the 20 jewelry stores open as Smash 'n' Grabs.
+sources:
+  - https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+  - https://finalboss.io/gta-6-strangers-and-freaks
+  - https://fandomwire.com/gta-6-important-things-before-finishing-chapter-3/

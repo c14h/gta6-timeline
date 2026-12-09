@@ -1,0 +1,22 @@
+id: andy-retrieve-the-cellerica-van
+title: Retrieve the Cellerica Van
+aka:
+  - Read the Label
+type: stranger
+giver: Cecilia
+requires:
+  - mission: andy-join-the-cellerica-initiation
+    source: https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+    note: Cecilia calls after Peach! PowerPyx lists it as Andy's fourth mission.
+start:
+  - do: Answer Cecilia's call. Pick up the van in northern Vice City and drive it to the warehouse in Belville.
+    source: https://finalboss.io/gta-6-chapter-3-walkthrough
+conditions:
+  characters:
+    - Lucia
+notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. Pays $1,800 through BuckMe (Bloxodes).
+sources:
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://finalboss.io/gta-6-chapter-3-walkthrough
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/

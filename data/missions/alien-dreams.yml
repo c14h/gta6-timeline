@@ -1,0 +1,34 @@
+id: alien-dreams
+title: Alien Dreams
+aka:
+  - UFO abduction
+  - UFO easter egg
+  - Alien rescue
+  - Alien and UFO questline
+type: encounter
+requires:
+  - chapter: 2
+    source: https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+    note: VGC says it's only possible once Chapter 2 starts. KeenGamer says Chapter 2, once the Starlet Motel is open to you. Timesaver says after Chapter 1.
+start:
+  - do: Alone, find an abandoned car with its doors open and lights flashing, follow the trail of clothes and get abducted
+    where: Dirt roads near the Starlet Motel, Kelly County (Butternut Road)
+    source: https://finalboss.io/gta-6-ufo-easter-egg
+    note: VGC says there's no guaranteed spawn. Guides place the car northwest or east of the motel.
+  - do: Sleep as the character who was abducted to get the dream codes, then raid the facility and free the alien
+    source: https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/
+    note: Most guides put the facility south of Hamlet in the Pelican Valley swamp. Playday puts it under South Point Airfield. Guides give the dream keypad code as 2431 or 2314.
+conditions:
+  time: Night, most reliably after 2 AM
+cutoff:
+  never: true
+  source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  note: games.gg says it doesn't disappear when Chapter 3 ends, and Playday lists it among things to do in Chapter 5.
+notes: Three parts (abduction, dream, rescue). Rewards are permanent Health, Stamina and Focus increases and the hidden trophy The Truth Is Out There. Guides say both protagonists get the boosts; a reader comment says only the abducted one does. Spawn times in guides vary (after 2 AM, after 2 PM, any time at night).
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/
+  - https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+  - https://finalboss.io/gta-6-ufo-easter-egg
+  - https://timesaver.gg/blog/gta-6-random-events
+  - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  - https://playday.one/2026/11/27/gta-6-chapter-5-things-not-to-miss/

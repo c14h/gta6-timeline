@@ -1,0 +1,24 @@
+id: underwater-discoveries
+title: Find Underwater Discoveries
+aka:
+  - dive sites
+  - shipwrecks
+type: activity
+giver: Kenton
+requires:
+  - mission: island-dreams
+    source: https://www.gfinityesports.com/article/gta-6-all-33-underwater-discoveries-locations-guide
+    note: The first discovery is part of Island Dreams, which also gives you scuba gear, the metal detector and a speargun.
+start:
+  - do: After Kenton's follow-up call, visit his green KR marker to add the dive sites to the map
+    where: Key Lento
+    source: https://finalboss.io/gta-6-kenton-underwater-discoveries
+cutoff:
+  never: true
+  source: https://finalboss.io/gta-6-kenton-underwater-discoveries
+  note: FinalBoss says the dive sites stay open after the story. Kenton himself disappears for a while after Chapter 1.
+notes: 33 in total, and 100% needs all 33. Overlaps with Kenton's treasure sets.
+sources:
+  - https://www.gfinityesports.com/article/gta-6-all-33-underwater-discoveries-locations-guide
+  - https://finalboss.io/gta-6-kenton-underwater-discoveries
+  - https://www.powerpyx.com/?p=380060

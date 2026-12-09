@@ -1,0 +1,30 @@
+id: dubious-provenance-speak-with-evelyn
+title: Speak with Evelyn
+aka:
+  - Dubious Provenance Part 3
+type: side
+giver: Evelyn
+requires:
+  - mission: dubious-provenance-find-halifax
+    source: https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
+    note: Evelyn calls later if you trusted Halifax, straight away if you didn't (KeenGamer).
+start:
+  - do: Go to Maryam's house. A boat, Seashark and bike chase ends at Halifax's storage lockup, where you shoot or spare him.
+    where: Northwest Capri
+    source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+unlocks:
+  - vapid-32-hustler
+cutoff:
+  mission: the-cartel-heist
+  at: start
+  source: https://beatcopgame.com/gta-6-chapter-3-missables-guide/
+  note: PowerPyx also says it's lost at the end of Chapter 3.
+notes: The lockup holds about $2,500 in cash and jewelry, the Vapid '32 Hustler and the bronze statue. Shooting or sparing Halifax only changes the Criminal Profile (KeenGamer).
+sources:
+  - https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
+  - https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+  - https://beatcopgame.com/gta-6-chapter-3-missables-guide/

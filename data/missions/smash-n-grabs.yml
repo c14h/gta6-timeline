@@ -1,0 +1,22 @@
+id: smash-n-grabs
+title: Smash 'n' Grabs
+aka:
+  - pawn shop robberies
+  - jewelry store robberies
+type: activity
+requires:
+  - mission: coffee-break
+    source: https://powerpyx.com/gta-6-all-smash-n-grabs-locations
+    note: Pawn shops (15) open after Coffee Break. Jewelry stores (20) follow after Yasmani's Jewelry Jobs in Chapter 3.
+start:
+  - do: Smash the display cases and loot the back-room safe
+    source: https://powerpyx.com/gta-6-all-smash-n-grabs-locations
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-smash-n-grabs-locations
+notes: 35 in total; 100% needs 34. Some have collectible cards and watches inside. Two trophies come from the jewelry stores. Sneakthief is for robbing one undetected, using the Snap Gun from Yasmani. Retail Therapy is for robbing 3 shops in a row with your partner (PowerPyx).
+sources:
+  - https://powerpyx.com/gta-6-all-smash-n-grabs-locations
+  - https://www.gameleap.com/articles/gta-6-robberies-bank-jobs
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.technerdiness.com/gta/gta-6-trophy-list/

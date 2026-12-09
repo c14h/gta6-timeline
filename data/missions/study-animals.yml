@@ -1,0 +1,15 @@
+id: study-animals
+title: Study Animals
+type: activity
+requires:
+  - mission: gone-fishing
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-equipment-and-unlocks/
+    note: Gone Fishing gives you the binoculars. magicgameworld uses Veteran Hunted (Chapter 2) as the tutorial instead.
+start:
+  - do: Look at an animal through the binoculars, zoom in and hold R1/RB until the study completes. Fish you catch are studied automatically
+    source: https://www.player.one/gta-6-has-255-animal-entries-players-only-need-study-100-100-completion-checklist-164655
+notes: 255 entries in 8 categories; 100% needs any 100.
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-all-equipment-and-unlocks/
+  - https://www.player.one/gta-6-has-255-animal-entries-players-only-need-study-100-100-completion-checklist-164655
+  - https://www.magicgameworld.com/?p=150071

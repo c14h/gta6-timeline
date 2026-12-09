@@ -1,0 +1,31 @@
+id: vicki-stage-dance
+title: Watch Vicki's Dance at Delights
+aka:
+  - Vicki's show
+type: task
+giver: Vicki
+requires:
+  - mission: girls-trip
+    source: https://meowdb.com/gta6/missables
+start:
+  - where: Delights Cabaret, Port Gellhorn
+    source: https://altwire.net/gta-6-chapter-2-guide/
+conditions:
+  characters:
+    - Lucia
+cutoff:
+  - mission: afternoon-delight
+    at: start
+    source: https://www.vidaextra.com/guias-y-trucos/gta-6-como-conseguir-baile-especial-vicki-evitar-perderlo
+  - mission: checking-out
+    at: start
+    status: disputed
+    source: https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
+    note: Xboxplay says Checking Out, or delaying too long.
+notes: Time-limited. MeowDB says it's missable "right after Girls' Trip", so go straight there. Guides disagree on whether it's a private dance or a stage show.
+sources:
+  - https://meowdb.com/gta6/missables
+  - https://altwire.net/gta-6-chapter-2-guide/
+  - https://www.vidaextra.com/guias-y-trucos/gta-6-como-conseguir-baile-especial-vicki-evitar-perderlo
+  - https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
+  - https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/

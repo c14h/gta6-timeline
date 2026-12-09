@@ -1,0 +1,16 @@
+id: thrillbilly-mud-club-races
+title: Thrillbilly Mud Club Races
+aka:
+  - Mud Club races
+  - Unique Races
+type: activity
+requires:
+  - mission: billy-thrillbillies
+    source: https://powerpyx.com/gta-6-all-unique-race-locations-racing-activities
+start:
+  - do: Win a race to unlock the next one at the venue
+    where: Thrillbilly Mud Club, Kelly County
+    source: https://powerpyx.com/gta-6-all-unique-race-locations-racing-activities
+notes: 8 of the game's 40 unique races, which come in 6 groups. 100% needs 30 of the 40 (PowerPyx). The races also count toward the Earn Cash, Not Kudos trophy.
+sources:
+  - https://powerpyx.com/gta-6-all-unique-race-locations-racing-activities

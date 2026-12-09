@@ -1,0 +1,20 @@
+id: waink-locations
+title: Scan WAiNK Locations
+aka:
+  - You WAiNKer!
+type: activity
+requires:
+  - chapter: 1
+    source: https://www.gameleap.com/articles/gta-6-phone-apps
+    note: GameLeap says WAiNK unlocks on its own during Chapter 1. No guide names a mission.
+start:
+  - do: Hold D-pad Up to open WAiNK and scan landmarks, curiosities, sculptures, Peewees billboards and No Flusher tags. Street art and 1010 murals don't count
+    source: https://powerpyx.com/gta-6-all-waink-scan-locations
+conditions:
+  characters:
+    - Jason
+    - Lucia
+notes: PowerPyx counts 108 locations in 5 categories; 100 are needed for the You WAiNKer! trophy and 100%. Other guides count 89 or 112.
+sources:
+  - https://powerpyx.com/gta-6-all-waink-scan-locations
+  - https://www.gameleap.com/articles/gta-6-phone-apps

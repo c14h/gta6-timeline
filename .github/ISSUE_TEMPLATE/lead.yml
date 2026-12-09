@@ -1,0 +1,31 @@
+name: Lead (side mission, stranger, task, encounter...)
+description: You've heard of side content that isn't on the site yet, even without a source
+labels: [lead]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leads are how little-known content gets found. A rumor is fine here: it only goes into the data once someone finds a source.
+        Please keep spoilers out of the issue title (for example "Lead: stranger in Port Gellhorn").
+  - type: input
+    id: what
+    attributes: { label: What is it?, placeholder: "e.g. A stuntman who gives you jump challenges" }
+    validations: { required: true }
+  - type: input
+    id: how
+    attributes: { label: How does it start?, placeholder: "e.g. Snapmatic post, flyer, phone call, walking past someone at night" }
+  - type: input
+    id: when
+    attributes: { label: When did you see it?, description: "Chapter, or the last story mission you'd finished. 'Not sure' is fine." }
+  - type: input
+    id: where
+    attributes: { label: Where on the map? }
+  - type: textarea
+    id: source
+    attributes: { label: Source, description: "A link, a video timestamp, 'my own playthrough', or where you heard about it" }
+  - type: checkboxes
+    id: seen
+    attributes:
+      label: How sure are you?
+      options:
+        - label: I played it myself

@@ -1,0 +1,21 @@
+id: delights-cabaret-pool
+title: Beat the Pool Player at Delights Cabaret
+aka:
+  - Delights Cabaret pool game
+type: activity
+requires:
+  - mission: afternoon-delight
+    source: https://beebom.com/gta-6-chapter-2-missables-items/
+start:
+  - do: Challenge the pool player at the center table
+    where: Delights Cabaret, Port Gellhorn
+    source: https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
+cutoff:
+  mission: checking-out
+  at: start
+  source: https://beebom.com/gta-6-chapter-2-missables-items/
+  note: Beebom says the cutoff is Checking Out. KeenGamer says the club reopens later, so it may come back.
+notes: Beebom says it opens a small side mission. One of the venues in Beat Pool Opponents.
+sources:
+  - https://beebom.com/gta-6-chapter-2-missables-items/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/

@@ -1,0 +1,28 @@
+id: pay-linda-the-rent
+title: Pay Linda the Rent
+aka:
+  - Starlet Motel rent
+  - get the necklace back
+type: task
+giver: Linda
+requires:
+  - mission: overnight-charges
+    source: https://beebom.com/gta-6-chapter-2-missables-items/
+    note: After Overnight Charges, Lucia owes Linda $900.
+start:
+  - do: Pay Linda in cash as Lucia
+    where: Starlet Motel reception, Kelly County
+    source: https://beebom.com/gta-6-chapter-2-missables-items/
+conditions:
+  characters:
+    - Lucia
+cutoff:
+  mission: checking-out
+  at: start
+  source: https://gta.wiki/w/Starlet_Motel
+  note: gta.wiki says the necklace stays in the lobby after Checking Out if the rent is never paid.
+notes: Paying gets back Lucia's necklace if you bought it in Chapter 1. KeenGamer says to pay before Slam Dunk, after which it costs $1,080 instead of $900.
+sources:
+  - https://beebom.com/gta-6-chapter-2-missables-items/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
+  - https://gta.wiki/w/Starlet_Motel

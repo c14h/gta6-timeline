@@ -1,0 +1,22 @@
+id: cal-catch-a-bigger-fish
+title: Catch a Bigger Fish
+aka:
+  - Cal's Fishing Challenge
+  - stoplight parrotfish
+type: side
+giver: Cal
+requires:
+  - mission: feng-shui
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+    note: Starts with a message from Cal.
+start:
+  - where: Gambit Bay
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - trophy-baited-my-tackle
+notes: Catch a stoplight parrotfish over 2 lbs and send it to Cal. No deadline reported.
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://gta.wiki/?diff=2315607

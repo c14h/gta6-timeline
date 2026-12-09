@@ -1,0 +1,21 @@
+id: yasmani-atm-jobs
+title: Yasmani's ATM Jobs
+type: stranger
+giver: Yasmani
+requires:
+  - mission: yasmani-jewelry-jobs
+    source: https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+  - mission: credit-check
+    source: https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+start:
+  - do: Take Yasmani's tip, then winch out the ATMs at Megamart, the casino and Xero Gas. His '86 Rancher behind the shop has a winch.
+    where: Yasmani's shop, Little Cuba
+    source: https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+notes: The ATMs are only full for one in-game day. Missing them doesn't block the rest of Yasmani's jobs. All three pay about $30,000 to $40,000.
+sources:
+  - https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks

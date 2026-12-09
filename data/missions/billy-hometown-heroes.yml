@@ -1,0 +1,22 @@
+id: billy-hometown-heroes
+title: Hometown Heroes
+aka:
+  - Join Billy on a Job
+type: stranger
+giver: Billy
+requires:
+  - mission: billy-the-impaler
+    source: https://finalboss.io/gta-6-billy-questline
+    note: Billy texts a few in-game days after The Impaler. FinalBoss lists it under Chapter 3 optional content.
+start:
+  - do: Read Billy's text and go back to the Mud Club, then on to the raceway and the sugar factory
+    where: Thrillbilly Mud Club, Kelly County
+    source: https://finalboss.io/gta-6-billy-questline
+unlocks:
+  - trophy-the-lone-rider
+notes: The last of Billy's five jobs. Both Jason and Lucia take part; the partner joins if you arrive alone. Pays $10,000 and earns The Lone Rider trophy. One researcher couldn't confirm the chapter, but FinalBoss's Chapter 3 walkthrough lists it.
+sources:
+  - https://finalboss.io/gta-6-billy-questline
+  - https://finalboss.io/gta-6-chapter-3-walkthrough
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

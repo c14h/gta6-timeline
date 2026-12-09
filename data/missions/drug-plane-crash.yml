@@ -1,0 +1,23 @@
+id: drug-plane-crash
+title: Drug Plane Crash
+type: encounter
+requires:
+  - chapter: 1
+    source: https://thegameswiki.com/gta6/wiki/random-events
+start:
+  - where: Grassrivers fields beside the highway north to Hamlet, near the Driftwood Rd exit
+    source: https://thegameswiki.com/gta6/wiki/random-events
+  - do: Cross the bridge and follow the smoke; Kingfisher gang members are there and police arrive soon after
+    where: Shoeless Keys
+    source: https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY
+    note: Giga's location differs from The Games Wiki's. It may be the same crash described from a different landmark.
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://thegameswiki.com/gta6/wiki/random-events
+  note: Listed as Chapter 1 only. Free roam ends when Tourist Trap starts.
+notes: A plane crashes and a gang arrives to take back the cocaine. Reported loot is around $1,200, and one run found a flare gun.
+sources:
+  - https://thegameswiki.com/gta6/wiki/random-events
+  - https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY
+  - https://timesaver.gg/blog/gta-6-random-events

@@ -1,0 +1,35 @@
+id: yago-race-against-yago
+title: Race Against Yago
+aka:
+  - Freeway Run Race
+type: stranger
+giver: Yago
+requires:
+  - mission: yago-bumper-to-bumper
+    source: https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/
+    note: Yago texts Jason a few in-game days after Bumper to Bumper (etalongame).
+start:
+  - do: Go to the pink "Limited Time" hourglass marker, talk to Santiago, pick the second race (Freeway Run) and rent a car
+    where: Salton, Vice City
+    source: https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/
+conditions:
+  time: Limited time. The hourglass marker expires, and its length isn't published.
+  characters:
+    - Jason
+cutoff:
+  - mission: the-cartel-heist
+    at: start
+    source: https://beatcopgame.com/gta-6-chapter-3-missables-guide/
+    note: Beatcopgame says it stops appearing after The Cartel Heist. Games.gg also says to finish the Yago races before it.
+missable: The hourglass timer can run out first. KeenGamer says the race and Brother to Brother then both disappear.
+notes: Part 3 of Yago's strand. First place pays $3,800 before the rental, and it opens Brother to Brother. Beebom says missing it can block the strand. GTABase calls it missable and not needed for 100%. PowerPyx says missable quests don't count for trophies, yet it lists Yago's strand as counting.
+sources:
+  - https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://beatcopgame.com/gta-6-chapter-3-missables-guide/
+  - https://beebom.com/gta-6-chapter-3-missables-items/
+  - https://www.gtabase.com/gta-6/missions/race-against-yago
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://meowdb.com/gta6/missables
+  - https://www.gtaboom.com/gta-6-side-missions-and-errands
+  - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/

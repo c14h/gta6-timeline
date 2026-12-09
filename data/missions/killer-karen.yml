@@ -1,0 +1,29 @@
+id: killer-karen
+title: Killer Karen
+aka:
+  - Lake Bonner serial killer
+  - HOA killer
+type: encounter
+requires:
+  - chapter: 3
+    status: assumed
+    note: Our estimate. The fourth victim is in a container that needs the Cut-Off Tool, which you get in Chapter 3.
+  - event: Have the Cut-Off Tool
+    source: https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/
+    note: Needed to open the container with the fourth victim.
+start:
+  - do: There's no marker. Find the four victims and their notes around the lake. The fourth is inside a SCOOP container you open with the Cut-Off Tool
+    where: Lake Bonner, near Waning Sands
+    source: https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/
+  - do: Enter Karen's house by the side door and pick up the HOA notebook
+    where: Northwest of Lake Bonner
+    source: https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/
+conditions:
+  time: After midnight
+  characters:
+    - Jason
+    - Lucia
+notes: Either character can do it. Her room has loot and you can take her motorbike. Guides differ on cash; one says there's none, another says $400 in a box. Playday describes four crime scenes and a killer who enforces HOA rules.
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/
+  - https://playday.one/2026/12/01/gta-6-easter-eggs-secrets-hidden-quests/

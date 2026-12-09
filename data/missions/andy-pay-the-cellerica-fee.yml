@@ -1,0 +1,20 @@
+id: andy-pay-the-cellerica-fee
+title: Pay the Cellerica Fee
+type: stranger
+giver: Andy
+requires:
+  - mission: andy-climbing-the-cellerichain
+    source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+    note: PowerPyx lists it as Andy's second mission. FinalBoss says it starts with Andy's call.
+start:
+  - do: Answer Andy's call and pay her $5,000 through BuckMe
+    source: https://finalboss.io/gta-6-chapter-3-walkthrough
+conditions:
+  characters:
+    - Lucia
+notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. Costs $5,000 and pays nothing (Bloxodes).
+sources:
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://finalboss.io/gta-6-chapter-3-walkthrough
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/

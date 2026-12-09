@@ -1,0 +1,29 @@
+id: randy-steal-the-declasse-mamba-gt
+title: Steal the Declasse Mamba GT
+aka:
+  - ¡Dale Mamba!
+  - Dale Mamba
+  - Mamba GTC
+type: stranger
+giver: Randy
+requires:
+  - mission: randy-wish-list
+    source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+    note: PowerPyx lists it as Randy's third mission and files Randy under Chapter 3.
+  - chapter: 4
+    status: disputed
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Beebom lists the Mamba GTC as a Chapter 4 addition to the Wish List.
+start:
+  - do: Take the Mamba GT from the mansion. The key is inside, and the Key Cloner won't work on it.
+    where: Leaf Links
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+cutoff:
+  mission: starting-from-zero
+  at: finish
+  source: https://beebom.com/gta-6-chapter-4-missables-items/
+  note: Beebom lists it among the things to do before Chapter 4 ends. Starting from Zero is the last Chapter 4 mission in our data.
+sources:
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://finalboss.io/gta-6-randy-wish-list
+  - https://beebom.com/gta-6-chapter-4-missables-items/

@@ -1,0 +1,22 @@
+id: sahara-delivery-driver
+title: Sahara Delivery Driver
+aka:
+  - Sahara Delivery Disaster
+  - Sahara driver for a day
+type: encounter
+giver: Sahara driver
+requires:
+  - chapter: 3
+    source: https://www.noobfeed.com/articles/gta-6-sahara-delivery-easter-egg
+    note: Noobfeed says it shows up during Chapter 3. Playday lists it among Chapter 4 things not to miss.
+start:
+  - do: Find the broken-down or crashed Sahara van and deliver the driver's last three packages, with a photo as proof for each
+    where: Vice City
+    source: https://www.dexerto.com/wikis/gta-6/npc-encounters/crimes-and-cops/sahara-delivery-disaster/
+notes: "Guides differ on the cash: about $400 (Playday), $438 (Giga) or $700 (MetaForge, from a search snippet). Playday adds a Focus boost, and Giga and MetaForge say a Sahara cap arrives later. Dexerto's \"Sahara Delivery Disaster\" may be this event or a different van crash."
+sources:
+  - https://www.noobfeed.com/articles/gta-6-sahara-delivery-easter-egg
+  - https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
+  - https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY
+  - https://www.dexerto.com/wikis/gta-6/npc-encounters/crimes-and-cops/sahara-delivery-disaster/
+  - https://metaforge.app/gta-6/gta-6-sahara-driver-deliveries

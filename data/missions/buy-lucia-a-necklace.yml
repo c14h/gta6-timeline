@@ -1,0 +1,28 @@
+id: buy-lucia-a-necklace
+title: Buy Lucia a Necklace
+aka:
+  - Tomas necklace
+  - Tomas pendant
+  - The Siren's Chest
+type: task
+requires:
+  - mission: feng-shui
+    source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+start:
+  - where: The Siren's Chest jeweler, southwest Key Lento ($475)
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - tomas-necklace
+cutoff:
+  mission: coming-home
+  at: start
+  source: https://thenerdstash.com/?p=890447
+  note: The Nerd Stash says buy it before picking up Lucia. Other guides only say "before Chapter 2", so treat Coming Home as the safe deadline.
+notes: Raises Lucia's relationship level, which carries over. MeowDB also lists it as missable before picking Lucia up. The necklace can serve as collateral with Linda in Chapter 2.
+sources:
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://meowdb.com/gta6/missables
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/

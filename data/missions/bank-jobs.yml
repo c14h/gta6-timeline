@@ -1,0 +1,24 @@
+id: bank-jobs
+title: Bank Jobs
+aka:
+  - bank robberies
+  - small bank robberies
+type: activity
+requires:
+  - mission: credit-check
+    source: https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
+    note: Credit Check gives the Dye Pack Jammer. GameLeap and Gamertagmythras also say it opens bank robberies. Small banks open here, separately from Yasmani's strand.
+start:
+  - do: Rob a small bank's cash drawer and safe
+    source: https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
+cutoff:
+  never: true
+  source: https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
+  note: KeenGamer says small banks and Payday Loans keep paying into Chapter 4, until the big bank vaults.
+notes: 22 bank jobs (14 small, 8 large), and 100% needs all of them (GameLeap). Large banks also need their vaults. The cash comes as marked bills, see Fence Marked Bills. PowerPyx also lists Yasmani's Bank Jobs as a skippable fifth Yasmani mission; it's unclear whether that's the same thing.
+sources:
+  - https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
+  - https://www.gameleap.com/articles/gta-6-robberies-bank-jobs
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-3-walkthrough
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

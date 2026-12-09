@@ -1,0 +1,19 @@
+id: clonin-keys-makin-gs
+title: Clonin' Keys, Makin' GS
+type: story
+giver: Randy
+objectives:
+  - Steal the Zorrusso for Randy
+requires:
+  - mission: crosstown-traffic
+    source: https://www.gtabase.com/gta-6/missions/steal-the-zorrusso-for-randy
+conditions:
+  characters:
+    - Jason
+    - Lucia
+unlocks:
+  - key-cloner
+sources:
+  - https://bloxodes.com/wiki/gta-6/story-missions
+  - https://www.gtabase.com/gta-6/missions/steal-the-zorrusso-for-randy
+  - https://www.powerpyx.com/?p=370474

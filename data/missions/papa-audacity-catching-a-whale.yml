@@ -1,0 +1,19 @@
+id: papa-audacity-catching-a-whale
+title: Catching a Whale
+aka:
+  - Help Papa Audacity
+type: stranger
+giver: Papa Audacity
+requires:
+  - mission: papa-audacity-audacity-stunts
+    source: https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/
+    note: One summary says all seven stunts must be done first. Gtaboom names only the last two.
+start:
+  - do: Follow Papa's marker and board the pink biplane. The run ends with a parachute onto a yacht.
+    where: Sundown Airfield, Waning Sands, Leonard County
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+notes: Part 5 of Papa Audacity's strand. No cash reward (PowerPyx). Gtaboom says the phone then shows 5,000 DCTY, which you can't sell yet.
+sources:
+  - https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.gtaboom.com/gta-6-catching-a-whale-walkthrough-ab51

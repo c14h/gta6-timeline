@@ -1,0 +1,22 @@
+id: pick-up-a-gun
+title: Pick Up a Gun
+type: task
+giver: Lucia
+requires:
+  - mission: girls-trip
+    source: https://finalboss.io/gta-6-chapter-2-walkthrough
+    note: games.gg, etalongame and Altwire also say after Girls' Trip.
+start:
+  - do: Follow Lucia's map marker and buy a gun
+    where: Gellhorn Outfitters, Port Gellhorn
+    source: https://altwire.net/gta-6-chapter-2-guide/
+conditions:
+  characters:
+    - Lucia
+notes: Counts toward the optional missions for 100% (etalongame). gta.wiki's table may pair it with Checking Out, but no guide states a deadline.
+sources:
+  - https://finalboss.io/gta-6-chapter-2-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-pick-up-a-gun-mission/
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://altwire.net/gta-6-chapter-2-guide/

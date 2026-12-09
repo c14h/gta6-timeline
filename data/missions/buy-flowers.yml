@@ -1,0 +1,25 @@
+id: buy-flowers
+title: Buy Flowers
+type: task
+giver: Lucia
+requires:
+  - mission: feng-shui
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+    note: One of Lucia's errands before her release. etalongame also places it after Feng Shui.
+start:
+  - where: Flower stall, south Key Lento ($10 or $25 bouquet)
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: coming-home
+  at: start
+  status: assumed
+  note: games.gg lists it among the errands that come before Coming Home (Lucia's release), but no guide states a cutoff.
+notes: Either bouquet affects the relationship with Lucia.
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

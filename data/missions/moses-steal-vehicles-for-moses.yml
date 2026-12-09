@@ -1,0 +1,26 @@
+id: moses-steal-vehicles-for-moses
+title: Steal Vehicles for Moses
+aka:
+  - Moses' vehicle deliveries
+  - Take a Vehicle to Moses
+type: stranger
+giver: Moses Watkins
+requires:
+  - mission: daily-driver
+    source: https://finalboss.io/gta-6-moses-vehicle-deliveries
+    note: KeenGamer says it starts after Moses' introductory mission.
+start:
+  - do: Read Moses' texts. He asks for one vehicle at a time. Deliver each one with no tracker.
+    where: Moses' garage, Port Gellhorn
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+cutoff:
+  never: true
+  source: https://readdork.com/features/what-do-before-gta-6s-chapter-2
+  note: Readdork says Moses' requests remain after Checking Out. FinalBoss's Chapter 2 walkthrough says the rest can wait.
+notes: FinalBoss lists six vehicles and their pay (Yosemite $1,850, Futo $1,500, Hellion $1,400, Bandito $3,350, Vamos $4,200, Nightblade $6,310). Another guide counts seven, including the Crawler from Daily Driver. PowerPyx says Moses doesn't count toward the Strangers & Freaks trophy.
+sources:
+  - https://finalboss.io/gta-6-moses-vehicle-deliveries
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://finalboss.io/gta-6-chapter-2-walkthrough
+  - https://readdork.com/features/what-do-before-gta-6s-chapter-2
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

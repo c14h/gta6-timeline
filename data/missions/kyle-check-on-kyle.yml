@@ -1,0 +1,23 @@
+id: kyle-check-on-kyle
+title: Check on Kyle
+aka:
+  - Buddy?
+type: stranger
+giver: Kyle McKittrick
+requires:
+  - mission: kyle-collect-chemicals-for-kyle
+    source: https://finalboss.io/gta-6-kyle-questline
+    note: Kyle sends garbled texts a long while after Collect Chemicals for Kyle.
+  - chapter: 3
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+    note: ConquestCapped says the texts usually arrive mid-Chapter 3, and FinalBoss and Playday also say Chapter 3. PowerPyx lists it in Chapter 2, but its author got it halfway through Chapter 3.
+start:
+  - do: Read Kyle's texts and go to the marked barn. Police surround it, and you choose whether to help Kyle or the Mutandis agent.
+    where: McKittrick Farm, Kelly County
+    source: https://finalboss.io/gta-6-kyle-questline
+notes: Last part of Kyle's strand. Helping the police or the Mutandis agent pays $5,000; sparing Kyle pays nothing. Both endings count for Strangers & Freaks (ConquestCapped). Playday says sparing Kyle unlocks more content.
+sources:
+  - https://finalboss.io/gta-6-kyle-questline
+  - https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/

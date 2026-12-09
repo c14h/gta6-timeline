@@ -1,0 +1,24 @@
+id: alvan-missing-person
+title: Missing Person
+aka:
+  - Return to the Trophy Room
+  - Kalaga Mine
+type: stranger
+giver: Alvan West
+requires:
+  - mission: alvan-gellhorns-missing-tourists
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+    note: Triggered once the third body is reported.
+start:
+  - do: When the tip line calls back, return to the warehouse Trophy Room to confront Alvan West. If you go alone, he kidnaps your partner and you follow them to the Kalaga mine
+    where: Port Gellhorn warehouse, then the Kalaga mine in northern Leonida
+    source: https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
+cutoff:
+  never: true
+  source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  note: No guide gives a deadline, and the first part stays available after Chapter 2.
+notes: Boosts the Jason and Lucia relationship. ConquestCapped says it's solo only and ends early if both of you arrive; other guides describe it with both.
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://gta.wiki/w/Missions_in_GTA_VI

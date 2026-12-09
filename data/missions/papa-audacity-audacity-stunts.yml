@@ -1,0 +1,16 @@
+id: papa-audacity-audacity-stunts
+title: AudaCity Stunts
+type: stranger
+giver: Papa Audacity
+requires:
+  - mission: papa-audacity-quit-your-job-sell-your-house
+    source: https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+    note: Opens after Quit Your Job, Sell Your House.
+start:
+  - do: "Do the seven stunts: the Dalton Island statue, Leonida Power and Light, Ocean Beach parking, St. Vitus Medical Center, Mastadon Sand Mill, a Downtown rooftop parachute and a VCIA jump over the VICE CITY sign"
+    where: Around Vice City
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+notes: Part 4 of Papa Audacity's strand. Seven stunt spots, no reward (PowerPyx).
+sources:
+  - https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/

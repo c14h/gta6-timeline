@@ -1,0 +1,23 @@
+id: smash-out-of-a-showroom
+title: Smash Out of a Showroom
+aka:
+  - Capital Offense
+  - Banshee showroom smash
+type: task
+requires:
+  - mission: clonin-keys-makin-gs
+    source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+    note: PowerPyx says to do it once you have the Key Cloner.
+start:
+  - do: Take the blue Banshee and drive it out through the showroom window
+    where: Vehicle showroom, south Vice City
+    source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+unlocks:
+  - trophy-capital-offense
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: The trophy isn't missable.
+sources:
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.technerdiness.com/gta/gta-6-trophy-list/

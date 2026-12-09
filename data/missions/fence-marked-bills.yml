@@ -1,0 +1,16 @@
+id: fence-marked-bills
+title: Fence Marked Bills
+aka:
+  - launder marked bills
+  - Dime on the Dollar
+type: activity
+requires:
+  - mission: credit-check
+    source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+    note: Needs the Dye Pack Jammer from Credit Check.
+start:
+  - do: Sell the marked bills from bank and Payday Loans robberies to a fence
+    source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+notes: 100% needs $250,000 laundered, which also earns the Dime on the Dollar trophy (PowerPyx).
+sources:
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

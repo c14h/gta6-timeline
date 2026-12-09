@@ -1,0 +1,23 @@
+id: donnies-lost-drugs
+title: Donnie's Lost Drugs
+aka:
+  - Donnie's cocaine stash (underwater)
+type: side
+giver: Brian
+requires:
+  - mission: swamped
+    source: https://powerpyx.com/gta-6-donnies-lost-drugs-walkthrough
+    note: Starts on its own right after Swamped. nexzyapp places it after Don Gone instead.
+start:
+  - do: Search the pink area in the sea, dive to the rear compartment of the sunken boat, then deliver the package to Brian's Lockup
+    where: Off northern Key Lento, near Corsair Key
+    source: https://powerpyx.com/gta-6-donnies-lost-drugs-walkthrough
+conditions:
+  characters:
+    - Jason
+notes: Pays $1,200, which arrives in BuckMe about a day later. Not the same as Find the Lost Drugs (the four packages on land). ofzenandcomputing advises finishing it before Chapter 2 but gives no hard cutoff.
+sources:
+  - https://powerpyx.com/gta-6-donnies-lost-drugs-walkthrough
+  - https://www.ofzenandcomputing.com/gta-6-donnies-lost-drugs-side-mission/
+  - https://finalboss.io/gta-6-walkthrough
+  - https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions

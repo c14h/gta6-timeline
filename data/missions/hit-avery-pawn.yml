@@ -1,0 +1,28 @@
+id: hit-avery-pawn
+title: Hit Avery Pawn
+aka:
+  - Avery Pawn robbery
+type: task
+giver: Lucia
+requires:
+  - mission: coffee-break
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hit-avery-pawn-walkthrough/
+    note: etalongame and Altwire also say after Coffee Break.
+start:
+  - do: Rob the pawn shop, then fence the goods at Dunk's trailer
+    where: Avery Pawn, Port Gellhorn
+    source: https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/
+cutoff:
+  mission: checking-out
+  at: start
+  status: assumed
+  source: https://gta.wiki/w/Missions_in_GTA_VI
+  note: Our reading of gta.wiki's Chapter 2 optional table, which pairs it with Coffee Break and Checking Out. Altwire says later availability isn't established, and games.gg and KeenGamer give no deadline.
+notes: The take is $1,000 to $10,000, depending on what you grab (KeenGamer).
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hit-avery-pawn-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/
+  - https://gta.wiki/w/Missions_in_GTA_VI
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://altwire.net/gta-6-chapter-2-guide/

@@ -1,0 +1,74 @@
+# GTA 6 Timeline
+
+A community-maintained dependency graph of GTA 6 missions: what unlocks what and what disappears when.
+It's a static site on GitHub Pages, and contributions come in as pull requests against YAML data files.
+
+## Commands
+
+```bash
+npm install
+npm run check   # validate data (what CI runs on PRs)
+npm run build   # validate + write site/graph.json
+npm run dev     # build + serve site/ locally
+```
+
+## Layout
+
+- `data/story.yml`: the story spine. Chapters (number + name) and their story mission ids in play order.
+  This is the only place story order lives.
+- `data/missions/<id>.yml`: one file per entry of any type (story/side/stranger/task/activity/encounter).
+  The file name must equal the id. There are no chapter folders or chapter fields: story chapters come from
+  `story.yml`, and a side entry's chapter is derived from its requirements (the latest undisputed one).
+- `data/unlocks/<id>.yml`: one file per tool, app, feature, outfit, weapon, vehicle or trophy.
+- `scripts/build.mjs`: the validator and compiler. It's the source of truth for the schema
+  (`MISSION_KEYS`, `REQUIRE_KEYS`, `START_KEYS`, `CONDITION_KEYS`, `TYPES`, `KINDS`, `STATUSES`).
+- `site/index.html`: a single-file vanilla JS app with no build step. It loads `graph.json`, or `window.GRAPH` when inlined.
+- `.github/workflows/`: `validate.yml` runs on PRs and `pages.yml` deploys `site/` on pushes to main.
+
+## Data rules
+
+- `requires` = gates, a list where each item is exactly one of `mission: <id>`, `chapter: N` or `event: <text>`,
+  plus `status` (confirmed by default, or assumed/disputed), `source` (a URL, needed unless assumed) and `note`.
+- A story mission without `requires` is assumed to follow the previous one in `story.yml` (dashed "assumed" link).
+- Side content needs at least one undisputed `mission:` or `chapter:` requirement. `chapter: N` means
+  "once Chapter N begins". It compiles to an edge from the previous chapter's last story mission
+  (`chapterStart: N`), and the tree shows the entry at the top of chapter N.
+- `event:` requirements aren't graph edges. They compile to `gates` on the mission and show in the detail panel.
+- `start: [{do, where, source, note}]` = how to begin it ("go here, do that"). It's directions, not dependencies.
+  `conditions: {time, characters}` = restrictions while playing.
+- `cutoff` on side content = when it stops being available. Either one claim or a list of competing claims,
+  each `{mission, at: start|finish}` or `{chapter: N}` (= when chapter N begins), plus `status`, `source` and `note`.
+  The build picks the earliest undisputed claim as the deadline (`graph.cutoffs[].until/at`) and keeps all of them in `claims`.
+  A claim can also be `{never: true}` (stays available, i.e. not missable). With no undisputed deadline, it compiles to
+  `mission.open` and the detail panel says "not missable". Side content with no cutoff shows "no known deadline".
+- Quote any YAML text containing " #", or it's cut off as a comment. The validator rejects inline comments on values.
+- Ids are lowercase-with-dashes and must stay stable, because the site's URLs use them (`#mission/<id>`, `#unlock/<id>`).
+- Every entry needs `sources`. Where guides disagree, keep the earliest/safest claim and add the other as
+  `status: disputed` or in `note`.
+- Mission names are spoilers, so keep them out of commit and PR titles where practical.
+
+## Site notes
+
+- Views are hash-routed: `#mission/<id>`, `#unlock/<id>`, `#all`, `#missables`. No hash = the landing page
+  (`showHome`, `body.is-home`): straight into the Prologue + Chapter 1 tree, with a button to Chapter 2 and later
+  (or a hidden-content note when "Up to" is Chapter 1 or earlier).
+- Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
+  assumed story missions are folded. Each side entry is placed in a branch lane next to the requirement
+  that comes latest in the story (see `anchorOf`). Chapter-start entries get their own row at the top of their chapter.
+- Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
+- A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Up to"
+  (chapter `#spoil` + optional story mission `#spoilm`) and the "Time sensitive" switch (`#ts`), which toggles
+  the `#missables` view. The Full tree switch (`#all`, toggles the `#all` view) and the Legend popup sit at the top right of the content, below the bar.
+  The "Up to" choice lives only in the bar (no second copy on the landing page).
+- "Up to" (stored in localStorage, default Chapter 1, all missions) is one global setting. `hidden()` leaves out
+  later chapters, and within the chosen chapter anything past the chosen mission (a side entry counts from the
+  story mission that last gates it, `anchorOf`). Every view leaves hidden content out rather than blurring it,
+  and `hiddenNote` says how much was left out. Paths to hidden targets show a "further into the story" message
+  with a button to raise the setting.
+- Don't use `alert`/`confirm`, because the page is also published inside a sandboxed iframe.
+
+## Working notes
+
+Maintainers keep working docs in `Project/` (gitignored, local only). If it exists, read `Project/TASKS.md` for
+status before changing content. If it doesn't, you're in a clone without it: stick to what README.md and
+CONTRIBUTING.md cover, and track work in GitHub issues.

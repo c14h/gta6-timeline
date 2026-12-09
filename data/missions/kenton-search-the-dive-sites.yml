@@ -1,0 +1,23 @@
+id: kenton-search-the-dive-sites
+title: Search the Dive Sites
+aka:
+  - Kenton's Treasure Diving
+type: side
+giver: Kenton
+requires:
+  - mission: island-dreams
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+start:
+  - where: Island Dreams Boat Charters, Key Lento
+cutoff:
+  never: true
+  source: https://finalboss.io/gta-6-kenton-underwater-discoveries
+  note: FinalBoss says the dives stay open after the story.
+notes: Kenton is gone for all of Chapter 2, so finds can't be handed in then; he returns in Chapter 3, where clearing at least 3 dive sites leads to Maritime Dispute. 100% needs 5 of his 7 treasure sets.
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://thegameswiki.com/gta6/wiki/missable-content-and-points-of-no-return/history/da3cd3e9-fb29-4ad4-a3f3-80ff455b191e
+  - https://powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough
+  - https://timesaver.gg/blog/gta-6-100-percent-completion
+  - https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/
+  - https://finalboss.io/gta-6-kenton-underwater-discoveries

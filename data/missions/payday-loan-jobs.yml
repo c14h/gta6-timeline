@@ -1,0 +1,24 @@
+id: payday-loan-jobs
+title: Payday Loan Jobs
+aka:
+  - Payday Loans robberies
+type: activity
+requires:
+  - mission: credit-check
+    source: https://www.powerpyx.com/?p=372654
+    note: Credit Check gives the Dye Pack Jammer (Gamertagmythras says it opens payday loan robberies too).
+start:
+  - do: Rob any of the 7 Payday Loans stores, 6 in Vice-Dale and 1 Cash Flow in Kelly County
+    where: Map > Robberies > Payday Loans
+    source: https://www.powerpyx.com/?p=372654
+cutoff:
+  never: true
+  source: https://www.powerpyx.com/?p=372654
+  note: KeenGamer says small banks and Payday Loans keep paying into Chapter 4, until the big bank vaults.
+notes: 7 stores, and 100% needs all of them. Yasmani's Payday Loan Jobs sends you to two of them. Robbing the Little Cuba store again as Lucia and escaping on foot gives the Bad Luck, I Guess trophy (PowerPyx); Technerdiness says the trigger isn't confirmed. The cash comes as marked bills, see Fence Marked Bills.
+sources:
+  - https://www.powerpyx.com/?p=372654
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-3-walkthrough
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.technerdiness.com/gta/gta-6-trophy-list/

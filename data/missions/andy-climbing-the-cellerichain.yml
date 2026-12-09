@@ -1,0 +1,25 @@
+id: andy-climbing-the-cellerichain
+title: Climbing the Cellerichain
+type: stranger
+giver: Andy
+requires:
+  - mission: mami-knows-best
+    source: https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
+    note: KeenGamer and Playday also say after Mami Knows Best and Car Service.
+  - mission: car-service
+    source: https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
+start:
+  - do: Andy calls Lucia, then texts her address. Go to Andy's house and make three package deliveries.
+    where: Andy's house, Belville, Leonard County
+    source: https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
+conditions:
+  characters:
+    - Lucia
+notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. First of Andy's five Cellerica missions. Gives Pure Manifestick and a Cellerica Cap. Games.gg says a magazine is in Andy's garage. PowerPyx says Andy's strand doesn't count toward Strangers & Freaks.
+sources:
+  - https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-climbing-the-cellerichain-walkthrough-3-deliveries/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/
+  - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

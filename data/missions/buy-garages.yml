@@ -1,0 +1,19 @@
+id: buy-garages
+title: Buy Garages
+aka:
+  - Little Boxes
+type: activity
+requires:
+  - mission: daily-driver
+    source: https://www.gameleap.com/articles/gta-6-phone-apps
+    note: The Vice City Real Estate app arrives after Daily Driver.
+start:
+  - do: Buy garages through the Vice City Real Estate app
+    source: https://www.gameleap.com/articles/gta-6-phone-apps
+cutoff:
+  never: true
+  source: https://www.gameleap.com/articles/gta-6-phone-apps
+notes: 8 garages cost $160,000 in total, and owning all of them earns the Little Boxes trophy. Free spaces also let you register more cars with Scooter Bros. Not on the 100% checklist.
+sources:
+  - https://www.gameleap.com/articles/gta-6-phone-apps
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

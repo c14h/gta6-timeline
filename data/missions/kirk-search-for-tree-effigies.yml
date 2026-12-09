@@ -1,0 +1,9 @@
+id: kirk-search-for-tree-effigies
+title: Search for Tree Effigies
+type: stranger
+giver: Kirk
+requires:
+  - mission: kirk-search-for-the-skunk-ape
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

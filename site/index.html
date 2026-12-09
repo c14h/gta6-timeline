@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Timeline — what unlocks what, and what's gone if you wait</title>
+<meta name="description" content="A player-maintained timeline of GTA 6: which missions unlock what, and which side content disappears as the story moves on.">
+<style>
+  :root {
+    --bg: #120d1c; --panel: #1c1529; --panel2: #251c36; --line: #3a2d52;
+    --text: #f3ecff; --muted: #a798c2; --pink: #ff4fa3; --teal: #2fe0d0; --amber: #ffb347;
+    --assumed: #6d5f88;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 500px at 70% -10%, #3a1640 0%, transparent 60%), var(--bg); color: var(--text); font: 15px/1.45 var(--font); min-height: 100vh; }
+  a { color: var(--teal); }
+  .bar { position: sticky; top: 0; z-index: 10; background: #110d1bdd; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  /* sticky bar: logo and search on top, then "Up to" chapter + mission and the Time sensitive switch */
+  .barin { max-width: 980px; margin: 0 auto; padding: 10px 20px 8px; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .logo span { background: linear-gradient(90deg, var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* search sits small next to the logo and widens while in use */
+  .bar .search { margin-left: auto; flex: 0 1 170px; min-width: 0; transition: flex-basis .2s ease; }
+  .bar .search:focus-within, .bar .search.used { flex-basis: 400px; }
+  .bar .search input { padding: 7px 12px 7px 32px; font-size: 14px; border-radius: 999px; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a798c2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 11px 50%; }
+  .controls { flex-basis: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lim { color: var(--muted); font-size: 13px; }
+  .controls select { padding: 6px 10px; font-size: 13px; max-width: 230px; text-overflow: ellipsis; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; margin-left: 6px; white-space: nowrap; user-select: none; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch .sw { width: 34px; height: 20px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); position: relative; transition: background .15s; flex: none; }
+  .switch .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
+  .switch input:checked + .sw { background: #ffb34733; border-color: var(--amber); }
+  .switch input:checked + .sw::after { transform: translateX(14px); background: var(--amber); }
+  .switch:has(input:checked) { color: var(--text); }
+  .switch input:focus-visible + .sw { box-shadow: 0 0 0 3px #ff4fa355; }
+  /* below the bar: Full tree and the Legend, top right of the content */
+  .tools { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 0 0 8px; }
+  .tools .btn { padding: 6px 12px; font-size: 13px; }
+  .switch.teal input:checked + .sw { background: #2fe0d026; border-color: var(--teal); }
+  .switch.teal input:checked + .sw::after { background: var(--teal); }
+  .tools .legend { left: auto; right: 0; }
+  @media (max-width: 720px) {
+    .barin { padding: 8px 14px 7px; gap: 7px 8px; }
+    .logo { font-size: 17px; }
+    .bar .search { flex-basis: 120px; }
+    .bar .search:focus-within, .bar .search.used { flex: 1 1 auto; }
+    .barin:has(.search:focus-within) .logo { display: none; }
+    .controls { gap: 6px; }
+    .controls select { max-width: 118px; padding: 6px 8px; }
+    #spoilm { max-width: 100px; }
+    .switch { margin-left: 2px; gap: 6px; font-size: 12px; }
+  }
+  @media (max-width: 420px) { .lim { display: none; } }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  .search { position: relative; }
+  .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
+  .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #ff4fa333; }
+  .sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: none; max-height: 340px; overflow-y: auto; box-shadow: 0 12px 30px #0008; }
+  .sugg button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 10px 14px; background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; }
+  .sugg button:hover, .sugg button.on { background: #ff4fa322; }
+  .sugg small { color: var(--muted); white-space: nowrap; }
+  .sugg .later { color: var(--pink); border: 1px solid #ff4fa366; border-radius: 999px; padding: 0 6px; }
+  .sugg button.more { border-top: 1px solid var(--line); color: var(--pink); }
+  select, .btn { font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+  .btn:hover { border-color: var(--pink); }
+  .key { position: relative; }
+  .key summary { list-style: none; }
+  .key summary::-webkit-details-marker { display: none; }
+  .key[open] summary { border-color: var(--pink); }
+  .legend { position: absolute; left: 0; top: calc(100% + 6px); max-width: calc(100vw - 24px); z-index: 15; width: 300px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 30px #0008; }
+  .legend i { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--teal); }
+  .legend i.as { border-top: 2px dashed var(--assumed); }
+  .legend i.dp { border-top: 2px dotted var(--pink); }
+  .legend b { color: var(--text); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+  .legend i.edge { width: 4px; height: 16px; border: 0; border-radius: 2px; margin: 0 28px 0 11px; background: #5d5079; }
+  .legend i.edge.miss { background: var(--amber); } .legend i.edge.open { background: var(--teal); }
+  .legend .icons { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .legend i.it { width: 10px; height: 10px; border: 2px solid var(--amber); border-radius: 3px; }
+
+  .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+  .summary h2 { margin: 0 0 4px; font-size: 20px; }
+  .summary p { margin: 6px 0 0; color: var(--muted); }
+  .summary p b { color: var(--text); }
+
+  /* tree */
+  .tree { position: relative; }
+  .tree svg.edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; opacity: .55; }
+  .tree svg.edges path { stroke-width: 1.5; }
+  .band { margin: 0 0 6px; }
+  .bandlabel { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .bandlabel::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .row { display: flex; gap: 12px; justify-content: center; margin: 0 0 22px; flex-wrap: wrap; }
+  .node { position: relative; z-index: 1; min-width: 180px; max-width: 280px; padding: 9px 13px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; text-align: left; color: var(--text); font: inherit; }
+  .node:hover { border-color: var(--teal); }
+  .node .t { font-weight: 600; }
+  .node .m { font-size: 12px; color: var(--muted); }
+  .node.target { border: 2px solid var(--pink); box-shadow: 0 0 0 4px #ff4fa322, 0 0 30px #ff4fa333; }
+  .node.item { border: 2px solid var(--amber); background: #2a1f14; }
+  .node.item .m { color: var(--amber); }
+  .node.collapsed { background: none; border-style: dashed; color: var(--muted); text-align: center; }
+  .node.spoiler .t { filter: blur(6px); user-select: none; }
+  /* side cards: the left edge says whether it's missable (amber), confirmed not missable (teal) or unknown (grey) */
+  .node.side { border-left: 4px solid #5d5079; }
+  .node.side.av-miss { border-left-color: var(--amber); }
+  .node.side.av-open { border-left-color: var(--teal); }
+  .ti { display: inline-block; width: 1.3em; margin-right: 4px; text-align: center; font-size: 14px; }
+  .node .cut { font-size: 12px; color: var(--amber); margin-top: 2px; }
+  .okline { color: var(--teal); }
+  .node .due { display: inline-block; font-size: 12px; color: var(--amber); background: #ffb34718; border: 1px solid #ffb34744; border-radius: 999px; padding: 1px 8px; margin-top: 6px; }
+  .group { margin: 0 0 22px; }
+  .group h3 { font-size: 15px; margin: 0 0 10px; color: var(--amber); }
+  .group .row { justify-content: flex-start; margin: 0; }
+  .group p { color: var(--muted); margin: -4px 0 10px; font-size: 13px; }
+  .lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 0 0 22px; }
+  .lane.single { grid-template-columns: minmax(0, 1fr); }
+  .spine { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .lane:not(.single) .spine .node { width: 100%; min-width: 0; max-width: 300px; }
+  .branches { display: flex; flex-direction: column; gap: 8px; }
+  .br { position: relative; }
+  .br > .node { width: 100%; min-width: 0; max-width: none; padding: 7px 11px; }
+  .br > .node .t { font-size: 14px; }
+  .nest { margin: 8px 0 0 12px; padding-left: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .startlabel { font-size: 12px; color: var(--muted); margin: 0 0 2px 2px; }
+  .also { font-size: 12px; color: var(--muted); margin: 4px 0 0 4px; }
+
+  /* detail drawer */
+  .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s ease; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
+  .drawer.open { transform: none; }
+  .drawer h3 { margin: 4px 0 2px; font-size: 22px; }
+  .drawer .close { float: right; }
+  .drawer dl { margin: 16px 0; }
+  .drawer dt { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 14px; }
+  .drawer dd { margin: 4px 0 0; }
+  .drawer ul { margin: 4px 0 0; padding-left: 18px; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 6px; margin-left: 6px; }
+  .tag.ok { background: #2fe0d022; color: var(--teal); }
+  .tag.as { background: #6d5f8833; color: #c3b6dd; }
+  .tag.dp { background: #ff4fa322; color: var(--pink); }
+  .tag a { color: inherit; }
+  .drawer .sub2 { color: var(--muted); font-size: 13px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .actions a { text-decoration: none; }
+  .linkbtn { background: none; border: 0; color: var(--teal); font: inherit; padding: 0; cursor: pointer; text-decoration: underline; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+  footer a { color: var(--muted); }
+
+  /* landing */
+  body:not(.is-home) #more { display: none; }
+  main { padding-top: 10px; }
+  .is-home #summary { display: none; }
+  .hiddennote { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 24px; }
+  #more { text-align: center; margin: 4px 0 30px; }
+  #more .btn { padding: 12px 18px; border-color: var(--pink); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="barin">
+    <a class="logo" href="#" aria-label="GTA 6 Timeline home">GTA 6 <span>Timeline</span></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search missions and unlocks">
+      <div class="sugg" id="sugg" role="listbox"></div>
+    </div>
+    <div class="controls">
+      <span class="lim">Up to</span>
+      <select id="spoil" aria-label="Up to chapter"></select>
+      <select id="spoilm" aria-label="Up to mission"></select>
+      <label class="switch" title="Only what disappears as the story moves on"><input type="checkbox" id="ts"><span class="sw" aria-hidden="true"></span>Time sensitive</label>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="tools">
+      <label class="switch teal" title="Every chapter up to your setting, not just the Prologue and Chapter 1"><input type="checkbox" id="all"><span class="sw" aria-hidden="true"></span>Full tree</label>
+      <details class="key">
+        <summary class="btn" aria-label="What the colours, lines and symbols mean">Legend</summary>
+        <div class="legend" role="note">
+          <b>Side content</b>
+          <span><i class="edge miss"></i>missable: gone at some point</span>
+          <span><i class="edge open"></i>not missable (a guide says so)</span>
+          <span><i class="edge unk"></i>no known deadline yet</span>
+          <span class="icons"><span>📍 side mission</span><span>🎭 stranger</span><span>⚡ encounter</span><span>📋 task</span><span>🎯 activity</span></span>
+          <b>Lines</b>
+          <span><i></i>confirmed link (has a source)</span>
+          <span><i class="as"></i>assumed (story order or unconfirmed)</span>
+          <span><i class="dp"></i>disputed (guides disagree)</span>
+          <span><i class="it"></i>unlock (tool, app, feature)</span>
+        </div>
+      </details>
+  </div>
+  <div id="summary"></div>
+  <div class="tree" id="tree"></div>
+  <div id="more"><button class="btn" id="expand">Show the full tree →</button></div>
+</main>
+<aside class="drawer" id="drawer" aria-live="polite"></aside>
+<footer id="foot"></footer>
+
+<script>
+(async function () {
+  const G = window.GRAPH || await fetch("graph.json").then(r => r.json());
+  const REPO = G.repo || "c14h/gta6-timeline";
+  const M = new Map(G.missions.map(m => [m.id, m]));
+  const I = new Map(G.items.map(i => [i.id, i]));
+  const chapName = c => c === 0 ? "Prologue" : `Chapter ${c}` + (G.chapters.find(x => x.chapter === c)?.name ? ` · ${G.chapters.find(x => x.chapter === c).name}` : "");
+  const inE = new Map(), outE = new Map();
+  for (const e of G.edges) { (inE.get(e.to) || inE.set(e.to, []).get(e.to)).push(e); (outE.get(e.from) || outE.set(e.from, []).get(e.from)).push(e); }
+  const unlockedBy = new Map(); for (const e of G.itemEdges) (unlockedBy.get(e.to) || unlockedBy.set(e.to, []).get(e.to)).push(e.from);
+  const unlocksOf = id => G.itemEdges.filter(e => e.from === id).map(e => e.to);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const statusTag = (st, src) => { const cls = st === "confirmed" ? "ok" : st === "disputed" ? "dp" : "as"; return `<span class="tag ${cls}">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${st}</a>` : st}</span>`; };
+  const chapShort = c => chapName(c).split(" · ")[0];
+  const sourceList = srcs => `<ul>${(srcs || []).map(s => `<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ""))}</a></li>`).join("")}</ul>`;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  // ---- header ----
+  const nStatus = st => G.edges.filter(e => e.status === st).length;
+  document.getElementById("foot").innerHTML =
+    `${G.missions.filter(m => m.type === "story").length} story missions · ${G.missions.filter(m => m.type !== "story").length} side missions &amp; encounters · ${G.items.length} unlocks · ` +
+    `${nStatus("confirmed")} confirmed / ${nStatus("assumed")} assumed${nStatus("disputed") ? ` / ${nStatus("disputed")} disputed` : ""} links (<a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">help confirm them</a>).<br>` +
+    `Community project, not affiliated with Rockstar Games. Data updated ${new Date(G.generated).toLocaleDateString()}. <a href="https://github.com/${REPO}">Source &amp; contributions on GitHub</a>.`;
+
+  // ---- spoiler limit ----
+  const spoil = document.getElementById("spoil");
+  const chs = G.chapters.map(c => c.chapter);
+  const limitLabel = c => c === 99 ? "Everything" : c === 0 ? "Prologue" : `Chapter ${c}`;
+  spoil.innerHTML = [...chs, 99].map(c => `<option value="${c}">${limitLabel(c)}</option>`).join("");
+  // "Up to" is a chapter plus, optionally, a story mission in it. Everything past that point is left out of every view.
+  const spoilm = document.getElementById("spoilm");
+  const storyOf = c => G.missions.filter(m => m.type === "story" && m.chapter === c).sort((a, b) => a.order - b.order);
+  function fillMissions() {
+    const ms = storyOf(+spoil.value);
+    spoilm.hidden = ms.length < 2; // Prologue (one mission) and Everything have nothing to narrow
+    spoilm.innerHTML = `<option value="">All missions</option>` + ms.map(m => `<option value="${m.id}">#${m.order} · ${esc(m.title)}</option>`).join("");
+    spoilm.value = ms.some(m => m.id === store.get("spoilm")) ? store.get("spoilm") : "";
+  }
+  spoil.value = store.get("spoil") || (chs.includes(1) ? "1" : "99"); // new visitors: spoiler-free up to Chapter 1
+  fillMissions();
+  const limit = () => +spoil.value;
+  const limitMission = () => spoilm.hidden || !spoilm.value ? null : M.get(spoilm.value);
+  const limitText = () => limitMission() ? `${limitLabel(limit())}, mission #${limitMission().order}` : limitLabel(limit());
+  // a side entry sits at the story mission that last gates it (see anchorOf); it's hidden when that's past the limit
+  const posOf = m => m.type === "story" ? storyPos.get(m.id) : anchorOf(m.id).pos;
+  const hidden = m => {
+    if (!m) return false;
+    if (m.chapter !== limit()) return m.chapter > limit();
+    const lm = limitMission();
+    return !!lm && posOf(m) > storyPos.get(lm.id);
+  };
+  // this line says what was left out
+  const hiddenNote = (n, what) => n ? `<p class="hiddennote">${n} more ${n === 1 ? what[0] : what[1]} past ${esc(limitText())} ${n === 1 ? "is" : "are"} hidden. Change "Up to" at the top to see ${n === 1 ? "it" : "them"}.</p>` : "";
+  spoil.onchange = () => { store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
+  spoilm.onchange = () => { store.set("spoilm", spoilm.value); route(); };
+
+  // ---- search ----
+  const entries = [
+    // an unlock belongs to the earliest chapter of the missions that give it
+    ...G.items.map(i => { const ch = Math.min(...(unlockedBy.get(i.id) || []).map(mid => M.get(mid).chapter), 99); return { kind: "item", id: i.id, label: i.name, hint: i.kind, keys: [i.name], ch: ch === 99 ? 0 : ch }; }),
+    // a side entry can also be found by who gives it ("kirk" finds every part of Kirk's strand)
+    ...G.missions.map(m => ({ kind: "mission", id: m.id, label: m.title, hint: [m.type !== "story" && m.type, m.giver].filter(Boolean).join(" · "), keys: [m.title, ...(m.aka || []), ...(m.objectives || []), ...(m.giver ? [m.giver] : [])], m, ch: m.chapter })),
+  ];
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const q = document.getElementById("q"), sugg = document.getElementById("sugg");
+  // results past "Up to" are left out; the list offers to include them (for this search only) and marks them as later
+  let hits = [], sel = 0, searchAll = false;
+  function suggest() {
+    const t = norm(q.value);
+    if (!t) { sugg.style.display = "none"; searchAll = false; return; }
+    const all = entries.map(e => {
+      const best = Math.max(...e.keys.map(k => { const n = norm(k); return n === t ? 3 : n.startsWith(t) ? 2 : n.includes(t) ? 1 : t.split(" ").every(w => n.includes(w)) ? 0.5 : 0; }));
+      return { e, s: best && best + (e.kind === "item" ? 0.2 : 0) }; // unlocks rank a little higher, but only when they match
+    }).filter(h => h.s > 0).sort((a, b) => b.s - a.s).map(h => h.e);
+    const later = e => e.m ? hidden(e.m) : (unlockedBy.get(e.id) || []).length > 0 && unlockedBy.get(e.id).every(mid => hidden(M.get(mid))), nLater = all.filter(later).length;
+    hits = (searchAll ? all : all.filter(e => !later(e))).slice(0, searchAll ? 12 : 8);
+    sel = 0;
+    const row = (e, i) => `<button role="option" class="${i === 0 ? "on" : ""}" data-i="${i}"><span>${esc(e.label)}${(() => { const k = e.m && !norm(e.label).includes(t) && e.keys.slice(1).find(k => k !== e.m.giver && norm(k).includes(t)); return k ? ` <small>(${esc(k)})</small>` : ""; })()}</span><small>${[esc(e.hint), later(e) ? `<span class="later">${esc(limitLabel(e.ch))}</span>` : e.m ? esc(limitLabel(e.ch)) : ""].filter(Boolean).join(" · ")}</small></button>`;
+    sugg.innerHTML = (hits.length ? hits.map(row).join("") : `<button disabled><span>${nLater ? `Nothing up to ${esc(limitText())}` : "No match"}</span></button>`)
+      + (nLater && !searchAll ? `<button class="more" data-all><span>Search all chapters</span><small>${nLater} more · may spoil</small></button>` : "");
+    sugg.style.display = "block";
+  }
+  q.addEventListener("input", () => { searchAll = false; suggest(); });
+  q.addEventListener("keydown", ev => {
+    if (sugg.style.display !== "block" || !hits.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); sel = (sel + (ev.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; [...sugg.children].forEach((b, i) => b.classList.toggle("on", i === sel)); }
+    if (ev.key === "Enter") { ev.preventDefault(); go(hits[sel]); }
+    if (ev.key === "Escape") sugg.style.display = "none";
+  });
+  sugg.addEventListener("click", ev => {
+    if (ev.target.closest("button[data-all]")) { ev.stopPropagation(); searchAll = true; suggest(); q.focus(); return; }
+    const b = ev.target.closest("button[data-i]"); if (b) go(hits[+b.dataset.i]);
+  });
+  // open the key popup toward whichever side has room
+  document.addEventListener("click", ev => {
+    if (!ev.target.closest(".search")) sugg.style.display = "none";
+    const key = document.querySelector(".key"); if (key.open && !ev.target.closest(".key")) key.open = false;
+  });
+  function go(e) { sugg.style.display = "none"; q.value = e.label; location.hash = (e.kind === "item" ? "unlock/" : "mission/") + e.id; }
+
+  document.getElementById("expand").onclick = () => { location.hash = "all"; };
+  // Full tree: every chapter up to "Up to"; off goes back to the landing tree
+  const full = document.getElementById("all");
+  full.onchange = () => { q.value = ""; location.hash = full.checked ? "all" : ""; };
+  // Time sensitive: switches to the "Before it's gone" list and back to the tree
+  const ts = document.getElementById("ts");
+  ts.onchange = () => { q.value = ""; location.hash = ts.checked ? "missables" : ""; };
+  // the search stays wide while it holds text
+  q.addEventListener("input", () => q.closest(".search").classList.toggle("used", !!q.value));
+  const cutOf = new Map((G.cutoffs || []).map(c => [c.id, c]));
+  // the other way round: side entries whose (safest) deadline is this mission, split by "before it starts" / "before it ends"
+  const dueBy = new Map();
+  for (const c of G.cutoffs || []) { const d = dueBy.get(c.until) || dueBy.set(c.until, { start: [], finish: [] }).get(c.until); d[c.at === "finish" ? "finish" : "start"].push(c.id); }
+  const dueOf = id => { const d = dueBy.get(id); if (!d) return null; const f = l => l.filter(x => !hidden(M.get(x))); const r = { start: f(d.start), finish: f(d.finish) }; return r.start.length + r.finish.length ? r : null; };
+  // a cutoff (or one claim of it): "until <mission> starts/is finished", or "until Chapter N begins"
+  // "mission #20 · Swamped" (story position, with the chapter when it's a different one), so it can't be read as a chapter name
+  const missionRef = (t, fromCh) => hidden(t) ? "a later mission"
+    : t.type === "story" ? `${fromCh !== undefined && fromCh !== t.chapter ? chapShort(t.chapter) + " " : ""}mission #${t.order} · ${t.title}` : t.title;
+  const cutWhen = (c, short) => {
+    if (c.never) return short ? "never closes" : "Stays available for the rest of the game";
+    if (c.chapter !== undefined) return short ? `until ${chapShort(c.chapter)}` : `Until <b>${esc(chapShort(c.chapter))}</b> begins`;
+    const t = M.get(c.until), nm = missionRef(t, M.get(c.id)?.chapter);
+    return short ? `until ${nm} ${c.at === "finish" ? "ends" : "starts"}` : `Until <b>${esc(nm)}</b> ${c.at === "finish" ? "is finished" : "starts"}`;
+  };
+  const cutText = (c, short) => short
+    ? `⏳ ${cutWhen(c, true)}${c.status === "assumed" ? " (estimate)" : ""}${c.claims ? " · guides differ" : ""}`
+    : cutWhen(c);
+
+  // ---- graph helpers ----
+  function ancestors(id) {
+    const seen = new Set([id]), stack = [id];
+    while (stack.length) for (const e of inE.get(stack.pop()) || []) if (!seen.has(e.from)) { seen.add(e.from); stack.push(e.from); }
+    return seen;
+  }
+  // longest-path layering over a node subset
+  function layers(ids) {
+    const L = new Map(), set = new Set(ids);
+    const f = id => { if (L.has(id)) return L.get(id); L.set(id, 0); let l = 0; for (const e of inE.get(id) || []) if (set.has(e.from)) l = Math.max(l, f(e.from) + 1); L.set(id, l); return l; };
+    for (const id of set) f(id);
+    return L;
+  }
+
+  // Build a display list: rows of nodes, collapsing long boring runs of assumed links.
+  // Side entries hang off the story spine. Each one is attached to the requirement that comes latest in the story
+  // (nested under a side entry when that is the latest); any other undisputed requirements are shown as "also needs".
+  const storyPos = new Map(G.missions.filter(m => m.type === "story").map((m, i) => [m.id, i]));
+  const anchorMemo = new Map();
+  function anchorOf(id) {
+    if (anchorMemo.has(id)) return anchorMemo.get(id);
+    anchorMemo.set(id, { parent: null, pos: -1, also: [] });
+    // disputed requirements don't place the card or show as "also needs" (the detail panel still lists them)
+    const es = inE.get(id) || [], firm = es.filter(e => e.status !== "disputed");
+    const ps = (firm.length ? firm : es).map(e => e.from);
+    const posOf = pid => storyPos.has(pid) ? storyPos.get(pid) : anchorOf(pid).pos;
+    let best = null;
+    for (const pid of ps) if (!best || posOf(pid) > posOf(best) || (posOf(pid) === posOf(best) && !storyPos.has(pid))) best = pid;
+    const a = { parent: best, pos: best ? posOf(best) : -1, also: ps.filter(x => x !== best) };
+    anchorMemo.set(id, a); return a;
+  }
+
+  function buildView(ids, { target, collapse }) {
+    const story = ids.filter(id => M.get(id).type === "story"), set = new Set(story), all = new Set(ids);
+    const children = new Map(), startChapter = new Map();
+    for (const id of ids) if (M.get(id).type !== "story") {
+      const a = anchorOf(id); if (!a.parent || !all.has(a.parent)) continue;
+      // "available once chapter N begins": shown at the top of chapter N rather than beside the mission before it
+      const cs = (inE.get(id) || []).find(e => e.from === a.parent && e.chapterStart !== undefined);
+      const key = cs ? "start:" + a.parent : a.parent;
+      if (cs) startChapter.set(key, cs.chapterStart);
+      (children.get(key) || children.set(key, []).get(key)).push(id);
+    }
+    const L = layers(story);
+    const deg = id => ({ i: (inE.get(id) || []).filter(e => set.has(e.from)), o: (outE.get(id) || []).filter(e => set.has(e.to)) });
+    const keep = id => {
+      if (!collapse || id === target) return true;
+      const d = deg(id);
+      if (unlocksOf(id).length || children.has(id) || children.has("start:" + id) || dueOf(id)) return true;
+      if (d.i.length !== 1 || d.o.length !== 1) return true;
+      if (!d.i[0].inferred || !d.o[0].inferred) return true;
+      return false;
+    };
+    const rows = new Map();
+    for (const id of story) { const l = L.get(id); (rows.get(l) || rows.set(l, []).get(l)).push(id); }
+    const out = []; let run = null;
+    for (const l of [...rows.keys()].sort((a, b) => a - b)) {
+      const r = rows.get(l);
+      if (r.length === 1 && !keep(r[0])) {
+        const m = M.get(r[0]);
+        if (run && run.chapter === m.chapter) { run.ids.push(r[0]); continue; }
+        if (run) out.push(run);
+        run = { collapsed: true, chapter: m.chapter, ids: [r[0]] };
+        continue;
+      }
+      if (run) { out.push(run); run = null; }
+      out.push({ chapter: Math.min(...r.map(id => M.get(id).chapter)), ids: r });
+      for (const id of r) if (children.has("start:" + id)) out.push({ chapter: startChapter.get("start:" + id), ids: [], starts: "start:" + id });
+    }
+    if (run) out.push(run);
+    const rowsOut = out.map(r => r.collapsed && r.ids.length < 3 ? r.ids.map(id => ({ chapter: r.chapter, ids: [id] })) : [r]).flat();
+    rowsOut.children = children;
+    return rowsOut;
+  }
+
+  const TYPE_ICON = { side: "📍", stranger: "🎭", encounter: "⚡", task: "📋", activity: "🎯" };
+  const TYPE_NAME = { side: "Side mission", stranger: "Stranger", encounter: "Encounter", task: "Task", activity: "Activity" };
+  function nodeHTML(id, target) {
+    const m = M.get(id), sp = hidden(m);
+    const cls = ["node", id === target ? "target" : "", sp ? "spoiler" : "", m.type !== "story" ? `side ${cutOf.has(id) ? "av-miss" : m.open ? "av-open" : "av-unknown"}` : ""].join(" ");
+    const c = cutOf.get(id), due = m.type === "story" ? dueOf(id) : null;
+    const meta = m.type === "story" ? `${esc(chapName(m.chapter).split(" · ")[0])} · #${m.order}${!sp && m.objectives?.length ? " · " + esc(m.objectives[0]) : ""}` : `${esc(chapName(m.chapter).split(" · ")[0])}${m.giver ? " · " + esc(m.giver) : ""}${m.conditions?.characters?.length === 1 ? " · " + esc(m.conditions.characters[0]) + " only" : ""}`;
+    return `<button class="${cls}" data-id="${id}"><div class="t">${m.type !== "story" ? `<span class="ti" title="${TYPE_NAME[m.type]}" aria-label="${TYPE_NAME[m.type]}">${TYPE_ICON[m.type]}</span>` : ""}${esc(sp ? "Hidden mission name" : m.title)}</div><div class="m">${meta}</div>${c && !sp ? `<div class="cut">${esc(cutText(c, true))}</div>` : ""}${due && !sp ? `<div class="due" title="Side content that's gone once this mission ${due.start.length ? "starts" : "ends"}">⏳ ${due.start.length + due.finish.length} to do before this</div>` : ""}</button>`;
+  }
+
+  function render(view, { target, items = [] }) {
+    const tree = document.getElementById("tree"), children = view.children || new Map(), lane = children.size > 0;
+    const branchHTML = id => (children.get(id) || []).map(c => {
+      const also = anchorOf(c).also.filter(x => x !== id);
+      return `<div class="br">${nodeHTML(c, target)}${also.length ? `<div class="also">also needs ${also.map(x => esc(hidden(M.get(x)) ? "a hidden mission" : M.get(x).title)).join(", ")}</div>` : ""}${children.has(c) ? `<div class="nest">${branchHTML(c)}</div>` : ""}</div>`;
+    }).join("");
+    let html = "", lastCh = null, k = 0;
+    for (const row of view) {
+      if (row.chapter !== lastCh) { html += `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`; lastCh = row.chapter; }
+      const spine = row.collapsed
+        ? `<button class="node collapsed" data-run="${k}" data-first="${row.ids[0]}" data-last="${row.ids.at(-1)}">⋯ ${row.ids.length} story missions in a row ⋯<div class="m">tap to expand</div></button>`
+        : row.ids.map(id => nodeHTML(id, target)).join("");
+      const br = row.starts ? `<div class="startlabel">Available once ${esc(chapShort(row.chapter))} begins</div>${branchHTML(row.starts)}` : row.collapsed ? "" : row.ids.map(branchHTML).join("");
+      html += `<div class="lane${lane ? "" : " single"}"><div class="spine">${spine}</div>${lane ? `<div class="branches">${br}</div>` : ""}</div>`;
+      k++;
+    }
+    if (items.length) html += `<div class="bandlabel">Unlocks</div><div class="lane single"><div class="spine">${items.map(i => `<button class="node item" data-item="${i}"><div class="t">${esc(I.get(i).name)}</div><div class="m">${esc(I.get(i).kind)}</div></button>`).join("")}</div></div>`;
+    tree.innerHTML = html + `<svg class="edges"></svg>`;
+    tree.querySelectorAll("[data-run]").forEach(b => b.onclick = () => { const ch = view.children; view = view.flatMap((r, i) => i === +b.dataset.run ? r.ids.map(id => ({ chapter: r.chapter, ids: [id] })) : [r]); view.children = ch; window.__last = [view, { target, items }]; render(view, { target, items }); });
+    tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
+    tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
+    requestAnimationFrame(() => drawEdges(view, target, items));
+  }
+
+  function drawEdges(view, target, items) {
+    const tree = document.getElementById("tree"), svg = tree.querySelector("svg.edges"), box = tree.getBoundingClientRect();
+    const pos = new Map(), any = new Map();
+    tree.querySelectorAll(".spine [data-id]").forEach(el => pos.set(el.dataset.id, el.getBoundingClientRect()));
+    tree.querySelectorAll("[data-id]").forEach(el => any.set(el.dataset.id, el.getBoundingClientRect()));
+    tree.querySelectorAll("[data-run]").forEach(el => { const r = el.getBoundingClientRect(); pos.set("run:" + el.dataset.first, r); pos.set("runend:" + el.dataset.last, r); });
+    tree.querySelectorAll("[data-item]").forEach(el => pos.set("item:" + el.dataset.item, el.getBoundingClientRect()));
+    const at = (id, end) => pos.get(id) || pos.get(end ? "runend:" + id : "run:" + id);
+    const line = (a, b, cls) => {
+      if (!a || !b) return "";
+      const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top, x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top, my = (y1 + y2) / 2;
+      const style = cls === "as" ? `stroke="#6d5f88" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : cls === "it" ? `stroke="#ffb347"` : `stroke="#2fe0d0"`;
+      return `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke-width="2" ${style}/>`;
+    };
+    const shown = new Set(view.flatMap(r => r.ids));
+    let p = "";
+    for (const e of G.edges) {
+      if (!shown.has(e.from) || !shown.has(e.to)) continue;
+      const a = at(e.from, true), b = at(e.to, false);
+      if (a === b) continue; // inside a collapsed run
+      p += line(a, b, e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok");
+    }
+    // side entries: connect each card to what it hangs off (a story mission, the chapter start or a parent side entry)
+    const styleOf = (from, to) => { const e = G.edges.find(x => x.from === from && x.to === to); return !e ? "as" : e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok"; };
+    const spineNode = tree.querySelector(".spine .node:not(.collapsed)"), spineX = spineNode ? spineNode.getBoundingClientRect().left + spineNode.getBoundingClientRect().width / 2 - box.left : null;
+    const side = (d, cls) => p += `<path d="${d}" fill="none" stroke-width="2" ${cls === "as" ? `stroke="#6d5f88" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : `stroke="#2fe0d0"`}/>`;
+    tree.querySelectorAll(".branches .br > [data-id]").forEach(el => {
+      const id = el.dataset.id, c = el.getBoundingClientRect(), br = el.parentElement, holder = br.parentElement;
+      const x2 = c.left - box.left, y2 = c.top + 22 - box.top;
+      if (holder.classList.contains("nest")) {           // under a parent side entry: elbow down its left edge
+        const pEl = holder.parentElement.querySelector(":scope > [data-id]"), pr = pEl.getBoundingClientRect(), x1 = pr.left + 12 - box.left;
+        side(`M${x1},${pr.bottom - box.top} V${y2 - 8} Q${x1},${y2} ${x1 + 8},${y2} H${x2}`, styleOf(pEl.dataset.id, id));
+      } else if (holder.querySelector(":scope > .startlabel")) {   // "available once chapter N begins": branch off the timeline
+        if (spineX === null) return;
+        const a = anchorOf(id).parent, y1 = holder.querySelector(".startlabel").getBoundingClientRect().top - box.top;
+        side(`M${spineX},${y1} V${y2 - 10} Q${spineX},${y2} ${spineX + 10},${y2} H${x2}`, styleOf(a, id));
+      } else {                                            // beside its story mission
+        const a = anchorOf(id).parent, ar = pos.get(a); if (!ar) return;
+        const x1 = ar.right - box.left, y1 = ar.top + Math.min(ar.height / 2, 30) - box.top, xm = (x1 + x2) / 2;
+        side(`M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`, styleOf(a, id));
+      }
+    });
+    for (const e of G.itemEdges) if (items.includes(e.to)) p += line(any.get(e.from) || at(e.from, true), pos.get("item:" + e.to), "it");
+    svg.setAttribute("width", box.width); svg.setAttribute("height", box.height);
+    svg.innerHTML = p;
+  }
+  addEventListener("resize", () => { if (window.__last) render(...window.__last); });
+
+  // ---- views ----
+  function showPath(missionId, item) {
+    const target = missionId, anc = ancestors(target);
+    if (hidden(M.get(target))) {
+      const c = M.get(target).chapter;
+      document.getElementById("summary").innerHTML = `<div class="summary"><h2>That's further into the story</h2>
+        <p>${item ? "This unlock comes from" : "This mission is in"} <b>${esc(limitLabel(c))}</b>, and you're up to <b>${esc(limitText())}</b>.</p>
+        <div class="actions"><button class="btn" id="raise">Show it (set to ${esc(limitLabel(c))})</button></div></div>`;
+      document.getElementById("raise").onclick = () => setLimit(c);
+      document.getElementById("tree").innerHTML = ""; window.__last = null; return;
+    }
+    const ids = G.missions.map(m => m.id).filter(id => anc.has(id));
+    const items = item ? [item] : unlocksOf(target);
+    const m = M.get(target), direct = inE.get(target) || [];
+    const confirmedN = ids.filter(id => (inE.get(id) || []).some(e => e.status === "confirmed")).length;
+    const name = hidden(m) ? "a mission past your spoiler limit" : `<b>${esc(m.title)}</b>`;
+    const directTxt = direct.length ? direct.map(e => `${e.chapterStart !== undefined ? `the start of <b>${esc(chapShort(e.chapterStart))}</b>` : hidden(M.get(e.from)) ? "a hidden mission" : `<b>${esc(M.get(e.from).title)}</b>`} ${statusTag(e.status)}`).join(" and ") : "nothing — it's available from the start";
+    document.getElementById("summary").innerHTML = `<div class="summary">
+      <h2>${item ? `How to get: ${esc(I.get(item).name)}` : `How to reach: ${hidden(m) ? "Hidden mission" : esc(m.title)}`}</h2>
+      ${item ? `<p>Unlocked by ${name} (${esc(chapName(m.chapter))}${m.order ? `, mission #${m.order}` : ""}).${I.get(item).notes ? " " + esc(I.get(item).notes) : ""}</p>` : ""}
+      <p>Directly requires ${directTxt}. In total, <b>${ids.length - 1}</b> earlier missions lead here${confirmedN ? `, ${confirmedN} with a confirmed link` : ""}.</p>
+    </div>`;
+    const view = buildView(ids, { target, collapse: true });
+    window.__last = [view, { target, items }];
+    render(view, { target, items });
+    window.scrollTo({ top: 0 });
+  }
+  function showAll() {
+    const ids = G.missions.filter(m => !hidden(m)).map(m => m.id), cut = G.missions.length - ids.length;
+    document.getElementById("summary").innerHTML = `<div class="summary"><h2>Full tree${limit() < 99 ? ` up to ${esc(limitText())}` : ""}</h2><p>Every mission and how it connects. Long stretches of assumed story order are folded; tap them to expand.</p></div>`;
+    const view = buildView(ids, { collapse: true });
+    window.__last = [view, { items: [] }];
+    render(view, { items: [] });
+    document.getElementById("tree").insertAdjacentHTML("beforeend", hiddenNote(cut, ["mission", "missions"]));
+  }
+
+  function showMissables() {
+    // only what you can already reach: entries up to your chapter (a deadline past it stays unnamed)
+    const byCut = new Map(); let cut = 0;
+    for (const c of G.cutoffs || []) { if (hidden(M.get(c.id))) { cut++; continue; } const k = c.until + "|" + c.at; (byCut.get(k) || byCut.set(k, []).get(k)).push(c.id); }
+    const keys = [...byCut.keys()].sort((a, b) => { const [ia, aa] = a.split("|"), [ib, ab] = b.split("|"); const ma = M.get(ia), mb = M.get(ib); return ma.chapter - mb.chapter || ma.order - mb.order || (aa === "start" ? -1 : 1) - (ab === "start" ? -1 : 1); });
+    const allPickups = G.items.filter(i => i.missable), pickups = allPickups.filter(i => (unlockedBy.get(i.id) || []).some(mid => !hidden(M.get(mid))));
+    const allSeen = G.missions.filter(m => m.type !== "story" && !cutOf.has(m.id) && m.type === "encounter"), seenOnly = allSeen.filter(m => !hidden(m));
+    cut += allPickups.length - pickups.length + allSeen.length - seenOnly.length;
+    let html = "", lastCh = null;
+    for (const k of keys) {
+      const [mid, at] = k.split("|"), t = M.get(mid);
+      if (t.chapter !== lastCh) { html += `<div class="bandlabel">${esc(hidden(t) ? chapShort(t.chapter) : chapName(t.chapter))}</div>`; lastCh = t.chapter; }
+      const asChapter = byCut.get(k).every(id => cutOf.get(id).chapter !== undefined);
+      html += `<div class="group"><h3>Do before ${asChapter ? `${esc(chapShort(t.chapter))} begins` : `${esc(missionRef(t, t.chapter))} ${at === "finish" ? "is finished" : "starts"}`}</h3><div class="row">${byCut.get(k).map(id => nodeHTML(id)).join("")}</div></div>`;
+    }
+    if (pickups.length) html += `<div class="bandlabel">Missable items</div><div class="group"><p>Most of these can only be picked up while a specific mission is running, and there's no mission replay.</p><div class="row">${pickups.map(i => `<button class="node item" data-item="${i.id}"><div class="t">${esc(I.get(i.id).name)}</div><div class="m">${esc(i.missable)}</div></button>`).join("")}</div></div>`;
+    if (seenOnly.length) html += `<div class="bandlabel">Encounters seen early, exclusivity unknown</div><div class="group"><p>Reported in an early chapter. Nobody has confirmed yet whether they can still happen later.</p><div class="row">${seenOnly.map(m => nodeHTML(m.id)).join("")}</div></div>`;
+    document.getElementById("summary").innerHTML = `<div class="summary"><h2>⏳ Before it's gone${limit() < 99 ? ` (up to ${esc(limitText())})` : ""}</h2><p>Side missions, encounters and items that disappear as the story moves on, grouped by the mission that closes them. GTA 6 has no mission replay, so make a manual save before each cutoff.</p></div>`;
+    const tree = document.getElementById("tree");
+    tree.innerHTML = (html || `<p class="empty">Nothing missable recorded up to ${esc(limitText())} yet.</p>`) + hiddenNote(cut, ["entry", "entries"]);
+    tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
+    tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
+    window.__last = null;
+  }
+
+  // ---- drawer ----
+  const drawer = document.getElementById("drawer");
+  const close = () => drawer.classList.remove("open");
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  const issueURL = (title, body) => `https://github.com/${REPO}/issues/new?labels=correction&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  function openMission(id, force) {
+    const m = M.get(id);
+    if (hidden(m) && !force) {
+      drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button><h3>Spoiler ahead</h3><p>This mission is past the chapter you said you're up to.</p><div class="actions"><button class="btn" id="reveal">Show it anyway</button></div>`;
+      wireDrawer(); drawer.querySelector("#reveal").onclick = () => openMission(id, true); drawer.classList.add("open"); return;
+    }
+    const req = inE.get(id) || [], next = outE.get(id) || [], un = unlocksOf(id), cut = cutOf.get(id);
+    const mlink = mid => `<button class="linkbtn" data-goto="${mid}">${esc(hidden(M.get(mid)) ? "Hidden mission" : M.get(mid).title)}</button>`;
+    const noteHTML = n => n ? `<br><span class="sub2">${esc(n)}</span>` : "";
+    const reqs = [
+      ...req.map(e => `<li>${e.chapterStart !== undefined ? `Available once <b>${esc(chapShort(e.chapterStart))}</b> begins (after ${mlink(e.from)})` : mlink(e.from)} ${statusTag(e.status, e.source)}${noteHTML(e.note)}</li>`),
+      ...(m.gates || []).map(g => `<li>${esc(g.event)} ${statusTag(g.status, g.source)}${noteHTML(g.note)}</li>`),
+    ];
+    drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
+      <div class="m" style="color:var(--pink);font-size:12px;letter-spacing:.1em;text-transform:uppercase">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
+      <h3>${esc(m.title)}</h3>
+      ${m.aka?.length ? `<div style="color:var(--muted)">also: ${m.aka.map(esc).join(", ")}</div>` : ""}
+      <dl>
+        ${m.objectives?.length ? `<dt>Starts with objective</dt><dd>${m.objectives.map(esc).join(" / ")}</dd>` : ""}
+        ${cut ? `<dt>⏳ Available</dt><dd>${cut.claims
+          ? `<ul>${cut.claims.map(c => `<li>${cutWhen({ ...c, id: cut.id })}${!c.never && c.until === cut.until && c.at === cut.at && c.status === cut.status ? " <b>← safest deadline</b>" : ""} ${statusTag(c.status, c.source)}${noteHTML(c.note)}</li>`).join("")}</ul>`
+          : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${noteHTML(cut.note)}`}</dd>`
+        : m.type === "story" ? "" : `<dt>Available</dt><dd>From ${esc(limitLabel(m.chapter))} on · ${m.open
+          ? `<b class="okline">not missable</b> ${statusTag(m.open.status, m.open.source)}${noteHTML(m.open.note)}${m.open.claims ? `<ul>${m.open.claims.filter(c => !c.never).map(c => `<li>${cutWhen({ ...c, id })} ${statusTag(c.status, c.source)}${noteHTML(c.note)}</li>`).join("")}</ul>` : ""}`
+          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <a href="https://github.com/${REPO}/edit/main/${m.file}" target="_blank" rel="noopener">Add a cutoff</a>.</span>`}</dd>`}
+        ${(() => { const d = dueOf(id); if (!d) return ""; const li = l => `<ul>${l.map(x => `<li>${mlink(x)}</li>`).join("")}</ul>`;
+          return `<dt>⏳ Do these first</dt><dd>${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${li(d.start)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${li(d.finish)}` : ""}</dd>`; })()}
+        <dt>Requires</dt><dd>${reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)"}</dd>
+        ${m.start?.length ? `<dt>How to start</dt><dd><ul>${m.start.map(s => `<li>${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` <span class="tag ok"><a href="${esc(s.source)}" target="_blank" rel="noopener">source</a></span>` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}</li>`).join("")}</ul></dd>` : ""}
+        ${m.conditions?.time ? `<dt>When</dt><dd>${esc(m.conditions.time)}</dd>` : ""}
+        ${m.giver ? `<dt>Given by</dt><dd>${esc(m.giver)}</dd>` : ""}
+        ${m.conditions?.characters?.length ? `<dt>Playable as</dt><dd>${m.conditions.characters.map(esc).join(", ")}</dd>` : ""}
+        <dt>Leads to</dt><dd>${next.length ? `<ul>${next.map(e => `<li>${mlink(e.to)}</li>`).join("")}</ul>` : "—"}</dd>
+        ${un.length ? `<dt>Unlocks</dt><dd><ul>${un.map(u => `<li><button class="linkbtn" data-unlock="${u}">${esc(I.get(u).name)}</button></li>`).join("")}</ul></dd>` : ""}
+        ${m.missable ? `<dt>Missable</dt><dd>${esc(m.missable === true ? "Yes" : m.missable)}</dd>` : ""}
+        ${m.notes ? `<dt>Notes</dt><dd>${esc(m.notes)}</dd>` : ""}
+        <dt>Sources</dt><dd>${sourceList(m.sources)}</dd>
+      </dl>
+      <div class="actions">
+        <button class="btn" data-path="${id}">Show path here</button>
+        <a class="btn" href="https://github.com/${REPO}/edit/main/${m.file}" target="_blank" rel="noopener">✎ Suggest an edit</a>
+        <a class="btn" href="${issueURL(`Correction: ${m.title}`, `**Mission:** ${m.title} (\`${m.id}\`)\n\n**What's wrong / missing?**\n\n\n**Source (link or screenshot):**\n`)}" target="_blank" rel="noopener">Report a mistake</a>
+      </div>`;
+    wireDrawer(); drawer.classList.add("open");
+  }
+  function openItem(iid) {
+    const it = I.get(iid), by = unlockedBy.get(iid) || [];
+    drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
+      <div class="m" style="color:var(--amber);font-size:12px;letter-spacing:.1em;text-transform:uppercase">${esc(it.kind)}</div>
+      <h3>${esc(it.name)}</h3>${it.notes ? `<p>${esc(it.notes)}</p>` : ""}${it.missable ? `<p style="color:var(--amber)">⏳ Missable: ${esc(it.missable)}</p>` : ""}
+      <dl><dt>Unlocked by</dt><dd><ul>${by.map(mid => `<li><button class="linkbtn" data-goto="${mid}">${esc(hidden(M.get(mid)) ? "Hidden mission" : M.get(mid).title)}</button></li>`).join("")}</ul></dd>
+      <dt>Sources</dt><dd>${sourceList(it.sources)}</dd></dl>
+      <div class="actions"><button class="btn" data-unlock="${iid}">Show path here</button>
+      <a class="btn" href="https://github.com/${REPO}/edit/main/${it.file}" target="_blank" rel="noopener">✎ Suggest an edit</a></div>`;
+    wireDrawer(); drawer.classList.add("open");
+  }
+  function wireDrawer() {
+    drawer.querySelector(".close").onclick = close;
+    drawer.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => openMission(b.dataset.goto));
+    drawer.querySelectorAll("[data-path]").forEach(b => b.onclick = () => { close(); location.hash = "mission/" + b.dataset.path; });
+    drawer.querySelectorAll("[data-unlock]").forEach(b => b.onclick = () => { close(); location.hash = "unlock/" + b.dataset.unlock; });
+  }
+
+  // ---- landing ----
+  const setLimit = v => { spoil.value = String(v); store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
+  // the landing page opens straight on the tree: Prologue and Chapter 1 (as far as "Up to" allows)
+  function showHome() {
+    const shown = G.missions.filter(m => m.chapter <= 1 && !hidden(m));
+    document.getElementById("summary").innerHTML = "";
+    const view = buildView(shown.map(m => m.id), { collapse: true });
+    window.__last = [view, { items: [] }];
+    render(view, { items: [] });
+    const more = G.missions.filter(m => m.chapter > 1 && !hidden(m)).length;
+    document.getElementById("expand").hidden = limit() <= 1;
+    if (limit() <= 1) document.getElementById("tree").insertAdjacentHTML("beforeend", hiddenNote(G.missions.length - shown.length, ["mission", "missions"]));
+    else document.getElementById("expand").textContent = `Show Chapter 2 and later (${more}) →`;
+  }
+
+  // ---- routing ----
+  function route() { show(); q.closest(".search").classList.toggle("used", !!q.value); }
+  function show() {
+    close();
+    document.body.classList.toggle("is-home", !location.hash.slice(1));
+    const [kind, id] = location.hash.slice(1).split("/");
+    ts.checked = kind === "missables";
+    full.checked = kind === "all";
+    if (kind === "unlock" && I.has(id)) { const by = unlockedBy.get(id) || []; q.value = I.get(id).name; return showPath(by[0], id); }
+    if (kind === "mission" && M.has(id)) { if (!hidden(M.get(id))) q.value = M.get(id).title; return showPath(id); }
+    if (kind === "all") { q.value = ""; return showAll(); }
+    if (kind === "missables") { q.value = ""; return showMissables(); }
+    document.body.classList.add("is-home"); q.value = "";
+    showHome();
+  }
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

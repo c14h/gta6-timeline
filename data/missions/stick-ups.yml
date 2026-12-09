@@ -1,0 +1,20 @@
+id: stick-ups
+title: Stick Ups
+aka:
+  - store robberies
+type: activity
+requires:
+  - mission: girls-trip
+    source: https://powerupgaming.co.uk/?p=110504
+    note: GameLeap lists no unlocking mission.
+start:
+  - do: Hold up a convenience store, liquor store or fast-food till. Each store closes for a while after a robbery
+    where: Map > Robberies > Stick Ups
+    source: https://powerupgaming.co.uk/?p=110504
+cutoff:
+  never: true
+  source: https://powerupgaming.co.uk/?p=110504
+notes: PowerUp Gaming counts 91 and says 100% needs 50. AllThingsHow counts 33 stores, and guides differ on the 100% requirement.
+sources:
+  - https://powerupgaming.co.uk/?p=110504
+  - https://www.gameleap.com/articles/gta-6-robberies-bank-jobs

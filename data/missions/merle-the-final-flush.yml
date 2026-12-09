@@ -1,0 +1,31 @@
+id: merle-the-final-flush
+title: The Final Flush
+aka:
+  - Meet at Frank's Waffles
+  - No Flushers
+  - Stop, Don't Flush poster
+  - Dr. Merle
+type: stranger
+giver: Dr. Merle
+requires:
+  - chapter: 1
+    status: assumed
+    note: PowerPyx says any chapter, but no guide names a mission that opens it. It needs WAiNK, which unlocks during Chapter 1. Some guides say it starts later.
+start:
+  - do: Scan a "Stop, Don't Flush!" No Flushers poster with WAiNK, then reply TRUTH
+    where: Public restrooms, e.g. the Watson Bay campground, Corsair Key or a Nine1Nine restroom
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+    note: Guides list different poster locations.
+  - do: Meet Dr. Merle, then solve the control panel at the sewage plant
+    where: Frank's Waffles, Tequesta
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+cutoff:
+  never: true
+  source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  note: PowerPyx also lists it as available in any chapter.
+notes: Hidden questline. Play it alone, as Jason or Lucia. Whoever plays it gets permanently maxed Stamina. Counts toward Strangers & Freaks. PowerPyx says Dr. Merle's strand has 3 missions but names only this one.
+sources:
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets

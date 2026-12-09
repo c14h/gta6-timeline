@@ -1,0 +1,7 @@
+id: key-cloner
+name: Key Cloner
+kind: tool
+notes: Phone tool for stealing keyless high-end cars. Installed at the start of the mission.
+sources:
+  - https://www.pcgamer.com/games/grand-theft-auto/gta-6-clone-keys/
+  - https://www.powerpyx.com/?p=370474

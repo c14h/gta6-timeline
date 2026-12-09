@@ -1,0 +1,27 @@
+id: papa-audacity-the-unknown-stuntman
+title: The Unknown Stuntman
+aka:
+  - Papa Audacity
+  - stuntman flyer
+type: stranger
+giver: Papa Audacity
+requires:
+  - chapter: 3
+    source: https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/
+    note: PowerPyx lists it in Chapter 3 with no other prerequisites.
+  - mission: welcome-to-vice-city
+    status: assumed
+    note: Push Square says it starts once you have the Vice City apartment. We assume that's from Welcome to Vice City; only a search summary names it.
+start:
+  - do: Zoom in on the stuntman flyer on the bulletin board by the exit to get a marker
+    where: Bayside apartment lobby, Vice City
+    source: https://www.pushsquare.com/guides/gta-6-the-unknown-stuntman-papa-walkthrough
+  - do: Talk to the stuntman in white
+    where: Park at the south end of Ocean Beach
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+notes: Part 1 of Papa Audacity's six-part strand. No direct reward, but it counts toward Strangers & Freaks. ConquestCapped says to keep the same character for all six parts.
+sources:
+  - https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/
+  - https://www.pushsquare.com/guides/gta-6-the-unknown-stuntman-papa-walkthrough
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

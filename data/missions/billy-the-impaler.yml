@@ -1,0 +1,19 @@
+id: billy-the-impaler
+title: The Impaler
+aka:
+  - Steal the Impaler
+type: stranger
+giver: Wyman
+requires:
+  - mission: billy-mall-rats
+    source: https://finalboss.io/gta-6-billy-questline
+    note: Billy calls and Wyman texts a few in-game days after Mall Rats.
+start:
+  - do: Reply to Wyman's text to get the marker (the objective only appears after you reply), then steal the Police Impaler
+    where: Ambrosia Police Impound, Kelly County
+    source: https://finalboss.io/gta-6-billy-questline
+notes: Part 4 of Billy's strand. No reward (PowerPyx).
+sources:
+  - https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/
+  - https://finalboss.io/gta-6-billy-questline
+  - https://gta.wiki/w/Missions_in_GTA_VI

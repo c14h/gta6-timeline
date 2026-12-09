@@ -1,0 +1,32 @@
+id: alvan-gellhorns-missing-tourists
+title: Gellhorn's Missing Tourists
+aka:
+  - Missing Persons
+  - Kelly County Tip Line
+  - serial killer
+type: stranger
+giver: Alvan West
+requires:
+  - chapter: 2
+    source: https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
+    note: KeenGamer says Chapter 2 or later. Kotaku says Chapter 2. No guide names a story mission.
+start:
+  - do: Examine a Missing Persons poster, which adds the Kelly County Tip Line to your phone
+    where: Starlet Motel reception, or outside the 24/7 south of Delights, Port Gellhorn
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - do: Or crawl through the fox hole into the red-brick warehouse across from Moses' garage and find three photos
+    where: Port Gellhorn
+    source: https://kotaku.com/one-of-gta-6s-best-and-creepiest-side-quests-is-easy-to-miss-2001003290
+  - do: Find the three bodies (junkyard, trailer park, lake west of Port Gellhorn) and report each one to the tip line
+    source: https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
+cutoff:
+  never: true
+  source: https://readdork.com/features/what-do-before-gta-6s-chapter-2
+  note: Readdork says it's still available after Checking Out.
+notes: Unmarked on the map, so it's easy to miss. KeenGamer describes 3 clues and ConquestCapped 4 clue sites. Kotaku says both protagonists need to be available.
+sources:
+  - https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
+  - https://kotaku.com/one-of-gta-6s-best-and-creepiest-side-quests-is-easy-to-miss-2001003290
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://gta.wiki/w/Missions_in_GTA_VI
+  - https://readdork.com/features/what-do-before-gta-6s-chapter-2

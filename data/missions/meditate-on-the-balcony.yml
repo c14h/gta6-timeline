@@ -1,0 +1,27 @@
+id: meditate-on-the-balcony
+title: Meditate with Lucia (balcony)
+aka:
+  - Positive Mental Attitude
+  - meditation spot
+type: activity
+requires:
+  - mission: down-to-earth
+    source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+    note: Talk to Lucia until she says she'll meditate, follow her, then hold L2/LT and press X/A when she asks (timed prompt).
+start:
+  - where: Balcony of Jason's house, Key Lento
+conditions:
+  characters:
+    - Jason
+    - Lucia
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+notes: The only meditation spot in Chapter 1. Missing it doesn't lock the Positive Mental Attitude trophy, as earlier guides claimed. PowerPyx says a "Learn to Meditate Together" task appears in or after Chapter 2 once both characters are playable, and it lists no missable trophies. Xboxplay places a later joint meditation in the Kelly County woods after Coffee Break. There are 18 meditations at 10 spots; 100% needs 15.
+sources:
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://powerpyx.com/gta-6-all-meditation-spot-locations
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710

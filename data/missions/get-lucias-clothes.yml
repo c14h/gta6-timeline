@@ -1,0 +1,26 @@
+id: get-lucias-clothes
+title: Get Lucia's Clothes
+type: task
+giver: Lucia
+requires:
+  - mission: feng-shui
+    source: https://allgtaworld.com/guides/gta-6-optional-missions
+    note: etalongame says it starts with a call from Andy after Feng Shui.
+start:
+  - do: Answer Andy's call, then drive the clothes to the prison
+    source: https://etalongame.com/en/gta-6-walkthrough/
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: coming-home
+  at: start
+  source: https://allgtaworld.com/guides/gta-6-optional-missions
+  note: allgtaworld says it must be done before Lucia's release. PowerPyx's 100% checklist uses it as its example of a missable optional task.
+notes: You need a car to get to the prison.
+sources:
+  - https://allgtaworld.com/guides/gta-6-optional-missions
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://www.powerpyx.com/gta-6-100-completion-checklist/
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

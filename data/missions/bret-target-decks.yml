@@ -1,0 +1,23 @@
+id: bret-target-decks
+title: Bret's Target Decks
+aka:
+  - Bret's Hunting Decks
+  - Target Deck
+type: activity
+giver: Bret Vogel
+requires:
+  - mission: bret-veteran-hunted
+    source: https://finalboss.io/gta-6-bret-hunting-decks
+start:
+  - do: Pick a deck under Target Deck in the map's Activities list. Bret sends the next deck after each one, 15 in order.
+    source: https://finalboss.io/gta-6-bret-hunting-decks
+conditions:
+  characters:
+    - Jason
+notes: All 15 decks are needed for 100% (FinalBoss, Timesaver). KeenGamer and bloxodes tie the Fair Game trophy to it. PowerPyx says Bret has his own trophy but doesn't name it.
+sources:
+  - https://finalboss.io/gta-6-bret-hunting-decks
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/
+  - https://www.powerpyx.com/gta-6-all-brets-target-decks-locations/
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://timesaver.gg/blog/gta-6-100-percent-completion

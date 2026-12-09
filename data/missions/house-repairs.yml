@@ -1,0 +1,23 @@
+id: house-repairs
+title: Fix Up Jason's House (4 repairs)
+aka:
+  - Homecoming errands
+  - house repairs
+type: task
+requires:
+  - chapter: 1
+    source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+start:
+  - where: "Jason's house, Key Lento: stairs, roof, balcony railing, bedroom wall"
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: coming-home
+  at: start
+  source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+notes: Each repair gives a small boost to the Lucia relationship. Which story mission opens them is unconfirmed. FinalBoss lists "optional errands and house repairs (5)" as opened by Coming Home and done during it, which conflicts with the deadline above. It may be counting Lucia's errands too.
+sources:
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://rankedboost.com/gta/missions/
+  - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5

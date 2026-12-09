@@ -1,0 +1,128 @@
+# The story spine: every story mission, in play order, grouped by chapter.
+# This is the only place story order lives. A story mission with no `requires` is assumed to follow
+# the one listed before it. Side content isn't listed here; its chapter comes from its `requires`.
+chapters:
+  - chapter: 0
+    name: Prologue
+    missions:
+      - prologue
+  - chapter: 1
+    name: Just Like Paradise
+    missions:
+      - gone-fishing
+      - gear-up
+      - unwanted-attention
+      - pipework
+      - lab-fees
+      - just-a-scratch
+      - hey-arnold
+      - island-dreams
+      - feng-shui
+      - coming-home
+      - clean-up-after-donnie
+      - buck-me
+      - down-to-earth
+      - deposit-cash-into-buckme
+      - save-for-the-future
+      - day-release
+      - clear-skies
+      - building-a-life
+      - swamped
+      - don-gone
+      - recalibration
+      - tourist-trap
+      - home-sweet-home
+      - discharge-time
+  - chapter: 2
+    name: Paradise Lost
+    missions:
+      - whats-in-the-bag
+      - ambulance-chaser
+      - take-care-of-jason
+      - overnight-charges
+      - just-moved-in
+      - girls-trip
+      - moses
+      - new-look
+      - how-do-i-look
+      - painkiller-supplier
+      - daily-driver
+      - behind-on-payments
+      - slam-dunk
+      - breakfast-run
+      - coffee-break
+      - prepare-for-vice-city
+      - afternoon-delight
+      - checking-out
+  - chapter: 3
+    name: Tits Ass Drug Money
+    missions:
+      - welcome-to-vice-city
+      - dealers-choice
+      - meet-the-heders
+      - dubious-provenance
+      - mami-knows-best
+      - south-leonida-real-estate
+      - tyrone
+      - here-kitty-kitty
+      - send-money-to-lorena
+      - encrypted-hard-drive
+      - car-service
+      - send-more-money-to-lorena
+      - top-billing
+      - boobie-time
+      - first-impressions
+      - caught-slipping
+      - crosstown-traffic
+      - credit-check
+      - clonin-keys-makin-gs
+      - rauls-next-job
+      - sinfrontera-national-bank
+      - security-expert
+      - heist-planning
+      - ride-or-die
+      - company-property
+      - the-missing-link
+      - safe-word
+      - cooties
+      - bricked-up
+      - hidden-charges
+      - the-cartel-heist
+  - chapter: 4
+    name: Vice City, Baby
+    missions:
+      - ocean-beach
+      - another-life
+      - pool-day
+      - company-cars
+      - lawyer-up
+      - its-a-date
+      - party-hard
+      - heavy-lifting
+      - pay-abes-fee
+      - photo-shoot
+      - making-gainz
+      - blood-sweat-and-gear
+      - watch-it
+      - call-nate
+      - cash-injections
+      - amateur-hour
+      - dirty-work
+      - nate-will-be-in-touch
+      - too-much-baggage
+      - adventures-in-babysitting
+      - rafas-kidnapping
+      - fresh-evidence
+      - power-play
+      - childs-play
+      - headliners
+      - close-surveillance
+      - delivery-method
+      - team-building
+      - fully-catered
+      - heist-plans-in-place
+      - vcia-takedown
+      - tie-up-loose-ends
+      - call-valentina-back
+      - sunset
+      - starting-from-zero

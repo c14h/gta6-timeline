@@ -1,0 +1,25 @@
+id: pool-opponents
+title: Beat Pool Opponents
+type: activity
+requires:
+  - chapter: 1
+    source: https://powerpyx.com/gta-6-all-pool-opponent-locations
+    note: PowerPyx ties the Rusty Anchor opponent to Chapter 1. The other venues have no stated gate.
+start:
+  - where:
+      - The Rusty Anchor, Key Lento
+      - Skeeter's, Hamlet
+      - Zotico's, Baslero
+      - The Thirsty Wolf, Belville
+      - Jacob's Tavern, Milport
+      - Delights Cabaret, Port Gellhorn
+      - Kowaachobee Cafe & Bar, Buckskin Swamp
+    source: https://powerpyx.com/gta-6-all-pool-opponent-locations
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-pool-opponent-locations
+  note: The Delights Cabaret opponent is unavailable after Chapter 2 until Delights reopens later.
+notes: 7 opponents across 17 pool tables; 100% needs wins against 5 different ones. The Rusty Anchor opponent isn't always there. FinalBoss lists only 6 venues.
+sources:
+  - https://powerpyx.com/gta-6-all-pool-opponent-locations
+  - https://finalboss.io/gta-6-golf-mini-golf-locations

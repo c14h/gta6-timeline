@@ -1,0 +1,28 @@
+id: ring-the-bell
+title: Ring the Bell!
+type: side
+giver: Cal
+requires:
+  - mission: day-release
+    source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+    note: Cal texts you to come for drinks. (The Nerd Stash says the text arrives as Swamped starts.)
+start:
+  - where: The Rusty Anchor, Key Lento
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - rusty-anchor-merch
+cutoff:
+  - mission: swamped
+    at: start
+    source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+    note: allgtaworld agrees it's only available at the start of Swamped.
+  - chapter: 2
+    source: https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
+    note: nexzyapp only says it's gone once Chapter 1 ends.
+sources:
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://thenerdstash.com/?p=890447
+  - https://allgtaworld.com/guides/gta-6-optional-missions

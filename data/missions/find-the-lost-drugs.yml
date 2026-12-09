@@ -1,0 +1,24 @@
+id: find-the-lost-drugs
+title: Find the Lost Drugs
+type: side
+requires:
+  - mission: down-to-earth
+    source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+    note: The Nerd Stash says it opens after Buck Me.
+start:
+  - where: Four packages around Mariana County; sell them at Donnie's fence
+cutoff:
+  - mission: swamped
+    at: finish
+    source: https://thenerdstash.com/?p=890447
+    note: Finishing Swamped removes the option to sell the drugs to Donnie.
+  - chapter: 2
+    source: https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
+    note: nexzyapp only says it's gone once Chapter 1 ends.
+notes: Starts with a phone call. Guides disagree on who calls (Donnie and Brian per allgtaworld, Cal per nexzyapp). Not the same as Donnie's Lost Drugs, the underwater job after Swamped.
+sources:
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://thenerdstash.com/?p=890447
+  - https://allgtaworld.com/guides/gta-6-optional-missions
+  - https://etalongame.com/en/gta-6-walkthrough/

@@ -1,0 +1,29 @@
+id: pick-up-groceries
+title: Pick Up and Drop Off Groceries
+aka:
+  - Pick Up Groceries
+  - Drop Off Groceries
+type: task
+giver: Lucia
+requires:
+  - mission: feng-shui
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+    note: One of Lucia's errands before her release. etalongame also places it after Feng Shui.
+start:
+  - do: Start it from Map > Story > Optional. Take any three items with a pink marker (you pay as you pick each up), then drop them off at the house
+    where: The marked grocery store, Key Lento
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: coming-home
+  at: start
+  status: assumed
+  note: games.gg lists it among the errands that come before Coming Home (Lucia's release), but no guide states a cutoff. allgtaworld says no expiry is stated.
+notes: Boosts the relationship with Lucia and counts toward 100%.
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://powerpyx.com/gta-6-full-walkthrough/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/

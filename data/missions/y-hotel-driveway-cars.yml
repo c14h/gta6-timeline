@@ -1,0 +1,20 @@
+id: y-hotel-driveway-cars
+title: Steal the Y Hotel Driveway Cars
+type: task
+requires:
+  - chapter: 3
+    status: assumed
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+    note: Our estimate. Beebom and games.gg list the cars as a Chapter 3 missable.
+start:
+  - do: Steal the high-end cars parked in the driveway. Several are worth over $10,000 and some are on Randy's Wish List
+    where: Y Hotel, Vice Beach
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+cutoff:
+  chapter: 4
+  source: https://beebom.com/gta-6-chapter-3-missables-items/
+  note: Beebom's table says before Chapter 4 begins, and its text says before you finish Chapter 3. games.gg says the cars are there until the Y Hotel becomes your safehouse. Playday says the selection changes after the Chapter 4 move.
+sources:
+  - https://beebom.com/gta-6-chapter-3-missables-items/
+  - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/

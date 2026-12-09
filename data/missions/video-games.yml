@@ -1,0 +1,24 @@
+id: video-games
+title: Play Video Games
+aka:
+  - Stick Fiddler
+  - arcade
+type: activity
+requires:
+  - mission: feng-shui
+    source: https://www.gaming.net/gta-video-games-guide/
+    note: The home JoySystem console becomes available through Feng Shui.
+start:
+  - do: Launch and quit Tenebrae Lux, Street Trash III and Time Jackers Rewind on the home console
+    source: https://www.gaming.net/gta-video-games-guide/
+  - do: Play Bang For Your Buck on an arcade cabinet
+    where: e.g. outside Bargain World, Port Gellhorn
+    source: https://www.gaming.net/gta-video-games-guide/
+cutoff:
+  never: true
+  source: https://www.gaming.net/gta-video-games-guide/
+  note: The home console is unavailable during Chapter 2 and returns from Chapter 3. FinalBoss says to check the Starlet Motel console again in Chapter 3.
+notes: 100% needs all 4 games launched. Finishing one earns the Stick Fiddler trophy.
+sources:
+  - https://www.gaming.net/gta-video-games-guide/
+  - https://finalboss.io/gta-6-golf-mini-golf-locations

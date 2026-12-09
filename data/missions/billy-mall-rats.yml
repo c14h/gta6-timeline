@@ -1,0 +1,22 @@
+id: billy-mall-rats
+title: Mall Rats
+aka:
+  - Join Billy on a Job
+type: stranger
+giver: Billy
+requires:
+  - mission: billy-twist-wrist-smash-grab
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/
+    note: Games.gg lists it third in Billy's chain.
+  - chapter: 3
+    source: https://finalboss.io/gta-6-billy-questline
+    note: Billy texts during Chapter 3. The PowerPyx author's text came after Credit Check and Clonin' Keys, Makin' GS.
+start:
+  - do: Read Billy's text and meet him behind the Malibu
+    where: Ocean Beach, Vice City
+    source: https://www.powerpyx.com/gta-6-mall-rats-walkthrough/
+notes: Part 3 of Billy's strand. Solo only. Pays $12,000.
+sources:
+  - https://www.powerpyx.com/gta-6-mall-rats-walkthrough/
+  - https://finalboss.io/gta-6-billy-questline
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/

@@ -1,0 +1,23 @@
+id: shirley-get-rum
+title: Get Shirley's Rum
+aka:
+  - Shirley's Rum
+  - Salty Squid Rum
+  - Shirley's Errands
+type: stranger
+giver: Shirley
+requires:
+  - mission: pipework
+    source: https://thenerdstash.com/?p=890447
+    note: Shirley calls out to Jason outside his house. Beebom and Of Zen and Computing also name Pipework.
+start:
+  - where: Gate next to Jason's house, Key Lento
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://finalboss.io/gta-6-strangers-and-freaks
+sources:
+  - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://thenerdstash.com/?p=890447
+  - https://beebom.com/gta-6-chapter-1-missable-items-activities/

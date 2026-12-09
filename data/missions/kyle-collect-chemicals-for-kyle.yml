@@ -1,0 +1,20 @@
+id: kyle-collect-chemicals-for-kyle
+title: Collect Chemicals for Kyle
+aka:
+  - Hazardous Materials
+type: stranger
+giver: Kyle McKittrick
+requires:
+  - mission: kyle-check-out-mckittrick-farm
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+    note: Kyle texts about an in-game day after the farm job (ConquestCapped). Bloxodes says he calls after the first mission.
+start:
+  - do: Read Kyle's text, then get the chemical van from the bikers. Pay them $5,000 or fight for it, and drive it to the McKittrick Farm barn.
+    where: Farm Fix Meth Lab (biker compound), north of Belville, Leonard County
+    source: https://finalboss.io/gta-6-kyle-questline
+notes: Pays $1,000 and gives Kyle's mutated strawberries. FinalBoss calls the strawberry boost temporary; ConquestCapped says it raises max Stamina for good. TheClick lists it after Slam Dunk in story order.
+sources:
+  - https://finalboss.io/gta-6-kyle-questline
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://www.theclick.gg/?p=126024

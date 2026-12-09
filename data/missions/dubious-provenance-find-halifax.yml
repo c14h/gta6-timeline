@@ -1,0 +1,32 @@
+id: dubious-provenance-find-halifax
+title: Find Halifax
+aka:
+  - Dubious Provenance Part 2
+  - Call Halifax About the Statue
+type: side
+giver: Benedict Halifax
+requires:
+  - mission: dubious-provenance
+    source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+  - event: Several in-game days pass with no word from Halifax
+    source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+start:
+  - do: If you gave Halifax the statue, wait several in-game days. Then break into the antique store, find the planner and the statue, and confront Halifax at the Sweetbay Inn next door.
+    where: Evelyn Andrews Antiques, Capri
+    source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+  - do: If you refused, use the optional "Call Halifax About the Statue" objective first
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+conditions:
+  characters:
+    - Jason
+    - Lucia
+cutoff:
+  mission: the-cartel-heist
+  at: start
+  source: https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
+  note: PowerPyx says an ignored Halifax call disappears at the end of Chapter 3, and Parts 2 and 3 go with it. Beebom says call him before Chapter 3 ends.
+notes: Guides disagree on the routes. PowerPyx says you have to trust Halifax at the motel to reach Part 3. KeenGamer says not trusting him leads straight to the chase, with the same rewards.
+sources:
+  - https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
+  - https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+  - https://beebom.com/gta-6-chapter-3-missables-items/

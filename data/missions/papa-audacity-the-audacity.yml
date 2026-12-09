@@ -1,0 +1,20 @@
+id: papa-audacity-the-audacity
+title: The Audacity
+aka:
+  - Attend the Launch Party
+  - DacityCoin
+type: stranger
+giver: Papa Audacity
+requires:
+  - mission: papa-audacity-catching-a-whale
+    source: https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/
+    note: The invitation comes about a day after Catching a Whale. Guides differ on the timing.
+start:
+  - do: Go to Papa Audacity's launch party, at the back near the elevator
+    where: Neo Paloma Apartments, Tequesta
+    source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+notes: Final part of Papa Audacity's strand. It counts toward Strangers & Freaks. Sell your DacityCoin before Papa Audacity reaches the top of his jump, or it crashes to $0 (KeenGamer). Selling near the peak pays about $22,000-$25,000. PowerPyx's advice on when to sell is inconsistent.
+sources:
+  - https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.keengamer.com/articles/guides/gta-6-papa-audacity-missions-and-best-time-to-sell-dacitycoin/

@@ -1,0 +1,13 @@
+{
+  "name": "gta6-timeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Community-maintained dependency tree of GTA 6 missions and unlocks",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve site"
+  },
+  "dependencies": { "yaml": "^2.5.0" }
+}

@@ -1,0 +1,38 @@
+id: vice-city-portal
+title: Open the Vice City Portal
+aka:
+  - 2002 Vice City portal
+  - Tommy Vercetti Easter egg
+  - Malibu Club
+type: task
+requires:
+  - chapter: 3
+    status: assumed
+    source: https://games.gg/grand-theft-auto-vi/guides/how-to-find-secret-2002-vice-city-portal-gta-6/
+    note: games.gg says it's a puzzle with no formal unlock, and Chapter 3 is a practical time to start. Playday lists it among Chapter 3 things not to miss.
+start:
+  - do: Climb to the office, pull the power lever and press the button by the TV
+    where: Badger R&D radio tower, Key Lento
+    source: https://www.keengamer.com/articles/guides/how-to-open-the-vice-city-portal-in-gta-6-and-get-tommy-vercettis-shirt/
+  - do: Trip the 12 Leonida Power and Light substations in order, then wait for a text from "Unknown"
+    source: https://www.keengamer.com/articles/guides/how-to-open-the-vice-city-portal-in-gta-6-and-get-tommy-vercettis-shirt/
+  - do: Go to Reactor 2 between 7 PM and 6 AM
+    where: Turtle Head Power Station
+    source: https://www.keengamer.com/articles/guides/how-to-open-the-vice-city-portal-in-gta-6-and-get-tommy-vercettis-shirt/
+conditions:
+  time: 7 PM to 6 AM (final step)
+  characters:
+    - Jason
+unlocks:
+  - tommy-vercetti-shirt
+  - vercetti-chopper
+cutoff:
+  never: true
+  source: https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards
+  note: The Tab lists it among things you can still do after the story.
+notes: games.gg and KeenGamer say to play as Jason, alone. Fast travel, sleeping or switching character resets your progress.
+sources:
+  - https://games.gg/grand-theft-auto-vi/guides/how-to-find-secret-2002-vice-city-portal-gta-6/
+  - https://www.keengamer.com/articles/guides/how-to-open-the-vice-city-portal-in-gta-6-and-get-tommy-vercettis-shirt/
+  - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/
+  - https://thetab.com/2026/11/26/finished-gta-6-already-here-are-all-the-things-you-can-still-do-in-leonida-afterwards

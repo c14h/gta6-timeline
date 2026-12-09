@@ -1,0 +1,35 @@
+id: kenton-stop-by-kentons-shop
+title: Stop by Kenton's Shop
+aka:
+  - Maritime Dispute
+  - Maritime Disputes
+  - Find the Sunken Plane and Rescue Kenton
+type: stranger
+giver: Kenton
+requires:
+  - mission: kenton-search-the-dive-sites
+    source: https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+    note: You need at least 3 dive sites cleared.
+  - chapter: 3
+    source: https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+    note: Kenton is away for all of Chapter 2 and calls in Chapter 3.
+  - event: Check in with Kenton
+    source: https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+start:
+  - do: Answer Kenton's call and go to his shop as Jason, where Todd Bancroft is waiting. Take Kenton's boat to Gambit Bay.
+    where: Kenton's shop, Key Lento, Mariana County
+    source: https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - trophy-this-was-no-boat-accident
+cutoff:
+  never: true
+  source: https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+notes: Kenton's last mission. The PowerPyx trophy guide gives This Was No Boat Accident for finishing it. PowerPyx calls it a side mission and GTABase a Strangers & Freaks mission.
+sources:
+  - https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.gtabase.com/gta-6/strangers/maritime-disputes
+  - https://timesaver.gg/blog/gta-6-100-percent-completion

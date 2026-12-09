@@ -147,10 +147,36 @@
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   footer a { color: var(--muted); }
 
+  /* contribute: one dialog for "report a mistake" / "edit it yourself", with a GitHub-account notice */
+  .modal { position: fixed; inset: 0; z-index: 30; background: #0009; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .sheet { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px #000a; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .sheet h3 { margin: 0 0 2px; font-size: 19px; }
+  .sheet .close { float: right; padding: 4px 10px; }
+  .sheet .for { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .choice { display: block; text-decoration: none; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; }
+  .choice:hover { border-color: var(--pink); }
+  .choice b { display: block; margin-bottom: 2px; }
+  .choice b::after { content: " ↗"; color: var(--muted); font-weight: 400; }
+  .choice span { color: var(--muted); font-size: 13px; }
+  .ghnote { display: flex; gap: 10px; font-size: 13px; color: var(--muted); background: #2fe0d00f; border: 1px solid #2fe0d033; border-radius: 12px; padding: 10px 12px; margin: 4px 0 0; }
+  .ghnote b { color: var(--text); }
+  /* sticky contribute bar */
+  body { padding-bottom: 58px; }
+  .contribbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; background: #110d1bee; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .cbin { max-width: 980px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  .cbtext { color: var(--muted); font-size: 13px; margin-right: auto; }
+  .contribbar .btn { padding: 6px 12px; font-size: 13px; }
+  @media (max-width: 520px) { .cbin { padding: 8px 14px; justify-content: center; } .cbtext { display: none; } }
+
   /* landing */
   body:not(.is-home) #more { display: none; }
   main { padding-top: 10px; }
   .is-home #summary { display: none; }
+  .moremiss { text-align: center; margin: 6px 0 4px; }
+  .moremiss .btn { border-style: dashed; color: var(--muted); }
+  .moremiss .btn:hover { color: var(--text); }
+  .moremiss small { color: var(--muted); margin-left: 4px; }
   .hiddennote { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 24px; }
   #more { text-align: center; margin: 4px 0 30px; }
   #more .btn { padding: 12px 18px; border-color: var(--pink); }
@@ -196,6 +222,12 @@
   <div id="more"><button class="btn" id="expand">Show the full tree →</button></div>
 </main>
 <aside class="drawer" id="drawer" aria-live="polite"></aside>
+<div class="modal" id="contrib" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contribTitle"></div></div>
+<div class="contribbar"><div class="cbin">
+  <span class="cbtext">Help keep this map right</span>
+  <button class="btn" data-contrib="report">Report a mistake</button>
+  <button class="btn" data-contrib="edit">Suggest an edit</button>
+</div></div>
 <footer id="foot"></footer>
 
 <script>
@@ -239,7 +271,9 @@
   spoil.value = store.get("spoil") || (chs.includes(1) ? "1" : "99"); // new visitors: spoiler-free up to Chapter 1
   fillMissions();
   const limit = () => +spoil.value;
-  const limitMission = () => spoilm.hidden || !spoilm.value ? null : M.get(spoilm.value);
+  let peek = false; // "Expand N more missions": show the rest of the chapter without changing the saved mission
+  const savedMission = () => spoilm.hidden || !spoilm.value ? null : M.get(spoilm.value);
+  const limitMission = () => peek ? null : savedMission();
   const limitText = () => limitMission() ? `${limitLabel(limit())}, mission #${limitMission().order}` : limitLabel(limit());
   // a side entry sits at the story mission that last gates it (see anchorOf); it's hidden when that's past the limit
   const posOf = m => m.type === "story" ? storyPos.get(m.id) : anchorOf(m.id).pos;
@@ -251,8 +285,16 @@
   };
   // this line says what was left out
   const hiddenNote = (n, what) => n ? `<p class="hiddennote">${n} more ${n === 1 ? what[0] : what[1]} past ${esc(limitText())} ${n === 1 ? "is" : "are"} hidden. Change "Up to" at the top to see ${n === 1 ? "it" : "them"}.</p>` : "";
-  spoil.onchange = () => { store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
-  spoilm.onchange = () => { store.set("spoilm", spoilm.value); route(); };
+  spoil.onchange = () => { peek = false; store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
+  spoilm.onchange = () => { peek = false; store.set("spoilm", spoilm.value); route(); };
+  // after a tree cut off at a mission: a button to expand the rest of that chapter (and to fold it again)
+  function moreMissions() {
+    const lm = savedMission(); if (!lm) return "";
+    if (peek) return `<div class="moremiss"><button class="btn" data-peek="0">↑ Collapse back to mission #${lm.order}</button></div>`;
+    const rest = G.missions.filter(m => m.chapter === limit() && hidden(m)), story = rest.filter(m => m.type === "story").length, side = rest.length - story;
+    if (!rest.length) return "";
+    return `<div class="moremiss"><button class="btn" data-peek="1">Expand ${story} more mission${story === 1 ? "" : "s"} in ${esc(limitLabel(limit()))}${side ? ` <small>and ${side} side ${side === 1 ? "entry" : "entries"}</small>` : ""} ↓</button></div>`;
+  }
 
   // ---- search ----
   const entries = [
@@ -516,7 +558,7 @@
     const view = buildView(ids, { collapse: true });
     window.__last = [view, { items: [] }];
     render(view, { items: [] });
-    document.getElementById("tree").insertAdjacentHTML("beforeend", hiddenNote(cut, ["mission", "missions"]));
+    document.getElementById("tree").insertAdjacentHTML("beforeend", moreMissions() + hiddenNote(cut, ["mission", "missions"]));
   }
 
   function showMissables() {
@@ -548,7 +590,36 @@
   const drawer = document.getElementById("drawer");
   const close = () => drawer.classList.remove("open");
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  const issueURL = (title, body) => `https://github.com/${REPO}/issues/new?labels=correction&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  // ---- contribute dialog ----
+  // Both routes need a (free) GitHub account and show the username publicly, so the dialog says so before leaving the site.
+  const GH = `https://github.com/${REPO}`;
+  const reportURL = name => name
+    ? `${GH}/issues/new?template=correction.yml&title=${encodeURIComponent("Correction: " + name)}&mission=${encodeURIComponent(name)}`
+    : `${GH}/issues/new/choose`;
+  const modal = document.getElementById("contrib"), sheet = modal.querySelector(".sheet");
+  const closeModal = () => { modal.hidden = true; };
+  function openContribute(mode, target) {
+    // target: { name, file } for a mission or unlock, or nothing (the footer)
+    const name = target?.name, edit = target?.file ? `${GH}/edit/main/${target.file}` : `${GH}/blob/main/CONTRIBUTING.md`;
+    const report = `<a class="choice" href="${reportURL(name)}" target="_blank" rel="noopener"><b>Report a mistake${name ? "" : " or something missing"}</b><span>${name ? "Tell us what's wrong or missing in a short form" : "Pick a short form: a correction, or side content that isn't here yet"}. A maintainer checks it and updates the map.</span></a>`;
+    const editc = `<a class="choice" href="${edit}" target="_blank" rel="noopener"><b>${name ? "Edit it yourself" : "Edit the data yourself"}</b><span>${name ? "Change this entry's data file on GitHub." : "Read the short guide, then change the data files on GitHub."} Your edit becomes a pull request that's checked automatically before it goes live.</span></a>`;
+    sheet.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
+      <h3 id="contribTitle">${mode === "report" ? "Report a mistake" : mode === "edit" ? "Suggest an edit" : "Suggest edit"}</h3>
+      <p class="for">${name ? `For <b>${esc(name)}</b>` : "Corrections and new finds are welcome."}</p>
+      ${mode !== "edit" ? report : ""}${mode !== "report" ? editc : ""}
+      <p class="ghnote"><span aria-hidden="true">ℹ️</span><span>${mode === "both" ? "Both open" : "This opens"} GitHub in a new tab. You need a <b>free GitHub account</b>, and your username is shown publicly on what you send. <a href="${GH}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">How contributing works</a></span></p>`;
+    sheet.querySelector(".close").onclick = closeModal;
+    sheet.querySelectorAll(".choice").forEach(a => a.addEventListener("click", closeModal));
+    modal.hidden = false; sheet.querySelector(".choice").focus();
+  }
+  modal.addEventListener("click", ev => { if (ev.target === modal) closeModal(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) { e.stopImmediatePropagation(); closeModal(); } }, true);
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-contrib]"); if (!b) return;
+    const t = b.dataset.mission ? { name: M.get(b.dataset.mission).title, file: M.get(b.dataset.mission).file }
+      : b.dataset.item ? { name: I.get(b.dataset.item).name, file: I.get(b.dataset.item).file } : null;
+    openContribute(b.dataset.contrib, t);
+  });
   function openMission(id, force) {
     const m = M.get(id);
     if (hidden(m) && !force) {
@@ -573,7 +644,7 @@
           : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${noteHTML(cut.note)}`}</dd>`
         : m.type === "story" ? "" : `<dt>Available</dt><dd>From ${esc(limitLabel(m.chapter))} on · ${m.open
           ? `<b class="okline">not missable</b> ${statusTag(m.open.status, m.open.source)}${noteHTML(m.open.note)}${m.open.claims ? `<ul>${m.open.claims.filter(c => !c.never).map(c => `<li>${cutWhen({ ...c, id })} ${statusTag(c.status, c.source)}${noteHTML(c.note)}</li>`).join("")}</ul>` : ""}`
-          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <a href="https://github.com/${REPO}/edit/main/${m.file}" target="_blank" rel="noopener">Add a cutoff</a>.</span>`}</dd>`}
+          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <button class="linkbtn" data-contrib="both" data-mission="${id}">Tell us</button>.</span>`}</dd>`}
         ${(() => { const d = dueOf(id); if (!d) return ""; const li = l => `<ul>${l.map(x => `<li>${mlink(x)}</li>`).join("")}</ul>`;
           return `<dt>⏳ Do these first</dt><dd>${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${li(d.start)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${li(d.finish)}` : ""}</dd>`; })()}
         <dt>Requires</dt><dd>${reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)"}</dd>
@@ -589,8 +660,7 @@
       </dl>
       <div class="actions">
         <button class="btn" data-path="${id}">Show path here</button>
-        <a class="btn" href="https://github.com/${REPO}/edit/main/${m.file}" target="_blank" rel="noopener">✎ Suggest an edit</a>
-        <a class="btn" href="${issueURL(`Correction: ${m.title}`, `**Mission:** ${m.title} (\`${m.id}\`)\n\n**What's wrong / missing?**\n\n\n**Source (link or screenshot):**\n`)}" target="_blank" rel="noopener">Report a mistake</a>
+        <button class="btn" data-contrib="both" data-mission="${id}">✎ Suggest edit</button>
       </div>`;
     wireDrawer(); drawer.classList.add("open");
   }
@@ -602,7 +672,7 @@
       <dl><dt>Unlocked by</dt><dd><ul>${by.map(mid => `<li><button class="linkbtn" data-goto="${mid}">${esc(hidden(M.get(mid)) ? "Hidden mission" : M.get(mid).title)}</button></li>`).join("")}</ul></dd>
       <dt>Sources</dt><dd>${sourceList(it.sources)}</dd></dl>
       <div class="actions"><button class="btn" data-unlock="${iid}">Show path here</button>
-      <a class="btn" href="https://github.com/${REPO}/edit/main/${it.file}" target="_blank" rel="noopener">✎ Suggest an edit</a></div>`;
+      <button class="btn" data-contrib="both" data-item="${iid}">✎ Suggest edit</button></div>`;
     wireDrawer(); drawer.classList.add("open");
   }
   function wireDrawer() {
@@ -613,7 +683,7 @@
   }
 
   // ---- landing ----
-  const setLimit = v => { spoil.value = String(v); store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
+  const setLimit = v => { peek = false; spoil.value = String(v); store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
   // the landing page opens straight on the tree: Prologue and Chapter 1 (as far as "Up to" allows)
   function showHome() {
     const shown = G.missions.filter(m => m.chapter <= 1 && !hidden(m));
@@ -623,7 +693,7 @@
     render(view, { items: [] });
     const more = G.missions.filter(m => m.chapter > 1 && !hidden(m)).length;
     document.getElementById("expand").hidden = limit() <= 1;
-    if (limit() <= 1) document.getElementById("tree").insertAdjacentHTML("beforeend", hiddenNote(G.missions.length - shown.length, ["mission", "missions"]));
+    if (limit() <= 1) document.getElementById("tree").insertAdjacentHTML("beforeend", moreMissions() + hiddenNote(G.missions.length - shown.length, ["mission", "missions"]));
     else document.getElementById("expand").textContent = `Show Chapter 2 and later (${more}) →`;
   }
 
@@ -642,7 +712,8 @@
     document.body.classList.add("is-home"); q.value = "";
     showHome();
   }
-  addEventListener("hashchange", route);
+  addEventListener("hashchange", () => { peek = false; route(); });
+  document.getElementById("tree").addEventListener("click", ev => { const b = ev.target.closest("[data-peek]"); if (b) { peek = b.dataset.peek === "1"; route(); } });
   route();
 })();
 </script>

@@ -65,6 +65,12 @@ npm run dev     # build + serve site/ locally
   story mission that last gates it, `anchorOf`). Every view leaves hidden content out rather than blurring it,
   and `hiddenNote` says how much was left out. Paths to hidden targets show a "further into the story" message
   with a button to raise the setting.
+- With a mission chosen in "Up to", the tree ends with "Expand N more missions", a temporary peek at the rest of
+  the chapter (`peek`) that doesn't change the saved setting.
+- Contributing goes through one dialog (`openContribute`): "Report a mistake" (the correction issue form, pre-filled
+  via `template=…&mission=…`) and "Edit it yourself" (GitHub's web editor for the entry's file). It always says a free
+  GitHub account is needed and the username is public. The drawer's "Suggest edit" offers both; the sticky bar at the
+  bottom opens one each.
 - Don't use `alert`/`confirm`, because the page is also published inside a sandboxed iframe.
 
 ## Working notes

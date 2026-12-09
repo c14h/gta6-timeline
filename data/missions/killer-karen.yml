@@ -5,9 +5,9 @@ aka:
   - HOA killer
 type: encounter
 requires:
-  - chapter: 3
-    status: assumed
-    note: Our estimate. The fourth victim is in a container that needs the Cut-Off Tool, which you get in Chapter 3.
+  - mission: meet-the-heders
+    source: https://www.videogameschronicle.com/guide/gta-6-cut-off-tool/
+    note: The fourth victim is in a container that needs the Cut-Off Tool, and this mission is the only way to get it.
   - event: Have the Cut-Off Tool
     source: https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/
     note: Needed to open the container with the fourth victim.

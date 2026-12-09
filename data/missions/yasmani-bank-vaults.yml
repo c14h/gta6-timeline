@@ -1,0 +1,41 @@
+id: yasmani-bank-vaults
+title: Tail the Security Van
+aka:
+  - Yasmani's Bank Vault Jobs
+  - bank vaults
+  - Maximum Withdrawal
+  - A Classic Blitz Play
+type: activity
+giver: Yasmani
+requires:
+  - mission: yasmani-thats-where-the-money-is
+    source: https://www.powerpyx.com/?p=381223
+  - event: Have the Dye Pack Jammer
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Only Beebom says so. The Dye Pack Jammer comes from Credit Check in Chapter 3.
+start:
+  - do: Pay Yasmani $10,000 for a van tip. Follow the security van without spooking the driver, then rob the vault once the guard opens it
+    where: Yasmani's shop, Little Cuba
+    source: https://www.powerpyx.com/?p=381223
+    note: Further tips lead to more vans.
+conditions:
+  characters:
+    - Jason
+    - Lucia
+cutoff:
+  - mission: starting-from-zero
+    at: finish
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Beebom says the vaults are missable after Chapter 4. Starting from Zero is the last Chapter 4 mission in our data.
+  - never: true
+    status: disputed
+    source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
+    note: Playday says the vaults aren't permanently missable, and games.gg says they stay after the credits.
+notes: "Eight vaults, and 100% needs all 8 (GamesFuze). PowerPyx says each pays about $100,000 in marked bills and always brings a 4-star wanted level. Beebom gives $65,000 to $205,000 across the eight. Five large vaults give the Maximum Withdrawal trophy, and robbing an armored truck gives A Classic Blitz Play."
+sources:
+  - https://www.powerpyx.com/?p=381223
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://gamesfuze.com/gta-6-wiki/100-percent-completion/
+  - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/

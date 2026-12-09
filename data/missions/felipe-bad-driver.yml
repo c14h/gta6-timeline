@@ -1,0 +1,35 @@
+id: felipe-bad-driver
+title: Bad Driver!
+aka:
+  - Find Felipe
+type: side
+giver: Andrea
+requires:
+  - mission: party-hard
+    source: https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
+    note: Andrea gets in touch about Felipe after Party Hard (PowerPyx, Beebom, MeowDB).
+  - event: The Cartel Heist getaway didn't go to plan
+    status: disputed
+    source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
+    note: Games.gg says it only appears without a perfect getaway. MeowDB says it opens if the getaway driver never showed up, and another guide ties it to the heist taking less than $10,000,000. PowerPyx names no such condition.
+start:
+  - do: Answer Andrea about Felipe, who skipped the Cartel Heist, then go to the marked bar. Felipe runs into the woods when he leaves the bathroom.
+    where: Bar in Millport, Lummox County
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+cutoff:
+  mission: power-play
+  at: start
+  source: https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
+  note: Beebom, games.gg, MeowDB, mmoso and FinalBoss also put the deadline at the start of Power Play.
+missable: The job card has a time limit (MeowDB), and KeenGamer says it's lost if the optional marker expires.
+unlocks:
+  - jack-sheepe-hl-38
+notes: Part 1 of Felipe's strand. Andrea pays $20,000 if you kill Felipe. Sparing him opens Collect Felipe's Gift instead. Biff's Gun Supply in Millport, which you pass on the way, sells the Jack Sheepe H&L .38.
+sources:
+  - https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
+  - https://meowdb.com/gta6/missables
+  - https://www.mmoso.com/news/gta-6-chapter-4-missables-guide
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5

@@ -1,0 +1,49 @@
+id: yasmani-thats-where-the-money-is
+title: That's Where the Money Is...
+aka:
+  - Wait at the Cafe
+  - That's Where the Money Is
+type: stranger
+giver: Yasmani
+requires:
+  - mission: vcia-takedown
+    source: https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/
+    note: Magic Game World and etalongame also place it after VCIA Takedown. PowerPyx's strand page files it under Chapter 3.
+  - mission: yasmani-payday-loan-jobs
+    status: assumed
+    source: https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/
+    note: Our estimate. PowerPyx says Yasmani's later tips need the two Payday Loans robberies, and lists this as the sixth part of his strand. Gold Blammer and Yasmani's Bank Jobs come between, but both can be skipped.
+start:
+  - do: Wait for Yasmani's message, then sit at the window table
+    where: Cafe Orquidea, Ocean Beach
+    source: https://www.magicgameworld.com/gta-6-thats-where-the-money-is-walkthrough-how-to-unlock-bank-vault-robberies/
+    note: AllThingsHow says the cafe is open 12PM to 10PM on weekdays and 11AM to 11PM at weekends.
+conditions:
+  characters:
+    - Jason
+    - Lucia
+cutoff:
+  - mission: sunset
+    at: start
+    source: https://gamertagmythras.com/blog/gta-6/gta-6-chapter-4-walkthrough
+    note: Gamertagmythras says to do it before Sunset.
+  - mission: starting-from-zero
+    at: finish
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Beebom says the vault jobs are missable after Chapter 4. Starting from Zero is the last Chapter 4 mission in our data.
+  - never: true
+    status: disputed
+    source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
+    note: games.gg and Playday say the vaults are still there after the credits.
+notes: The loot is worth about $80,000 in marked bills. It can give the A Classic Blitz Play trophy if you don't have it yet, and it opens Yasmani's security van tips (bank vaults). Beebom says you need the Dye Pack Jammer from Chapter 3. If you finish this before Gold Blammer triggers, PowerPyx says the strand skips ahead with no penalty.
+sources:
+  - https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/
+  - https://www.magicgameworld.com/gta-6-thats-where-the-money-is-walkthrough-how-to-unlock-bank-vault-robberies/
+  - https://allthings.how/gta-6-optional-missions/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-4-walkthrough
+  - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://etalongame.com/en/gta-6-walkthrough/
+  - https://timesaver.gg/blog/gta-6-100-percent-completion
+  - https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/
+  - https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/

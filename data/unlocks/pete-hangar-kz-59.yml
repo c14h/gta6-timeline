@@ -1,0 +1,7 @@
+id: pete-hangar-kz-59
+name: KZ-59 in Pete's hangar
+kind: weapon
+missable: Only during Passing the Torch, from the hangar's back room
+notes: Beebom lists it with the hangar safe (code 3718), which also has to be opened during the mission.
+sources:
+  - https://beebom.com/gta-6-chapter-4-missables-items/

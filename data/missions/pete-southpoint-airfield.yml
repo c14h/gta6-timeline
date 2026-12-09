@@ -1,0 +1,25 @@
+id: pete-southpoint-airfield
+title: "Pete's Deliveries: Southpoint Airfield"
+aka:
+  - "The Last Mile: Hostile Takeover"
+  - Hostile Takeover
+type: stranger
+giver: Pilot Pete
+requires:
+  - mission: pete-backseat-pilot
+    source: https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+    note: Pete calls after Backseat Pilot. It opens alongside the Avery Allen & Co. run, and they can be played in either order.
+start:
+  - do: Fly to the supplier's field and grab the bag during a shootout, then make seven drops
+    where: Southpoint Airfield, Mariana County
+    source: https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+conditions:
+  characters:
+    - Jason
+notes: Third of Pete's five missions. Seven drops due by 20:00 in-game for the full $20,000; that clock is inside the mission. ConquestCapped and GTABoom call it Hostile Takeover.
+sources:
+  - https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+  - https://finalboss.io/gta-6-pilot-pete-the-last-mile
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://www.gtaboom.com/gta-6-side-missions-and-errands
+  - https://etalongame.com/en/gta-6-walkthrough/

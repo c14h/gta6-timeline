@@ -1,0 +1,36 @@
+id: pete-passing-the-torch
+title: "The Last Mile: Passing the Torch"
+aka:
+  - Recover Pete's Plane
+  - Passing the Torch
+  - Pilot Pete
+type: stranger
+giver: Pilot Pete
+requires:
+  - mission: pool-day
+    source: https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/
+    note: Pete calls Jason shortly after Pool Day (PowerPyx, games.gg, ConquestCapped). AllThingsHow says the Recover Pete's Plane card can already show before The Cartel Heist in Chapter 3.
+start:
+  - do: Answer Pete's call, or open his "Hangar 3" message, then head to the airfield
+    where: Sundown Private Airfield, Waning Sands, Leonard County
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/
+    note: FinalBoss mentions the Hangar 3 message.
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - pete-hangar-kz-59
+cutoff:
+  mission: starting-from-zero
+  at: finish
+  source: https://beebom.com/gta-6-chapter-4-missables-items/
+  note: Beebom says it's missable once Chapter 4 ends. ConquestCapped says Pete's strand isn't missable, and AllThingsHow still lists later Pete jobs as optional in Chapter 5. Starting from Zero is the last Chapter 4 mission in our data.
+notes: First of Pete's five missions. Pays $12,000 through BuckMe. The hangar has a KZ-59 in the back room and a safe (code 3718); both can only be taken during the mission. Guides disagree on whether it ends at Wild Hog Airfield or back at Sundown.
+sources:
+  - https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/
+  - https://finalboss.io/gta-6-pilot-pete-the-last-mile
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://allthings.how/gta-6-optional-missions/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://etalongame.com/en/gta-6-walkthrough/

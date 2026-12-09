@@ -1,0 +1,24 @@
+id: pete-backseat-pilot
+title: "The Last Mile: Backseat Pilot"
+aka:
+  - Backseat Pilot
+  - Deliver Packages
+type: stranger
+giver: Pilot Pete
+requires:
+  - mission: pete-passing-the-torch
+    source: https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/
+    note: Pete texts about half an in-game day after Passing the Torch.
+start:
+  - do: Read Pete's text, then take the plane out for seven package drops
+    where: Wild Hog Airfield, Kelly County
+    source: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/
+    note: ConquestCapped puts the start at the Port Gellhorn airstrip instead.
+conditions:
+  characters:
+    - Jason
+notes: Second of Pete's five missions. Seven drops with a two in-game hour timer; the full $20,000 needs every package delivered in time. The timer is inside the mission, not a deadline for starting it.
+sources:
+  - https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/
+  - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-last-mile-missions-pilot-pete-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/

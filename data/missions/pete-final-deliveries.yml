@@ -1,0 +1,31 @@
+id: pete-final-deliveries
+title: Deliver Packages
+aka:
+  - "The Last Mile: Over and Out"
+  - Over and Out
+  - Pete's final run
+type: stranger
+giver: Pilot Pete
+requires:
+  - mission: pete-southpoint-airfield
+    source: https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+    note: Pete gets in touch a couple of in-game days after both supplier runs.
+  - mission: pete-avery-allen
+    source: https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+start:
+  - do: Read Pete's message, then fly the last seven drops
+    where: Sundown Private Airfield, Waning Sands, Leonard County
+    source: https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+    note: AllThingsHow shows a Deliver Packages card at Wild Hog Airfield.
+conditions:
+  characters:
+    - Jason
+unlocks:
+  - petes-dodo
+notes: Last of Pete's five missions. Seven drops due by 08:00 in-game; that clock is inside the mission. Pays $20,000, about $92,000 for the whole strand (ConquestCapped). AllThingsHow says Lucia can be invited along. PowerPyx's trophy guide counts Pete's strand toward the Strangers & Freaks trophy.
+sources:
+  - https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+  - https://finalboss.io/gta-6-pilot-pete-the-last-mile
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+  - https://allthings.how/gta-6-optional-missions/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

@@ -43,6 +43,9 @@
   .tools .legend { left: auto; right: 0; }
   .tools .clearsel { margin-right: auto; border-color: var(--pink); }
   .tools .clearsel[hidden] { display: none; }
+  /* Jason / Lucia: whose side content to show; teal while it filters */
+  #who { max-width: none; } /* its longest option is short: never cut it off */
+  #who.on { border-color: var(--teal); }
   @media (max-width: 720px) {
     .barin { padding: 8px 14px 7px; gap: 7px 8px; }
     .logo { font-size: 17px; }
@@ -152,6 +155,17 @@
   .drawer .sub2 { color: var(--muted); font-size: 13px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .actions a { text-decoration: none; }
+  /* top of the drawer: where this mission sits (story neighbours, or the steps of a side strand), with ← → */
+  .where { margin: 14px 0 0; padding: 10px 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+  .where .wh { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .where .nav { display: flex; gap: 6px; }
+  .where .nav .btn { padding: 3px 12px; font-size: 15px; line-height: 1.2; }
+  .where .nav .btn:disabled { opacity: .3; cursor: default; border-color: var(--line); }
+  .where ol { list-style: none; margin: 8px 0 0; padding: 0; }
+  .where li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; font-size: 14px; color: var(--muted); }
+  .where li .n { flex: none; min-width: 2.4em; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .where li.cur { color: var(--text); }
+  .where li.cur .n { color: var(--pink); }
   .linkbtn { background: none; border: 0; color: var(--teal); font: inherit; padding: 0; cursor: pointer; text-decoration: underline; }
   footer { max-width: 980px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
   footer .fl { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0; }
@@ -220,6 +234,7 @@
       <select id="spoil" aria-label="Your progress: chapter"></select>
       <select id="spoilm" aria-label="Your progress: last story mission played"></select>
       <label class="switch" title="Only what disappears as the story moves on"><input type="checkbox" id="ts"><span class="sw" aria-hidden="true"></span>Time sensitive</label>
+      <select id="who" aria-label="Show side content for" title="Hide side content only the other character can do"><option value="both">Jason &amp; Lucia</option><option value="Jason">Jason</option><option value="Lucia">Lucia</option></select>
     </div>
   </div>
 </header>
@@ -332,6 +347,14 @@
   const hiddenNote = (n, what) => n ? `<p class="hiddennote">${n} more ${n === 1 ? what[0] : what[1]} in later chapters ${n === 1 ? "is" : "are"} hidden. Change "Your progress" at the top to see ${n === 1 ? "it" : "them"}.</p>` : "";
   spoil.onchange = () => { peek = false; store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
   spoilm.onchange = () => { peek = false; store.set("spoilm", spoilm.value); route(); };
+  // Jason / Lucia: hide side content only the other character can do. Story missions always stay (they're the
+  // spine, and most don't say who you play).
+  const whoSel = document.getElementById("who"), who = { Jason: true, Lucia: true };
+  const setWho = v => { who.Jason = v !== "Lucia"; who.Lucia = v !== "Jason"; whoSel.value = v; whoSel.classList.toggle("on", v !== "both"); };
+  setWho(["Jason", "Lucia"].includes(store.get("who")) ? store.get("who") : "both");
+  whoSel.onchange = () => { store.set("who", whoSel.value); setWho(whoSel.value); route(); };
+  const offChar = m => !!m && m.type !== "story" && !!m.conditions?.characters?.length && m.conditions.characters.every(c => who[c] === false);
+  const charNote = n => n ? `<p class="hiddennote">${n} ${who.Jason ? "Lucia" : "Jason"}-only ${n === 1 ? "entry is" : "entries are"} hidden. Choose "Jason &amp; Lucia" at the top to show ${n === 1 ? "it" : "them"}.</p>` : "";
   // after a tree with blurred missions: a button to unblur the rest of the chapter (and to blur it again)
   function moreMissions() {
     const lm = limitMission(); if (!lm) return "";
@@ -628,22 +651,22 @@
     window.scrollTo({ top: 0 });
   }
   function showAll() {
-    const ids = G.missions.filter(m => !hidden(m)).map(m => m.id), cut = G.missions.length - ids.length;
+    const vis = G.missions.filter(m => !hidden(m)), ids = vis.filter(m => !offChar(m)).map(m => m.id), cut = G.missions.length - vis.length, off = vis.length - ids.length;
     document.getElementById("summary").innerHTML = `<div class="summary"><h2>Full tree: ${esc(limit() === 99 ? "every chapter" : limit() === 0 ? "Prologue" : limit() === 1 ? "Prologue and Chapter 1" : `Prologue to Chapter ${limit()}`)}</h2><p>Every mission and how it connects. Long stretches of assumed story order are folded; tap them to expand.</p></div>`;
     const view = buildView(ids, { collapse: true });
     window.__last = [view, { items: [] }];
     render(view, { items: [] });
-    document.getElementById("tree").insertAdjacentHTML("beforeend", moreMissions() + hiddenNote(cut, ["mission", "missions"]));
+    document.getElementById("tree").insertAdjacentHTML("beforeend", moreMissions() + charNote(off) + hiddenNote(cut, ["mission", "missions"]));
   }
 
   function showMissables() {
     // only what you can already reach: entries up to your chapter (a deadline past it stays unnamed)
-    const byCut = new Map(); let cut = 0;
-    for (const c of G.cutoffs || []) { if (hidden(M.get(c.id))) { cut++; continue; } const k = c.until + "|" + c.at; (byCut.get(k) || byCut.set(k, []).get(k)).push(c.id); }
+    const byCut = new Map(); let cut = 0, off = 0;
+    for (const c of G.cutoffs || []) { if (hidden(M.get(c.id))) { cut++; continue; } if (offChar(M.get(c.id))) { off++; continue; } const k = c.until + "|" + c.at; (byCut.get(k) || byCut.set(k, []).get(k)).push(c.id); }
     const keys = [...byCut.keys()].sort((a, b) => { const [ia, aa] = a.split("|"), [ib, ab] = b.split("|"); const ma = M.get(ia), mb = M.get(ib); return ma.chapter - mb.chapter || ma.order - mb.order || (aa === "start" ? -1 : 1) - (ab === "start" ? -1 : 1); });
     const allPickups = G.items.filter(i => i.missable), pickups = allPickups.filter(i => (unlockedBy.get(i.id) || []).some(mid => !hidden(M.get(mid))));
-    const allSeen = G.missions.filter(m => m.type !== "story" && !cutOf.has(m.id) && m.type === "encounter"), seenOnly = allSeen.filter(m => !hidden(m));
-    cut += allPickups.length - pickups.length + allSeen.length - seenOnly.length;
+    const allSeen = G.missions.filter(m => m.type !== "story" && !cutOf.has(m.id) && m.type === "encounter"), seenOnly = allSeen.filter(m => !hidden(m) && !offChar(m)); off += allSeen.filter(m => !hidden(m) && offChar(m)).length;
+    cut += allPickups.length - pickups.length + allSeen.filter(hidden).length;
     // a deadline at or before your progress has passed (the story mission has started, or finished)
     // with no mission chosen you're somewhere in the chapter, so it has begun: its first mission has started
     const pp = limit() < 99 ? progressPos() : -1, passed = k => { const [mid, at] = k.split("|"), p = storyPos.get(mid);
@@ -661,7 +684,7 @@
     if (seenOnly.length) html += `<div class="bandlabel">Encounters seen early, exclusivity unknown</div><div class="group"><p>Reported in an early chapter. Nobody has confirmed yet whether they can still happen later.</p><div class="row">${seenOnly.map(m => nodeHTML(m.id)).join("")}</div></div>`;
     document.getElementById("summary").innerHTML = `<div class="summary"><h2>⏳ Before it's gone${limit() < 99 ? ` (your progress: ${esc(limitText())})` : ""}</h2><p>Side missions, encounters and items that disappear as the story moves on, grouped by the mission that closes them. GTA 6 has no mission replay, so make a manual save before each cutoff.</p></div>`;
     const tree = document.getElementById("tree");
-    tree.innerHTML = (html || `<p class="empty">Nothing missable recorded up to ${esc(limitText())} yet.</p>`) + hiddenNote(cut, ["entry", "entries"]);
+    tree.innerHTML = (html || `<p class="empty">Nothing missable recorded up to ${esc(limitText())} yet.</p>`) + charNote(off) + hiddenNote(cut, ["entry", "entries"]);
     tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
     tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
     window.__last = null;
@@ -702,6 +725,48 @@
       : b.dataset.item ? { name: I.get(b.dataset.item).name, file: I.get(b.dataset.item).file } : null;
     openContribute(b.dataset.contrib, t);
   });
+  // ---- where a mission sits: story neighbours, or the steps of a side strand ----
+  // A strand is a group of side entries joined by undisputed side-to-side links (a stranger's missions, say). Its steps
+  // are layered like the tree: something in step n+1 needs something in step n; one step's entries go in any order.
+  const strandOf = new Map();
+  {
+    const side = x => M.get(x)?.type !== "story";
+    const firm = e => e.status !== "disputed" && e.chapterStart === undefined && side(e.from) && side(e.to);
+    const up = new Map(), find = x => { while (up.get(x) !== x) x = up.get(x); return x; };
+    for (const m of G.missions) if (side(m.id)) up.set(m.id, m.id);
+    for (const e of G.edges) if (firm(e)) up.set(find(e.from), find(e.to));
+    const groups = new Map();
+    for (const x of up.keys()) (groups.get(find(x)) || groups.set(find(x), []).get(find(x))).push(x);
+    for (const ids of groups.values()) {
+      if (ids.length < 2) continue;
+      const step = new Map(), stepOf = x => {
+        if (!step.has(x)) { step.set(x, 0); step.set(x, Math.max(0, ...(inE.get(x) || []).filter(firm).map(e => stepOf(e.from) + 1))); }
+        return step.get(x);
+      };
+      const steps = [];
+      for (const x of ids) (steps[stepOf(x)] ||= []).push(x);
+      const st = { steps: steps.filter(Boolean) };
+      for (const x of ids) strandOf.set(x, st);
+    }
+  }
+  const storyAll = G.missions.filter(m => m.type === "story").sort((a, b) => a.order - b.order);
+  function whereHTML(id) {
+    const m = M.get(id), name = x => esc(masked(M.get(x)) ? "Hidden mission" : M.get(x).title);
+    const go = (x, label, what) => `<button class="btn"${x ? ` data-goto="${x}" title="${what}: ${name(x)}"` : " disabled"} aria-label="${what}">${label}</button>`;
+    const row = (n, xs) => `<li${xs.includes(id) ? ` class="cur"` : ""}><span class="n">${n}</span><span>${xs.map(x => x === id ? `<b>${name(x)}</b>` : `<button class="linkbtn" data-goto="${x}">${name(x)}</button>`).join(" · ")}${xs.length > 1 ? ` <span class="sub2">· any order</span>` : ""}</span></li>`;
+    const box = (head, prev, next, rows) => `<div class="where"><div class="wh"><span>${head}</span><span class="nav">${go(prev, "←", "Previous")}${go(next, "→", "Next")}</span></div><ol>${rows.join("")}</ol></div>`;
+    if (m.type === "story") {
+      const j = storyAll.findIndex(s => s.id === id);
+      return box(`Story · #${m.order} of ${storyAll.length}`, storyAll[j - 1]?.id, storyAll[j + 1]?.id,
+        storyAll.slice(Math.max(0, j - 2), j + 3).map(s => row(`#${s.order}`, [s.id])));
+    }
+    const st = strandOf.get(id); if (!st) return "";
+    const k = st.steps.findIndex(xs => xs.includes(id)), before = st.steps[k - 1] || [], after = st.steps[k + 1] || [];
+    // back to what this one needs, forward to what needs it; otherwise the step's first entry
+    const prev = (inE.get(id) || []).map(e => e.from).find(x => before.includes(x)) ?? before[0];
+    const next = (outE.get(id) || []).map(e => e.to).find(x => after.includes(x)) ?? after[0];
+    return box(`Step ${k + 1} of ${st.steps.length}`, prev, next, st.steps.map((xs, n) => row(n + 1, xs)));
+  }
   function openMission(id, force) {
     const m = M.get(id);
     if (masked(m) && !force) {
@@ -722,6 +787,7 @@
       <div class="m" style="color:var(--pink);font-size:12px;letter-spacing:.1em;text-transform:uppercase">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
       <h3>${esc(m.title)}</h3>
       ${m.aka?.length ? `<div style="color:var(--muted)">also: ${m.aka.map(esc).join(", ")}</div>` : ""}
+      ${whereHTML(id)}
       <dl>
         ${m.objectives?.length ? `<dt>Starts with objective</dt><dd>${m.objectives.map(esc).join(" / ")}</dd>` : ""}
         ${cut ? `<dt>⏳ Available</dt><dd>${cut.claims
@@ -771,15 +837,15 @@
   const setLimit = v => { peek = false; spoil.value = String(v); store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
   // the landing page opens straight on the tree: Prologue and Chapter 1 (as far as "Your progress" allows)
   function showHome() {
-    const shown = G.missions.filter(m => m.chapter <= 1 && !hidden(m));
+    const early = G.missions.filter(m => m.chapter <= 1 && !hidden(m)), shown = early.filter(m => !offChar(m));
     document.getElementById("summary").innerHTML = "";
     const view = buildView(shown.map(m => m.id), { collapse: true });
     window.__last = [view, { items: [] }];
     render(view, { items: [] });
     const more = G.missions.filter(m => m.chapter > 1 && !hidden(m)).length;
     document.getElementById("expand").hidden = limit() <= 1;
-    if (limit() <= 1) document.getElementById("tree").insertAdjacentHTML("beforeend", moreMissions() + hiddenNote(G.missions.length - shown.length, ["mission", "missions"]));
-    else document.getElementById("expand").textContent = `Show Chapter 2 and later (${more}) →`;
+    document.getElementById("tree").insertAdjacentHTML("beforeend", (limit() <= 1 ? moreMissions() : "") + charNote(early.length - shown.length) + (limit() <= 1 ? hiddenNote(G.missions.length - early.length, ["mission", "missions"]) : ""));
+    if (limit() > 1) document.getElementById("expand").textContent = `Show Chapter 2 and later (${more}) →`;
   }
 
   // ---- routing ----

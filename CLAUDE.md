@@ -58,8 +58,9 @@ npm run dev     # build + serve site/ locally
   that comes latest in the story (see `anchorOf`). Chapter-start entries get their own row at the top of their chapter.
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
 - A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Your progress"
-  (chapter `#spoil` + optional last story mission played `#spoilm`) and the "Time sensitive" switch (`#ts`), which toggles
-  the `#missables` view. The Full tree switch (`#fulltree`, toggles the `#all` view; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.
+  (chapter `#spoil` + optional last story mission played `#spoilm`), the "Time sensitive" switch (`#ts`), which toggles
+  the `#missables` view, and the character dropdown (`#who`: Jason & Lucia, Jason or Lucia, stored as `who`): picking one hides
+  side content only the other character can do (`offChar`) from the tree and Time sensitive, never story missions. The Full tree switch (`#fulltree`, toggles the `#all` view; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.
   The "Your progress" choice lives only in the bar (no second copy on the landing page).
 - "Your progress" (stored in localStorage; new visitors get Chapter 1, mission #4) is one global setting.
   `hidden()` = a later chapter: left out of every view, and `hiddenNote` says how much. `blurred()` = in the chosen
@@ -79,6 +80,8 @@ npm run dev     # build + serve site/ locally
   via `template=…&mission=…`) and "Edit it yourself" (GitHub's web editor for the entry's file). It always says a free
   GitHub account is needed and the username is public. The drawer's "Suggest edit" offers both; the sticky bar at the
   bottom opens one each.
+- A mission drawer starts with where it sits (`whereHTML`): story missions show their neighbours by number, side
+  entries in a strand (joined by undisputed side-to-side links, `strandOf`) show its steps, both with ← → buttons.
 - The detail drawer dims the page behind it slightly, and clicking the dimmed part closes it like ✕. The `.scrim`
   must stay directly after `#drawer`, because CSS shows it with `.drawer.open + .scrim`.
 - Don't use `alert`/`confirm`, because the page is also published inside a sandboxed iframe.

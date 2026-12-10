@@ -10,10 +10,10 @@ requires:
   - chapter: 1
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
     note: Every guide lists it as Chapter 1 content, and none names a story mission that has to come first.
-  - event: See the Skunk Ape once in the Grassrivers
+  - mission: bigfoot-sighting
     status: disputed
     source: https://www.giga.de/games/gta-6-hilf-bei-der-suche-nach-dem-skunk-ape-so-startet-ihr-die-bigfoot-mission--01M81SEMXW5Y02F8M9Y2J2541A
-    note: giga.de says the flyers appear after this sighting, which it places on the drive to the 13th story mission (probably Clean Up After Donnie). Outputlag agrees that a random roadside blackout by an effigy on the swamp roads comes first. FinalBoss says the flyer route works without it, and KeenGamer, Push Square and GamingProMax don't mention it.
+    note: giga.de says the flyers appear after you've seen the Skunk Ape once in the Grassrivers, which it places on the drive to the 13th story mission (probably Clean Up After Donnie). Outputlag agrees that a random roadside blackout by an effigy on the swamp roads comes first. FinalBoss says the flyer route works without it, and KeenGamer, Push Square and GamingProMax don't mention it.
 start:
   - do: Read Kirk's flyer, call him, then go to his swamp spot at night
     where:

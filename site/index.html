@@ -135,6 +135,9 @@
   /* detail drawer */
   .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s ease; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
   .drawer.open { transform: none; }
+  /* a light dim behind the open drawer; clicking it closes the drawer, like ✕ */
+  .scrim { position: fixed; inset: 0; z-index: 19; background: #0005; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .drawer.open + .scrim { opacity: 1; pointer-events: auto; }
   .drawer h3 { margin: 4px 0 2px; font-size: 22px; }
   .drawer .close { float: right; }
   .drawer dl { margin: 16px 0; }
@@ -245,7 +248,7 @@
   <div class="tree" id="tree"></div>
   <div id="more"><button class="btn" id="expand">Show the full tree →</button></div>
 </main>
-<aside class="drawer" id="drawer" aria-live="polite"></aside>
+<aside class="drawer" id="drawer" aria-live="polite"></aside><div class="scrim" aria-hidden="true"></div>
 <div class="modal blur" id="spoilnote" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spoilTitle">
   <h3 id="spoilTitle">Heads up: spoilers</h3>
   <p class="for">This is a map of the story, so mission names, the people you meet and what disappears when all give parts of it away.</p>
@@ -443,6 +446,9 @@
     anchorMemo.set(id, a); return a;
   }
 
+  // side entries that some guides (a disputed link) say come before this one; story missions are left to the spine
+  const maybeAfter = id => (inE.get(id) || []).filter(e => e.status === "disputed" && e.chapterStart === undefined && M.get(e.from).type !== "story").map(e => e.from);
+
   function buildView(ids, { target, collapse }) {
     const story = ids.filter(id => M.get(id).type === "story"), set = new Set(story), all = new Set(ids);
     const children = new Map(), startChapter = new Map();
@@ -455,14 +461,17 @@
       (children.get(key) || children.set(key, []).get(key)).push(id);
     }
     // a nested entry can hang under only one of its requirements, so put the others it "also needs" from the same
-    // list right before that one (e.g. a strand's two openers sit together above the mission that needs both)
+    // list right before that one (e.g. a strand's two openers sit together above the mission that needs both);
+    // the same for a side entry that some guides put first (a disputed link, shown as "some guides: after …")
+    // Each such entry is glued right before the one that needs it, so chains (A before B before C) stay together.
     for (const [key, arr] of children) {
-      const sorted = [];
-      for (const c of arr) {
-        if (sorted.includes(c)) continue;
-        for (const g of children.get(c) || []) for (const x of anchorOf(g).also) if (x !== c && arr.includes(x) && !sorted.includes(x)) sorted.push(x);
-        sorted.push(c);
-      }
+      const glued = new Map(), host = new Set();
+      for (const c of arr) for (const x of [...(children.get(c) || []).flatMap(g => anchorOf(g).also), ...maybeAfter(c)])
+        if (x !== c && arr.includes(x) && !host.has(x)) { host.add(x); (glued.get(c) || glued.set(c, []).get(c)).push(x); }
+      const seen = new Set();
+      const block = c => seen.has(c) ? [] : (seen.add(c), [...(glued.get(c) || []).flatMap(block), c]);
+      const sorted = arr.filter(c => !host.has(c)).flatMap(block);
+      for (const c of arr) if (!seen.has(c)) sorted.push(...block(c)); // only reachable through a loop: keep it anyway
       children.set(key, sorted);
     }
     const L = layers(story);
@@ -510,8 +519,9 @@
   function render(view, { target, items = [] }) {
     const tree = document.getElementById("tree"), children = view.children || new Map(), lane = children.size > 0;
     const branchHTML = id => (children.get(id) || []).map(c => {
-      const also = anchorOf(c).also.filter(x => x !== id);
-      return `<div class="br">${nodeHTML(c, target)}${also.length ? `<div class="also">also needs ${also.map(x => esc(masked(M.get(x)) ? "a hidden mission" : M.get(x).title)).join(", ")}</div>` : ""}${children.has(c) ? `<div class="nest">${branchHTML(c)}</div>` : ""}</div>`;
+      const also = anchorOf(c).also.filter(x => x !== id), maybe = maybeAfter(c);
+      const names = xs => xs.map(x => esc(masked(M.get(x)) ? "a hidden mission" : M.get(x).title)).join(", ");
+      return `<div class="br">${nodeHTML(c, target)}${also.length ? `<div class="also">also needs ${names(also)}</div>` : ""}${maybe.length ? `<div class="also">some guides: after ${names(maybe)}</div>` : ""}${children.has(c) ? `<div class="nest">${branchHTML(c)}</div>` : ""}</div>`;
     }).join("");
     let html = "", lastCh = null, k = 0;
     for (const row of view) {
@@ -661,6 +671,7 @@
   const drawer = document.getElementById("drawer");
   const close = () => drawer.classList.remove("open");
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  drawer.nextElementSibling.onclick = close; // the .scrim
   // ---- contribute dialog ----
   // Both routes need a (free) GitHub account and show the username publicly, so the dialog says so before leaving the site.
   const GH = `https://github.com/${REPO}`;

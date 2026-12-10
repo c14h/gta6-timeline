@@ -79,6 +79,8 @@ npm run dev     # build + serve site/ locally
   via `template=…&mission=…`) and "Edit it yourself" (GitHub's web editor for the entry's file). It always says a free
   GitHub account is needed and the username is public. The drawer's "Suggest edit" offers both; the sticky bar at the
   bottom opens one each.
+- The detail drawer dims the page behind it slightly, and clicking the dimmed part closes it like ✕. The `.scrim`
+  must stay directly after `#drawer`, because CSS shows it with `.drawer.open + .scrim`.
 - Don't use `alert`/`confirm`, because the page is also published inside a sandboxed iframe.
 
 ## Working notes

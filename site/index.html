@@ -454,6 +454,17 @@
       if (cs) startChapter.set(key, cs.chapterStart);
       (children.get(key) || children.set(key, []).get(key)).push(id);
     }
+    // a nested entry can hang under only one of its requirements, so put the others it "also needs" from the same
+    // list right before that one (e.g. a strand's two openers sit together above the mission that needs both)
+    for (const [key, arr] of children) {
+      const sorted = [];
+      for (const c of arr) {
+        if (sorted.includes(c)) continue;
+        for (const g of children.get(c) || []) for (const x of anchorOf(g).also) if (x !== c && arr.includes(x) && !sorted.includes(x)) sorted.push(x);
+        sorted.push(c);
+      }
+      children.set(key, sorted);
+    }
     const L = layers(story);
     const deg = id => ({ i: (inE.get(id) || []).filter(e => set.has(e.from)), o: (outE.get(id) || []).filter(e => set.has(e.to)) });
     const keep = id => {

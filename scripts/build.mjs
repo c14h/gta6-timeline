@@ -33,7 +33,13 @@ const err = (file, msg) => {
   errors.push(`${file}: ${msg}`);
   if (GH) console.log(`::error file=${file}::${msg}`);
 };
-const isUrl = (s) => typeof s === "string" && /^https?:\/\/\S+$/.test(s);
+// a real http(s) URL: the site opens each one with new URL(), which throws on things like "https://x.com:bad"
+const isUrl = (s) => {
+  if (typeof s !== "string" || !/^https?:\/\/\S+$/.test(s)) return false;
+  try { return ["http:", "https:"].includes(new URL(s).protocol); } catch { return false; }
+};
+// fields the site reads as lists: a single value without "- " in front would break it
+const needList = (f, obj, keys) => { for (const k of keys) if (obj[k] !== undefined && !Array.isArray(obj[k])) err(f, `\`${k}\` must be a list (start each entry with "- ")`); };
 const asList = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const unknownKeys = (obj, allowed) => Object.keys(obj).filter((k) => !allowed.includes(k));
@@ -76,6 +82,8 @@ for (const m of missions) {
   if (!TYPES.includes(m.type)) err(f, `type must be one of ${TYPES.join(", ")}`);
   const moved = { where: "start: [{ where: ... }]", when: "conditions: { time: ... }", characters: "conditions: { characters: [...] }", chapter: "requires: [{ chapter: N }] (or data/story.yml for story missions)" };
   for (const k of unknownKeys(m, [...MISSION_KEYS, "file"])) err(f, `unknown field \`${k}\`${moved[k] ? ` (now ${moved[k]})` : ""}`);
+  needList(f, m, ["sources", "aka", "objectives", "start", "unlocks"]);
+  for (const k of ["aka", "objectives"]) if (Array.isArray(m[k]) && m[k].some((x) => typeof x !== "string")) err(f, `\`${k}\` entries must be text`);
   if (!asList(m.sources).length) err(f, "add at least one source URL");
   for (const s of asList(m.sources)) if (!isUrl(s)) err(f, `source is not a URL: ${s}`);
 
@@ -106,6 +114,8 @@ for (const it of items) {
   if (!it.name) err(f, "missing name");
   if (!KINDS.includes(it.kind)) err(f, `kind must be one of ${KINDS.join(", ")}`);
   for (const k of unknownKeys(it, [...UNLOCK_KEYS, "file"])) err(f, `unknown field \`${k}\``);
+  needList(f, it, ["sources"]);
+  if (!asList(it.sources).length) err(f, "add at least one source URL");
   for (const s of asList(it.sources)) if (!isUrl(s)) err(f, `source is not a URL: ${s}`);
 }
 
@@ -116,6 +126,7 @@ const chapterOf = new Map();
 for (const c of spine) {
   if (!Number.isInteger(c?.chapter)) { err(storyFile, "every chapter needs a whole-number `chapter:`"); continue; }
   if (chapterNums.length && c.chapter <= chapterNums.at(-1)) err(storyFile, `chapter ${c.chapter} is out of order`);
+  if (!asList(c.missions).length) err(storyFile, `chapter ${c.chapter} has no missions`);
   chapterNums.push(c.chapter);
   for (const id of asList(c.missions)) {
     const m = byId.get(id);
@@ -147,6 +158,8 @@ for (const m of missions) {
     if (status !== "assumed" && !isUrl(r.source)) err(f, `requirement ${JSON.stringify(r[kinds[0]])} needs a \`source:\` URL (or \`status: assumed\` if it's a guess)`);
     if (r.mission !== undefined && !byId.has(r.mission)) { err(f, `requires unknown mission \`${r.mission}\``); continue; }
     if (r.chapter !== undefined && !chapterNums.includes(r.chapter)) { err(f, `requires unknown chapter ${r.chapter}`); continue; }
+    // "once chapter N begins" = after the previous chapter's last story mission, so the first chapter can't be used
+    if (r.chapter !== undefined && !lastStoryOf.has(chapterNums[chapterNums.indexOf(r.chapter) - 1])) { err(f, `\`chapter: ${r.chapter}\` is the start of the game: require the first story mission instead`); continue; }
     if (r.event !== undefined && (typeof r.event !== "string" || !r.event.trim())) { err(f, "`event:` must describe what has to happen"); continue; }
     list.push({ ...r, status });
   }
@@ -158,7 +171,8 @@ for (const m of missions) {
 const edgeOf = (r, to) => ({ to, status: r.status, inferred: r.status === "assumed", source: r.source, note: r.note });
 for (const m of missions) {
   const list = reqsOf.get(m.id) ?? [];
-  if (m.type === "story" && !list.length) {
+  // a story mission with no firm mission/chapter requirement (none, or only events and disputed ones) follows the previous one
+  if (m.type === "story" && !list.some((r) => r.status !== "disputed" && (r.mission || r.chapter !== undefined))) {
     const i = storyOrder.indexOf(m.id);
     if (i > 0) edges.push({ from: storyOrder[i - 1], to: m.id, status: "assumed", inferred: true, story: true });
   }

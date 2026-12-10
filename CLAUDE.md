@@ -29,7 +29,8 @@ npm run dev     # build + serve site/ locally
 
 - `requires` = gates, a list where each item is exactly one of `mission: <id>`, `chapter: N` or `event: <text>`,
   plus `status` (confirmed by default, or assumed/disputed), `source` (a URL, needed unless assumed) and `note`.
-- A story mission without `requires` is assumed to follow the previous one in `story.yml` (dashed "assumed" link).
+- A story mission without an undisputed `mission:` or `chapter:` requirement (none, or only `event:` and disputed ones)
+  is assumed to follow the previous one in `story.yml` (dashed "assumed" link).
 - Side content needs at least one undisputed `mission:` or `chapter:` requirement. `chapter: N` means
   "once Chapter N begins". It compiles to an edge from the previous chapter's last story mission
   (`chapterStart: N`), and the tree shows the entry at the top of chapter N.
@@ -74,6 +75,8 @@ npm run dev     # build + serve site/ locally
   "Already gone at your progress" section at the end.
 - First visit (no `seenSpoilerNote` in localStorage): a spoiler notice over a blurred page explains "Your progress".
   "Set my progress" closes it and highlights the controls; "Start there" just closes it.
+- Path views follow only undisputed links (`ancestors`), so a disputed link can't pull in later chapters. Notes under a
+  masked requirement or deadline are left out, and unlocks from masked missions are masked too (`itemMasked`).
 - Path views (`#mission/…`, `#unlock/…`) show "✕ Clear selection" at the top left of the content. It goes back to the
   view they were opened from (`backHash`: the tree, full tree or missables). Clearing the search box does the same.
 - Contributing goes through one dialog (`openContribute`): "Report a mistake" (the correction issue form, pre-filled

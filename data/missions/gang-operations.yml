@@ -21,11 +21,12 @@ start:
     source: https://finalboss.io/gta-6-gang-operations
 cutoff:
   never: true
-  source: https://powerpyx.com/gta-6-all-illegal-gang-operations-locations
-  note: Cleared operations grey out and respawn after a while.
+  source: https://timesaver.gg/blog/gta-6-100-percent-completion
+  note: Timesaver lists all 39 on the 100% checklist, and it and PowerPyx say every 100% requirement can still be done after the story. Cleared operations grey out and respawn after a while (PowerPyx).
 notes: 39 operations across 9 gangs (plus one Ultimate Edition store that 100% doesn't need). Clearing one per gang earns the Pest Control trophy. One guide warns money is wiped at the end of Chapter 1, so don't farm them for cash early.
 sources:
   - https://timesaver.gg/blog/gta-6-gangs
   - https://finalboss.io/gta-6-gang-operations
   - https://powerpyx.com/gta-6-all-illegal-gang-operations-locations
   - https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide
+  - https://timesaver.gg/blog/gta-6-100-percent-completion

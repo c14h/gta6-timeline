@@ -13,8 +13,8 @@ start:
     source: https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
 cutoff:
   never: true
-  source: https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
-  note: KeenGamer says small banks and Payday Loans keep paying into Chapter 4, until the big bank vaults.
+  source: https://timesaver.gg/blog/gta-6-100-percent-completion
+  note: Timesaver lists all 22 on the 100% checklist, and it and PowerPyx say every 100% requirement can still be done after the story. KeenGamer says small banks keep paying into Chapter 4.
 notes: 22 bank jobs (14 small, 8 large), and 100% needs all of them (GameLeap). Large banks also need their vaults. The cash comes as marked bills, see Fence Marked Bills. PowerPyx also lists Yasmani's Bank Jobs as a skippable fifth Yasmani mission; it's unclear whether that's the same thing.
 sources:
   - https://www.powerpyx.com/gta-6-all-bank-jobs-locations/
@@ -22,3 +22,4 @@ sources:
   - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-3-walkthrough
   - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://timesaver.gg/blog/gta-6-100-percent-completion

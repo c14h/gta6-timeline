@@ -16,9 +16,10 @@ start:
     source: https://www.gaming.net/gta-video-games-guide/
 cutoff:
   never: true
-  source: https://www.gaming.net/gta-video-games-guide/
-  note: The home console is unavailable during Chapter 2 and returns from Chapter 3. FinalBoss says to check the Starlet Motel console again in Chapter 3.
+  source: https://timesaver.gg/blog/gta-6-100-percent-completion
+  note: Timesaver lists all 4 games on the 100% checklist, and it and PowerPyx say every 100% requirement can still be done after the story. The home console is unavailable during Chapter 2 and returns from Chapter 3 (FinalBoss).
 notes: 100% needs all 4 games launched. Finishing one earns the Stick Fiddler trophy.
 sources:
   - https://www.gaming.net/gta-video-games-guide/
   - https://finalboss.io/gta-6-golf-mini-golf-locations
+  - https://timesaver.gg/blog/gta-6-100-percent-completion

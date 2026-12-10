@@ -1,0 +1,23 @@
+id: jose-president-russos-bunkers
+title: President Russo's Bunkers
+aka:
+  - President's Bunker questline
+type: stranger
+giver: Jose Bermudez
+requires:
+  - chapter: 3
+    source: https://metaforge.app/gta-6/gta-6-president-russos-bunkers
+    note: Metaforge says from Chapter 3 on. VGC gives no chapter, and Playday lists it among Chapter 5 things to do.
+start:
+  - do: In daylight, talk to Jose, the old drunk man at the memorial wall, and ask what happened to Russo. There's no marker.
+    where: Friends of Freedom memorial, Catalan Boulevard, Downtown Vice City
+    source: https://metaforge.app/gta-6/gta-6-president-russos-bunkers
+  - do: The trail leads to Jose's apartment, a bunker on Sharktooth Island with a desk and safe puzzle, a second bunker near Big Pine, then a hangar
+    where: NW 4th Ave, Little Cuba, then Sharktooth Island
+    source: https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/
+notes: Either character can do it (Metaforge). Rewards differ by guide. VGC lists Russo's 1922 pistol, a Cold War 556 rifle and a Hauners Ridgway tank. Playday lists a Girardi ES9, the rifle and a vehicle it calls the Pea Shooter. VGC says the tank can be collected again if you lose it. Project Rumba follows.
+sources:
+  - https://metaforge.app/gta-6/gta-6-president-russos-bunkers
+  - https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/
+  - https://playday.one/2026/11/27/gta-6-chapter-5-things-not-to-miss/
+  - https://www.gtabase.com/gta-6/strangers/president-russos-bunkers

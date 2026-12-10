@@ -2,8 +2,9 @@ id: franciscos-lmg-6
 name: Francisco's LMG 6
 kind: weapon
 missable: During VCIA Takedown only. Pick it up before you get into the getaway van
-notes: A custom Goodwin LMG 6 that can't be modified. Jason finds it on the ground near the crashed truck in La Perle during the last firefight.
+notes: A custom Goodwin LMG 6 that can't be modified. Jason finds it on the ground near the crashed truck in La Perle during the last firefight. Metaforge agrees it's gone if you don't pick it up during VCIA Takedown.
 sources:
   - https://beebom.com/gta-6-chapter-4-missables-items/
   - https://www.mmoso.com/news/gta-6-chapter-4-missables-guide
   - https://meowdb.com/gta6/missables
+  - https://metaforge.app/gta-6/gta-6-chapter-4-missables-point-of-no-return

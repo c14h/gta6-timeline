@@ -5,6 +5,8 @@ requires:
   - mission: sunset
     source: https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/
     note: Bird in the Hand starts automatically after.
+unlocks:
+  - trophy-top-of-the-world-ma
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/

@@ -9,7 +9,7 @@ requires:
     source: https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
   - event: Spare Felipe in Bad Driver!
     source: https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
-    note: Killing him pays $20,000 from Andrea instead, so you get one or the other.
+    note: IGN agrees. Killing him pays $20,000 from Andrea instead, so you get one or the other.
 start:
   - do: Wait for Felipe's message, then pick up the car. The marker is listed under Exploration.
     where: Chapel near the Lost Heaven cemetery, Millport
@@ -30,3 +30,4 @@ sources:
   - https://beebom.com/gta-6-chapter-4-missables-items/
   - https://meowdb.com/gta6/npcs/felipe
   - https://www.mmoso.com/news/gta-6-chapter-4-missables-guide
+  - https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables

@@ -8,7 +8,7 @@ giver: Wyman
 requires:
   - chapter: 2
     source: https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
-    note: KeenGamer and Beebom list it as Chapter 2 content at the Starlet Motel. Neither names a story mission.
+    note: KeenGamer and Beebom list it as Chapter 2 content at the Starlet Motel. Neither names a story mission. IGN sends you to Wyman in the motel lot right after Play Nurse (Take Care of Jason).
 start:
   - do: Talk to Wyman, who's working on his Dominator, and keep the engine revving while he pours in the fuel
     where: Starlet Motel parking lot
@@ -20,7 +20,9 @@ cutoff:
   mission: checking-out
   at: start
   source: https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
-  note: KeenGamer says it's gone after Checking Out. Beebom says it's lost once you leave the motel, so treat the start of Checking Out as the deadline.
+  note: KeenGamer says it's gone after Checking Out. Beebom says it's lost once you leave the motel, so treat the start of Checking Out as the deadline. Metaforge also says to do it before Checking Out.
 sources:
   - https://beebom.com/gta-6-chapter-2-missables-items/
   - https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/
+  - https://metaforge.app/gta-6/gta-6-chapter-2-missables-point-of-no-return
+  - https://www.ign.com/wikis/gta-6/Play_Nurse_Walkthrough

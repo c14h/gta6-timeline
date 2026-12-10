@@ -11,10 +11,15 @@ start:
     where: Y Hotel, Vice Beach
     source: https://beebom.com/gta-6-chapter-3-missables-items/
 cutoff:
-  chapter: 4
-  source: https://beebom.com/gta-6-chapter-3-missables-items/
-  note: Beebom's table says before Chapter 4 begins, and its text says before you finish Chapter 3. games.gg says the cars are there until the Y Hotel becomes your safehouse. Playday says the selection changes after the Chapter 4 move.
+  - mission: ocean-beach
+    at: start
+    source: https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+    note: Metaforge and games.gg say the cars are there until the Y Hotel becomes your home in Ocean Beach. Playday says the selection changes after the Chapter 4 move.
+  - chapter: 4
+    source: https://beebom.com/gta-6-chapter-3-missables-items/
+    note: Beebom's table says before Chapter 4 begins, and its text says before you finish Chapter 3.
 sources:
   - https://beebom.com/gta-6-chapter-3-missables-items/
   - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
   - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/
+  - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return

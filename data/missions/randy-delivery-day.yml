@@ -1,0 +1,21 @@
+id: randy-delivery-day
+title: Delivery Day
+aka:
+  - Meet Randy
+type: stranger
+giver: Randy
+requires:
+  - mission: randy-steal-the-truffade-thrax
+    source: https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough
+    note: Metaforge says it unlocks a day or so after you deliver the Thrax, which finishes the Wish List. PowerPyx lists it as Randy's fifth mission.
+start:
+  - do: Meet Randy
+    source: https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough
+unlocks:
+  - trophy-supply-and-demand
+notes: Pays $25,000 (Metaforge). Collect the Tempesta follows.
+sources:
+  - https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://www.teamrespawn.net/gta-6/tracker/?view=achievements
+  - https://www.redbull.com/gb-en/gta-6-trophies-achievements-overview

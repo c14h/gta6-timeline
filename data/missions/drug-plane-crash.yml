@@ -4,6 +4,10 @@ type: encounter
 requires:
   - chapter: 1
     source: https://thegameswiki.com/gta6/wiki/random-events
+  - mission: kirk-search-for-the-skunk-ape
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/Things_You_Can_Do_First
+    note: IGN says the smoke appears after you wake up from the effigy spores on the first Skunk Ape night.
 start:
   - where: Grassrivers fields beside the highway north to Hamlet, near the Driftwood Rd exit
     source: https://thegameswiki.com/gta6/wiki/random-events
@@ -21,3 +25,4 @@ sources:
   - https://thegameswiki.com/gta6/wiki/random-events
   - https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY
   - https://timesaver.gg/blog/gta-6-random-events
+  - https://www.ign.com/wikis/gta-6/Things_You_Can_Do_First

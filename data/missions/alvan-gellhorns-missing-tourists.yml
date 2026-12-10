@@ -9,7 +9,11 @@ giver: Alvan West
 requires:
   - chapter: 2
     source: https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
-    note: KeenGamer says Chapter 2 or later. Kotaku says Chapter 2. No guide names a story mission.
+    note: KeenGamer says Chapter 2 or later. Kotaku says Chapter 2.
+  - mission: moses
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-missing-persons-mission/
+    note: Outputlag says it opens once you've met Moses, not straight after Discharge Time.
 start:
   - do: Examine a Missing Persons poster, which adds the Kelly County Tip Line to your phone
     where: Starlet Motel reception, or outside the 24/7 south of Delights, Port Gellhorn
@@ -20,9 +24,13 @@ start:
   - do: Find the three bodies (junkyard, trailer park, lake west of Port Gellhorn) and report each one to the tip line
     source: https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
 cutoff:
-  never: true
-  source: https://readdork.com/features/what-do-before-gta-6s-chapter-2
-  note: Readdork says it's still available after Checking Out.
+  - never: true
+    source: https://readdork.com/features/what-do-before-gta-6s-chapter-2
+    note: Readdork says it's still available after Checking Out. IGN says Part 3 can be played after Chapter 2, with a different cutscene.
+  - chapter: 3
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-missables/
+    note: Outputlag says to finish it in Chapter 2. Finishing the meeting early in Chapter 3 could leave you stuck as Lucia with Jason greyed out. Patch 1.003 should stop new cases.
 notes: Unmarked on the map, so it's easy to miss. KeenGamer describes 3 clues and ConquestCapped 4 clue sites. Kotaku says both protagonists need to be available.
 sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-missing-persons-locations-and-serial-killer-walkthrough/
@@ -30,3 +38,6 @@ sources:
   - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
   - https://gta.wiki/w/Missions_in_GTA_VI
   - https://readdork.com/features/what-do-before-gta-6s-chapter-2
+  - https://www.ign.com/wikis/gta-6/Gellhorn%27s_Missing_Tourists_Walkthrough_Part_3
+  - https://outputlag.com/guides/gta-6-missing-persons-mission/
+  - https://outputlag.com/guides/gta-6-missables/

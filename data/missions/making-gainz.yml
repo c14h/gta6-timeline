@@ -7,6 +7,8 @@ objectives:
 requires:
   - mission: heavy-lifting
     source: https://www.powerpyx.com/gta-6-making-gainz-walkthrough/
+unlocks:
+  - lucia-steroids-strength
 notes: "Lucia is offered steroids at the gym. Taking them maxes her strength and changes her look. Guides disagree on how long the change lasts: the rest of the chapter (Beebom) or the rest of the game (Gamertagmythras). MeowDB says refusing caps her muscle stat at 4."
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions

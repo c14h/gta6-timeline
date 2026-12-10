@@ -22,6 +22,9 @@ requires:
   - mission: photo-shoot
     source: https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
     note: The guide says it also needs every other main task of the chapter before it.
+unlocks:
+  - trophy-dwnfall
+  - dwnply-k17
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/

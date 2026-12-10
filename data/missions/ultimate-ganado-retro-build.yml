@@ -1,0 +1,26 @@
+id: ultimate-ganado-retro-build
+title: Apply the Ultimate Edition Ganado Retro Build
+aka:
+  - Ganado Retro Pro Build
+type: task
+requires:
+  - mission: just-a-scratch
+    source: https://www.ign.com/wikis/gta-6/Things_You_Can_Do_First
+    note: IGN says the free Retro Pro Build is offered at Joey's shop during Just a Scratch.
+  - event: Own the Ultimate Edition
+    source: https://outputlag.com/guides/gta-6-missables/
+start:
+  - do: Apply the free Retro build to Jason's Ganado under Pro Builds
+    where: Coastal Auto Care, Key Lento
+    source: https://outputlag.com/guides/gta-6-missables/
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://outputlag.com/guides/gta-6-missables/
+  note: Outputlag says it's gone when Chapter 1 ends, and Red Bull says the build is lost in the end-of-Chapter-1 wipe. Jason loses the Ganado itself then too.
+notes: Ultimate Edition only. You can get the Ganado back after the story (see Recover Jason's Ganado).
+sources:
+  - https://www.ign.com/wikis/gta-6/Things_You_Can_Do_First
+  - https://outputlag.com/guides/gta-6-missables/
+  - https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+  - https://www.redbull.com/int-en/gta-6-garages

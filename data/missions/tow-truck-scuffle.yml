@@ -1,0 +1,18 @@
+id: tow-truck-scuffle
+title: Tow Truck Scuffle
+aka:
+  - Repo man and the Pegassi Tempesta
+type: encounter
+requires:
+  - chapter: 3
+    source: https://timesaver.gg/blog/gta-6-random-events
+    note: Timesaver says delivering the car to Randy needs Chapter 3.
+start:
+  - do: A car owner is attacking a tow-truck driver who has a pink Tempesta on the back. Stop the fight, free the car and deliver it to Randy.
+    where: NE 3rd St, Vice City (seen around 1 PM)
+    source: https://timesaver.gg/blog/gta-6-random-events
+notes: The Tempesta is a car Randy wants (Team Respawn). Guides give the payout as about $30,000 or more, less if it's damaged. It isn't clear how this relates to Collect the Tempesta.
+sources:
+  - https://timesaver.gg/blog/gta-6-random-events
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

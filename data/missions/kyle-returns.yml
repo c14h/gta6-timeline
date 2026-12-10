@@ -1,0 +1,23 @@
+id: kyle-returns
+title: Kyle Returns
+aka:
+  - McKittrick Farm Part 4
+  - Kyle destroys gang hideout
+type: encounter
+giver: Kyle McKittrick
+requires:
+  - mission: kyle-check-on-kyle
+    source: https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough
+    note: There's no text after Check on Kyle; you just go to the lab (IGN).
+  - event: Spare Kyle in Check on Kyle
+    source: https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough
+    note: Helping the police kill Kyle ($5,000) skips this. Team Respawn and giga.de also say Kyle has to be spared.
+start:
+  - do: Find Kyle wrecking the Final Chapter gang's meth lab. He jumps away and leaves the compound undefended to loot.
+    where: Farm Fix Meth Lab, Leonard County, north of Belville
+    source: https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough
+notes: IGN lists a Western Searing Zombie Bobber, a Throttler Verro shotgun variant and a safe (code 2121) among the loot. Team Respawn says it only happens once all of Kyle's missions are done.
+sources:
+  - https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+  - https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY

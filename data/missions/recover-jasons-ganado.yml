@@ -1,0 +1,24 @@
+id: recover-jasons-ganado
+title: Recover Jason's Ganado
+aka:
+  - Brian's garage
+  - McClane Garage
+type: task
+requires:
+  - mission: the-end-of-the-road
+    source: https://www.ign.com/wikis/gta-6/GTA_6_Postgame
+    note: Metaforge also says the garage stays shut until the story is over.
+  - event: Don't take Mendez's deal in the finale
+    source: https://www.ign.com/wikis/gta-6/GTA_6_Postgame
+start:
+  - do: Open the roller door at the back of Brian's garage
+    where: East Hamlet, off Palmetto Ave, next to the Big Shots gun store
+    source: https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back
+unlocks:
+  - jasons-ganado
+  - mcclane-garage
+  - brians-1922-pistol
+notes: Jason loses the Ganado at the end of Chapter 1, and Cal texts about it early in Chapter 2 (Metaforge). IGN says it still has its mods.
+sources:
+  - https://www.ign.com/wikis/gta-6/GTA_6_Postgame
+  - https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back

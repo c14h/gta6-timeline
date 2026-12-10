@@ -1,0 +1,10 @@
+id: lucia-steroids-strength
+name: Lucia's max strength (steroids)
+kind: feature
+missable: "One-time choice in Making Gainz: accept Nate's offer (letting the prompt time out declines it)"
+notes: Accepting gives Lucia fitness or strength level 5 (IGN, Beebom), and MeowDB says refusing caps her at 4. Her body changes for the rest of the chapter (Beebom) or the rest of the game (Gamertagmythras).
+sources:
+  - https://www.ign.com/wikis/gta-6/Accept_or_Decline_Steroids:_Making_Gainz
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-chapter-4-walkthrough
+  - https://meowdb.com/gta6/missables

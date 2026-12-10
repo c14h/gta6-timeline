@@ -1,0 +1,23 @@
+id: jasons-rainy-day-fund
+title: Recover Jason's Rainy-Day Fund
+aka:
+  - Rainy-Day Fund
+  - Jason's Stash
+type: task
+requires:
+  - chapter: 2
+    source: https://outputlag.com/guides/gta-6-safehouses/
+    note: Outputlag and Team Respawn say it's there once Chapter 1 is over. Metaforge says any time after Home Sweet Home, and IGN says Home Sweet Home gives you no time to grab it in Chapter 1.
+start:
+  - do: Enter the burned house from the back, by the boat ramp, and open the metal box under the burned bedroom floor
+    where: Jason's old house, Key Lento
+    source: https://metaforge.app/gta-6/gta-6-jasons-house-rainy-day-fund
+notes: "Holds $5,000 and some photos (Metaforge). Outputlag says the $5,000 may only be there if you didn't add your own cash to the stash. No guide gives a deadline: Metaforge collected it in Chapter 3."
+sources:
+  - https://outputlag.com/guides/gta-6-safehouses/
+  - https://metaforge.app/gta-6/gta-6-jasons-house-rainy-day-fund
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+  - https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables
+  - https://gamesfuze.com/game-tips/gta-6-lost-all-your-money-in-chapter-2-do-this/
+  - https://www.videogameschronicle.com/guide/gta-6-recover-jasons-stash-grand-theft-auto/
+  - https://altwire.net/gta-6-chapter-2-guide/

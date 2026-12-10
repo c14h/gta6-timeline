@@ -1,0 +1,25 @@
+id: ultimate-enduro-and-kayak
+title: Use the Ultimate Edition Dinka Enduro and Crest Kayak
+aka:
+  - Ultimate Edition Chapter 1 vehicles
+type: task
+requires:
+  - chapter: 1
+    source: https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+    note: Red Bull says both are at Jason's house in Chapter 1. IGN says the Enduro is parked under the house.
+  - event: Own the Ultimate Edition
+    source: https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+start:
+  - where: Jason's house, Key Lento
+    source: https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://outputlag.com/guides/gta-6-missables/
+  note: Outputlag says the in-game text calls them Chapter 1 only, and they're lost when Chapter 1 ends. Red Bull also says Chapter 1 only.
+notes: Ultimate Edition only.
+sources:
+  - https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+  - https://outputlag.com/guides/gta-6-missables/
+  - https://www.ign.com/wikis/gta-6/Things_You_Can_Do_First
+  - https://www.redbull.com/int-en/gta-6-garages

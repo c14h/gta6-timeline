@@ -1,0 +1,27 @@
+id: meditation-spots
+title: Meditation Spots
+aka:
+  - Positive Mental Attitude
+  - Learn to Meditate Together
+  - Ascent Meditation
+type: activity
+requires:
+  - mission: coffee-break
+    source: https://outputlag.com/guides/gta-6-meditation-spots/
+    note: Outputlag says the outdoor spots should open after Coffee Break, once you can switch characters. Xboxplay also puts a joint meditation in the Kelly County woods after Coffee Break.
+start:
+  - do: Meditate at each spot as Jason and again as Lucia
+    where: Spots across Leonida
+    source: https://outputlag.com/guides/gta-6-meditation-spots/
+  - do: The last one appears on the map only after all the others, and Jason and Lucia do it together in the stone circle
+    where: Mount Kalaga summit
+    source: https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+unlocks:
+  - trophy-positive-mental-attitude
+notes: 18 meditations in all, counting the Chapter 1 balcony one with Lucia. 100% needs 15 of them, and the trophy needs all 18. No guide gives a deadline for the outdoor spots.
+sources:
+  - https://outputlag.com/guides/gta-6-meditation-spots/
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+  - https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://www.technerdiness.com/gta/gta-6-trophy-list/

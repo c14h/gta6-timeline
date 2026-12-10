@@ -1,0 +1,26 @@
+id: pelican-valley-outpost
+title: Pelican Valley Outpost Giant Crab Puzzle
+aka:
+  - giant crab Easter egg
+  - abandoned research outpost
+type: task
+requires:
+  - chapter: 1
+    source: https://outputlag.com/guides/gta-6-unique-weapons-locations/
+    note: Outputlag says it's possible early in Chapter 1. Red Bull gives no chapter, and Playday lists it among Chapter 4 things not to miss.
+start:
+  - do: Take a boat to the outpost, restore the power and read the files on the computer. Logging off sets off a giant-crab ambush. Then work through the password, safe and door codes.
+    where: Abandoned research outpost, Gullet Marsh, southwest Pelican Valley
+    source: https://www.redbull.com/int-en/gta-6-easter-eggs
+unlocks:
+  - crabshack-vf5
+cutoff:
+  never: true
+  source: https://outputlag.com/guides/gta-6-unique-weapons-locations/
+notes: The reward is cash and the Crabshack VF5 SMG (Outputlag, Gamertagmythras). The crab can't be killed. Red Bull also mentions Karkinos, a secret giant crab you can hunt for Bret in Wetman Bay, which is a different thing.
+sources:
+  - https://outputlag.com/guides/gta-6-unique-weapons-locations/
+  - https://www.redbull.com/int-en/gta-6-easter-eggs
+  - https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets
+  - https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
+  - https://playday.one/2026/12/01/gta-6-easter-eggs-secrets-hidden-quests/

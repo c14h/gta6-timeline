@@ -7,7 +7,11 @@ type: activity
 requires:
   - chapter: 1
     source: https://timesaver.gg/blog/gta-6-gangs
-    note: Timesaver says the Kingfishers in the Grassrivers swamps are usually the first gang, in Chapter 1. No guide names a mission.
+    note: Timesaver says the Kingfishers in the Grassrivers swamps are usually the first gang, in Chapter 1.
+  - mission: gone-fishing
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide
+    note: IGN says illegal operations open once Gone Fishing is done.
 start:
   - do: Hideouts show as a generic robbery opportunity until you enter the area. Clear every key valuable, including the safe
     where: Map > Robberies > Illegal Operations
@@ -24,3 +28,4 @@ sources:
   - https://timesaver.gg/blog/gta-6-gangs
   - https://finalboss.io/gta-6-gang-operations
   - https://powerpyx.com/gta-6-all-illegal-gang-operations-locations
+  - https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide

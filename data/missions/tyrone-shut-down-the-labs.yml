@@ -8,6 +8,9 @@ requires:
   - mission: tyrone-take-out-kitty-litter
     source: https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/
     note: It's offered once you've destroyed enough Kitty Litter labs.
+  - event: Destroy 15 of the 20 Kitty Litter labs
+    source: https://www.ign.com/wikis/gta-6/Take_Out_Kitty_Litter_-_All_Lab_Locations
+    note: IGN's count. The other labs stay available afterwards.
 start:
   - where: Diner outside Grayson, Lummox County
     source: https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/
@@ -24,3 +27,4 @@ sources:
   - https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/
   - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://www.ign.com/wikis/gta-6/Take_Out_Kitty_Litter_-_All_Lab_Locations

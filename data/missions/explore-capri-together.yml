@@ -1,0 +1,21 @@
+id: explore-capri-together
+title: Explore Capri Together
+type: task
+requires:
+  - mission: dubious-provenance
+    source: https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
+    note: Metaforge says it's a short optional job right after you give Halifax the statue.
+  - event: Give Halifax the statue in Dubious Provenance
+    source: https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
+  - mission: vc-baby
+    status: disputed
+    source: https://allthings.how/gta-6-optional-missions/
+    note: AllThingsHow lists it as a Chapter 5 optional job after VC Baby.
+start:
+  - where: Capri
+    source: https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
+missable: Gone once you leave Capri (Metaforge).
+sources:
+  - https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
+  - https://allthings.how/gta-6-optional-missions/
+  - https://thegameswiki.com/gta6/wiki/capri

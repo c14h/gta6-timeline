@@ -1,0 +1,20 @@
+id: mile-zero-tank-theft
+title: Steal a Tank from Mile Zero Air Station
+aka:
+  - Rhino tank
+  - Challenging Tank
+type: task
+requires:
+  - mission: gone-fishing
+    source: https://metaforge.app/gta-6/gta-6-fighter-jet-and-tank-location-how-to-steal-them-from-mile-zero
+    note: Metaforge says it's possible from Chapter 1, after Gone Fishing. IGN says very early in Chapter 1, and Outputlag says there's no story lock.
+start:
+  - do: Get in over the Mile Zero Air Station South Stunt Jump and take a Hauner Rhino
+    where: Mile Zero Air Station
+    source: https://www.ign.com/wikis/gta-6/How_to_Get_a_Rhino_Tank
+notes: PowerPyx's trophy guide ties the Challenging Tank trophy to stealing a tank here and shooting enemies with it.
+sources:
+  - https://www.ign.com/wikis/gta-6/How_to_Get_a_Rhino_Tank
+  - https://metaforge.app/gta-6/gta-6-fighter-jet-and-tank-location-how-to-steal-them-from-mile-zero
+  - https://outputlag.com/guides/gta-6-military-base-tank-jet/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

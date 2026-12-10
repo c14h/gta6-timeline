@@ -14,6 +14,10 @@ conditions:
   characters:
     - Lucia
 cutoff:
+  - mission: moses
+    at: start
+    source: https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables
+    note: IGN and MeowDB say it's only there right after Girls' Trip. Our reading of that is before the next story mission, Moses, starts.
   - mission: afternoon-delight
     at: start
     source: https://www.vidaextra.com/guias-y-trucos/gta-6-como-conseguir-baile-especial-vicki-evitar-perderlo
@@ -22,10 +26,11 @@ cutoff:
     status: disputed
     source: https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
     note: Xboxplay says Checking Out, or delaying too long.
-notes: Time-limited. MeowDB says it's missable "right after Girls' Trip", so go straight there. Guides disagree on whether it's a private dance or a stage show.
+notes: Time-limited. MeowDB and IGN say to go right after Girls' Trip, because any later it's gone. Guides disagree on whether it's a private dance or a stage show.
 sources:
   - https://meowdb.com/gta6/missables
   - https://altwire.net/gta-6-chapter-2-guide/
   - https://www.vidaextra.com/guias-y-trucos/gta-6-como-conseguir-baile-especial-vicki-evitar-perderlo
   - https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
   - https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/
+  - https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables

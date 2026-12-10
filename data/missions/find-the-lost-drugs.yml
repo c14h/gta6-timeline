@@ -2,9 +2,13 @@ id: find-the-lost-drugs
 title: Find the Lost Drugs
 type: side
 requires:
+  - mission: buck-me
+    source: https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables
+    note: IGN, Metaforge and The Nerd Stash say Cal texts about the packages soon after Buck Me.
   - mission: down-to-earth
+    status: disputed
     source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
-    note: The Nerd Stash says it opens after Buck Me.
+    note: Beebom, and loosely Outputlag, place it after Down to Earth.
 start:
   - where: Four packages around Mariana County; sell them at Donnie's fence
 cutoff:
@@ -14,11 +18,27 @@ cutoff:
     note: Finishing Swamped removes the option to sell the drugs to Donnie.
   - chapter: 2
     source: https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
-    note: nexzyapp only says it's gone once Chapter 1 ends.
-notes: Starts with a phone call. Guides disagree on who calls (Donnie and Brian per allgtaworld, Cal per nexzyapp). Not the same as Donnie's Lost Drugs, the underwater job after Swamped.
+    note: nexzyapp, IGN and Metaforge say it's Chapter 1 only.
+  - mission: tourist-trap
+    at: start
+    status: disputed
+    source: https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+    note: Metaforge says it's gone once Tourist Trap starts.
+  - mission: swamped
+    at: start
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-donnie-packages-drug-money/
+    note: Outputlag says the errand itself shouldn't expire, but Donnie pays about a day after delivery, and the money is lost if Swamped starts first.
+notes: Starts with a phone call. Guides disagree on who calls (Donnie and Brian per allgtaworld, Cal per nexzyapp). Not the same as Donnie's Lost Drugs, the underwater job after Swamped. IGN says to sell before Clear Skies for the best price, because only one buyer is left after that.
 sources:
   - https://beebom.com/gta-6-chapter-1-missable-items-activities/
   - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
   - https://thenerdstash.com/?p=890447
   - https://allgtaworld.com/guides/gta-6-optional-missions
   - https://etalongame.com/en/gta-6-walkthrough/
+  - https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
+  - https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables
+  - https://www.ign.com/wikis/gta-6/Find_the_Lost_Drugs_Walkthrough
+  - https://metaforge.app/gta-6/gta-6-find-the-lost-drugs-locations
+  - https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  - https://outputlag.com/guides/gta-6-donnie-packages-drug-money/

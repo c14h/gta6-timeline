@@ -2,12 +2,13 @@ id: yago-join-a-street-race
 title: Join a Street Race
 aka:
   - Shoreline Race
+  - See You Again
 type: stranger
 giver: Manuel
 requires:
   - mission: dealers-choice
     source: https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/
-    note: FinalBoss, etalongame and Gtaboom also say after Dealer's Choice.
+    note: FinalBoss, etalongame, Gtaboom and IGN also say after Dealer's Choice.
 start:
   - do: Read Manuel's text, which adds Jason to a racing group chat. Talk to the organizer at the meetup and rent one of three cars.
     where: Race meetup, Salton, Vice City
@@ -29,3 +30,4 @@ sources:
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://www.gtaboom.com/gta-6-side-missions-and-errands
   - https://allthings.how/gta-6-optional-missions/
+  - https://www.ign.com/wikis/gta-6/See_You_Again_Walkthrough

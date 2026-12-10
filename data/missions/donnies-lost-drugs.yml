@@ -7,7 +7,11 @@ giver: Brian
 requires:
   - mission: swamped
     source: https://powerpyx.com/gta-6-donnies-lost-drugs-walkthrough
-    note: Starts on its own right after Swamped. nexzyapp places it after Don Gone instead.
+    note: Starts on its own right after Swamped.
+  - mission: don-gone
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-donnie-packages-drug-money/
+    note: Outputlag and nexzyapp place it after Don Gone. Outputlag says Brian mentions that Donnie sank his boat off Corsair Key.
 start:
   - do: Search the pink area in the sea, dive to the rear compartment of the sunken boat, then deliver the package to Brian's Lockup
     where: Off northern Key Lento, near Corsair Key
@@ -15,9 +19,16 @@ start:
 conditions:
   characters:
     - Jason
+cutoff:
+  mission: tourist-trap
+  at: start
+  source: https://metaforge.app/gta-6/gta-6-donnies-lost-drugs
+  note: Metaforge says it's gone once you pass Chapter 1's point of no return, Tourist Trap.
 notes: Pays $1,200, which arrives in BuckMe about a day later. Not the same as Find the Lost Drugs (the four packages on land). ofzenandcomputing advises finishing it before Chapter 2 but gives no hard cutoff.
 sources:
   - https://powerpyx.com/gta-6-donnies-lost-drugs-walkthrough
   - https://www.ofzenandcomputing.com/gta-6-donnies-lost-drugs-side-mission/
   - https://finalboss.io/gta-6-walkthrough
   - https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
+  - https://metaforge.app/gta-6/gta-6-donnies-lost-drugs
+  - https://outputlag.com/guides/gta-6-donnie-packages-drug-money/

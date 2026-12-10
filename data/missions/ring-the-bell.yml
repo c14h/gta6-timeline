@@ -5,7 +5,7 @@ giver: Cal
 requires:
   - mission: day-release
     source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
-    note: Cal texts you to come for drinks. (The Nerd Stash says the text arrives as Swamped starts.)
+    note: Cal texts you to come for drinks. (The Nerd Stash and IGN say the text arrives as you head to Brian's marina at the start of Swamped.)
 start:
   - where: The Rusty Anchor, Key Lento
 conditions:
@@ -17,12 +17,20 @@ cutoff:
   - mission: swamped
     at: start
     source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
-    note: allgtaworld agrees it's only available at the start of Swamped.
+    note: allgtaworld and IGN's missables page agree it's only available at the start of Swamped.
   - chapter: 2
     source: https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
-    note: nexzyapp only says it's gone once Chapter 1 ends.
+    note: nexzyapp and IGN say it's Chapter 1 only.
+  - mission: tourist-trap
+    at: start
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/Ring_the_Bell!_Walkthrough
+    note: IGN's mission page says you can do it as late as before Tourist Trap. Team Respawn flags it as missable, with Tourist Trap as Chapter 1's point of no return.
 sources:
   - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
   - https://beebom.com/gta-6-chapter-1-missable-items-activities/
   - https://thenerdstash.com/?p=890447
   - https://allgtaworld.com/guides/gta-6-optional-missions
+  - https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-optional-missions
+  - https://www.ign.com/wikis/gta-6/Ring_the_Bell!_Walkthrough
+  - https://www.teamrespawn.net/gta-6/tracker/?view=quests

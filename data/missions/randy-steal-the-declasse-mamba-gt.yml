@@ -11,18 +11,26 @@ requires:
     source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
     note: PowerPyx lists it as Randy's third mission and files Randy under Chapter 3.
   - chapter: 4
-    status: disputed
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom lists the Mamba GTC as a Chapter 4 addition to the Wish List.
+    note: Beebom lists the Mamba GTC as a Chapter 4 addition to the Wish List, and Outputlag also puts Randy's call in Chapter 4.
+  - mission: photo-shoot
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-randy-wishlist-cars/
+    note: Outputlag says Randy calls about the Mamba GT after Photo Shoot, and finishing the list early doesn't bring it forward.
 start:
   - do: Take the Mamba GT from the mansion. The key is inside, and the Key Cloner won't work on it.
     where: Leaf Links
     source: https://beebom.com/gta-6-chapter-4-missables-items/
 cutoff:
-  chapter: 5
-  source: https://beebom.com/gta-6-chapter-4-missables-items/
-  note: Beebom lists it among the things to do before Chapter 4 ends.
+  - chapter: 5
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Beebom lists it among the things to do before Chapter 4 ends.
+  - never: true
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-randy-wishlist-cars/
+    note: Outputlag says Randy's strand stays open after the credits.
 sources:
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://finalboss.io/gta-6-randy-wish-list
   - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://outputlag.com/guides/gta-6-randy-wishlist-cars/

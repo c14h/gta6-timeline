@@ -1,0 +1,21 @@
+id: shore-court-garage-pickup
+title: Claim the Shore Court Garage
+aka:
+  - Vintage Vice City Pack
+type: task
+requires:
+  - chapter: 3
+    source: https://www.redbull.com/int-en/gta-6-garages
+    note: Red Bull and Outputlag say a Chapter 3 Exploration task unlocks it.
+  - event: Own the Vintage Vice City Pack (pre-order bonus)
+    source: https://outputlag.com/guides/gta-6-safehouses/
+start:
+  - do: Follow the Exploration task
+    where: Near Ocean Beach, Vice Beach
+    source: https://outputlag.com/guides/gta-6-safehouses/
+unlocks:
+  - shore-court-garage
+notes: Pre-order and pack content only.
+sources:
+  - https://www.redbull.com/int-en/gta-6-garages
+  - https://outputlag.com/guides/gta-6-safehouses/

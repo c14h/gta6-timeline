@@ -1,0 +1,27 @@
+id: dodos-sisters-of-the-sea
+title: Sisters of the Sea
+aka:
+  - Help Free the Orca
+  - Dodos Rising
+type: stranger
+giver: Rosebud
+requires:
+  - chapter: 1
+    source: https://www.ign.com/wikis/gta-6/Sisters_of_the_Sea
+    note: IGN says it's possible as early as Chapter 1, and PowerPyx says any chapter. Xboxplay says the protest marker shows up after you collect Brian's rent, sort out Mandy's problem and sleep.
+  - chapter: 3
+    status: disputed
+    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+    note: KeenGamer lists the Dodos Rising strand under Chapter 3, and so does IGN's Optional Missions page.
+start:
+  - do: Help the green-haired protester and give Rosebud your number. Come back when she texts, usually within a day.
+    where: Vice City Oceanarium, Catalan Key (purple "? Protest" marker)
+    source: https://www.ign.com/wikis/gta-6/Sisters_of_the_Sea
+notes: One of the two opening missions of the Dodos Rising strand. It can come before or after Bring Out the Chimp, and Twin Flames needs both. There's no cash reward, but you can take Rosebud's van. ConquestCapped says it isn't confirmed whether the Dodos strand counts toward Strangers & Freaks.
+sources:
+  - https://www.ign.com/wikis/gta-6/Sisters_of_the_Sea
+  - https://www.ign.com/wikis/gta-6/Dodos_Rising
+  - https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/
+  - https://xboxplay.games/gta-6/gta-6-how-to-join-dodos-rising-sister-of-the-sea-77464
+  - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/

@@ -1,0 +1,20 @@
+id: jose-project-rumba
+title: Project Rumba
+aka:
+  - Brainwashing
+type: stranger
+giver: Jose Bermudez
+requires:
+  - mission: jose-president-russos-bunkers
+    source: https://metaforge.app/gta-6/gta-6-project-rumba-brainwashing
+    note: GTABase also calls it Jose's second mission, after the bunkers.
+start:
+  - do: Go back to Jose at the memorial (no marker), then find the black site behind the hatch
+    where: Big Pine
+    source: https://metaforge.app/gta-6/gta-6-project-rumba-brainwashing
+notes: Rewards are a permanent max Focus boost (Metaforge, Beebom), a Brainwash tattoo set (Beebom) and the Brainwasher 1922 pistol (Metaforge). Guides disagree on the number of time loops and the keypad codes. Metaforge's permanent-upgrades table files it under Chapter 3.
+sources:
+  - https://metaforge.app/gta-6/gta-6-project-rumba-brainwashing
+  - https://www.gtabase.com/gta-6/strangers/project-rumba-brainwashing
+  - https://beebom.com/gta-6-project-rumba-brainwashing-side-mission/
+  - https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/

@@ -1,0 +1,20 @@
+id: bigfoot-sighting
+title: Bigfoot Sighting
+aka:
+  - Skunk Ape sighting
+  - effigy blackout
+type: encounter
+requires:
+  - chapter: 1
+    source: https://metaforge.app/gta-6/gta-6-easter-eggs-secrets
+    note: Metaforge and Gamertagmythras say it can happen once the first mission is done. Outputlag says it can turn up on early Chapter 1 swamp jobs.
+start:
+  - do: Spot Bigfoot by the road, follow him to an effigy in a tree and black out
+    where: Swamp roads around Cottonmouth Lake and Gullet Marsh, Grassrivers
+    source: https://outputlag.com/guides/gta-6-skunk-ape-bigfoot/
+notes: Guides disagree on how it ties in with Kirk. giga.de and Outputlag say this sighting comes before Kirk's flyer and call, while Gamertagmythras calls it separate from Kirk's strand, and FinalBoss says Kirk's flyer works without it.
+sources:
+  - https://metaforge.app/gta-6/gta-6-easter-eggs-secrets
+  - https://outputlag.com/guides/gta-6-skunk-ape-bigfoot/
+  - https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets
+  - https://www.giga.de/games/gta-6-alle-welt-events-und-zufallsereignisse-in-leonida-uebersicht-tipps--01M844KZW20P8SS992JT95XVBY

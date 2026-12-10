@@ -4,11 +4,29 @@ type: activity
 requires:
   - chapter: 1
     source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - mission: clean-up-after-donnie
+    status: disputed
+    source: https://www.redbull.com/int-en/gta-6-fence-locations-guide
+    note: Red Bull says the fence opens with Clean Up After Donnie.
 start:
   - where: Donnie's trailer
 cutoff:
-  mission: swamped
-  at: finish
-  source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - mission: swamped
+    at: finish
+    source: https://beebom.com/gta-6-chapter-1-missable-items-activities/
+    note: Metaforge also says Donnie's drop-off closes for good after Swamped.
+  - mission: swamped
+    at: start
+    status: disputed
+    source: https://www.redbull.com/int-en/gta-6-fence-locations-guide
+    note: Red Bull says Donnie leaves just before Swamped.
+  - mission: clear-skies
+    at: start
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/Chapter_1_Walkthrough_and_Guide
+    note: IGN says Donnie's stash spot is gone once you start Clear Skies.
 sources:
   - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  - https://www.redbull.com/int-en/gta-6-fence-locations-guide
+  - https://www.ign.com/wikis/gta-6/Chapter_1_Walkthrough_and_Guide

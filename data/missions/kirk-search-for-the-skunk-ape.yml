@@ -13,7 +13,7 @@ requires:
   - event: See the Skunk Ape once in the Grassrivers
     status: disputed
     source: https://www.giga.de/games/gta-6-hilf-bei-der-suche-nach-dem-skunk-ape-so-startet-ihr-die-bigfoot-mission--01M81SEMXW5Y02F8M9Y2J2541A
-    note: Only giga.de says the flyers appear after this sighting, which it places on the drive to the 13th story mission (probably Clean Up After Donnie). KeenGamer, FinalBoss, Push Square and GamingProMax don't mention it.
+    note: giga.de says the flyers appear after this sighting, which it places on the drive to the 13th story mission (probably Clean Up After Donnie). Outputlag agrees that a random roadside blackout by an effigy on the swamp roads comes first. FinalBoss says the flyer route works without it, and KeenGamer, Push Square and GamingProMax don't mention it.
 start:
   - do: Read Kirk's flyer, call him, then go to his swamp spot at night
     where:
@@ -27,12 +27,15 @@ start:
     where: South of Hamlet
     source: https://finalboss.io/gta-6-skunk-ape-questline
     note: FinalBoss lists this free-roam encounter as another way in; the flyer route works if it doesn't happen.
+  - do: After calling Kirk, meet him after dark
+    where: Pelican Valley, near Thorp Adventures
+    source: https://outputlag.com/guides/gta-6-skunk-ape-bigfoot/
 conditions:
   time: Night
 cutoff:
   never: true
   source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
-  note: KeenGamer says you don't need to finish Kirk's questline before leaving Chapter 1, and that most longer Strangers & Freaks strands stay available after the campaign. It isn't in their missables table. AllThingsHow still lists it among the optional missions in Chapter 4.
+  note: KeenGamer says you don't need to finish Kirk's questline before leaving Chapter 1, and that most longer Strangers & Freaks strands stay available after the campaign. It isn't in their missables table, and IGN doesn't mark it as Chapter 1 only either. AllThingsHow still lists it among the optional missions in Chapter 4.
 notes: One of the strands that count toward the Strangers & Freaks trophy (8 strands needed).
 sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
@@ -42,3 +45,5 @@ sources:
   - https://gamingpromax.com/gta-6-skunk-ape-missions/
   - https://www.giga.de/games/gta-6-hilf-bei-der-suche-nach-dem-skunk-ape-so-startet-ihr-die-bigfoot-mission--01M81SEMXW5Y02F8M9Y2J2541A
   - https://allthings.how/gta-6-optional-missions/
+  - https://outputlag.com/guides/gta-6-skunk-ape-bigfoot/
+  - https://www.ign.com/wikis/gta-6/Chapter_1_Walkthrough_and_Guide

@@ -10,14 +10,24 @@ requires:
   - mission: pipework
     source: https://thenerdstash.com/?p=890447
     note: Shirley calls out to Jason outside his house. Beebom and Of Zen and Computing also name Pipework.
+  - mission: unwanted-attention
+    status: disputed
+    source: https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide
+    note: Red Bull says Shirley sends Jason for the rum after Unwanted Attention.
 start:
   - where: Gate next to Jason's house, Key Lento
 cutoff:
   mission: tourist-trap
   at: start
   source: https://finalboss.io/gta-6-strangers-and-freaks
+  note: Metaforge and IGN also say to do it before Tourist Trap, which keeps you away from Key Lento for a while. Team Respawn flags it as missable.
 sources:
   - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://thenerdstash.com/?p=890447
   - https://beebom.com/gta-6-chapter-1-missable-items-activities/
+  - https://finalboss.io/gta-6-strangers-and-freaks
+  - https://metaforge.app/gta-6/gta-6-get-shirleys-rum
+  - https://www.ign.com/wikis/gta-6/Chapter_1_Walkthrough_and_Guide
+  - https://www.teamrespawn.net/gta-6/tracker/?view=quests
+  - https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide

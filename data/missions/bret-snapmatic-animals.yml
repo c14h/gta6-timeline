@@ -1,0 +1,29 @@
+id: bret-snapmatic-animals
+title: Snapmatic Animals
+aka:
+  - Bret's legendary hunts
+  - Legendary Hunter
+type: activity
+giver: Bret Vogel
+requires:
+  - mission: bret-veteran-hunted
+    source: https://outputlag.com/guides/gta-6-hunting-bret-vogel/
+    note: Bret texts a clue for each animal, and it only shows on the map after his text (Outputlag, Red Bull).
+start:
+  - do: Kill the animal, photograph the carcass and send the photo to Bret. The hunts are listed under Snapmatic Animals in the Activities list.
+    where: Map marker after each of Bret's texts
+    source: https://www.redbull.com/int-en/gta-6-wildlife
+conditions:
+  characters:
+    - Jason
+cutoff:
+  never: true
+  source: https://outputlag.com/guides/gta-6-hunting-bret-vogel/
+  note: Outputlag says Bret is still around after the story, and Red Bull lists the hunts as post-story content.
+unlocks:
+  - trophy-fair-game
+notes: Separate from the 15 Target Decks. Bret texts about nine animals, and Red Bull adds two secret ones (the giant crab Karkinos in Wetman Bay and a panther on the Frampton Islands). Payouts run from about $6,400 to $28,250, depending on the carcass. Outputlag says the animals respawn and that the hunts also lead to the Legendary Hunter trophy.
+sources:
+  - https://outputlag.com/guides/gta-6-hunting-bret-vogel/
+  - https://www.redbull.com/int-en/gta-6-wildlife
+  - https://www.redbull.com/int-en/gta-6-things-to-do-after-main-story

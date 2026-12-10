@@ -9,7 +9,11 @@ giver: Pilot Pete
 requires:
   - mission: pool-day
     source: https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/
-    note: Pete calls Jason shortly after Pool Day (PowerPyx, games.gg, ConquestCapped). AllThingsHow says the Recover Pete's Plane card can already show before The Cartel Heist in Chapter 3.
+    note: Pete calls Jason shortly after Pool Day (PowerPyx, games.gg, ConquestCapped). Red Bull says you meet Pete in Chapter 3 and his paid jobs start in Chapter 4.
+  - mission: company-property
+    status: disputed
+    source: https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+    note: Metaforge says Pete, grounded since Company Property, can call in late Chapter 3 or early Chapter 4, and lists him with the Chapter 3 optional jobs. AllThingsHow says the Recover Pete's Plane card can already show before The Cartel Heist.
 start:
   - do: Answer Pete's call, or open his "Hangar 3" message, then head to the airfield
     where: Sundown Private Airfield, Waning Sands, Leonard County
@@ -33,3 +37,6 @@ sources:
   - https://allthings.how/gta-6-optional-missions/
   - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
   - https://etalongame.com/en/gta-6-walkthrough/
+  - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+  - https://metaforge.app/gta-6/gta-6-the-last-mile-passing-the-torch-walkthrough
+  - https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide

@@ -5,6 +5,8 @@ requires:
   - mission: home-sweet-home
     source: https://www.powerpyx.com/gta-6-discharge-time-walkthrough/
     note: Direct transition; it leads into Chapter 2 (What's in the Bag?).
+unlocks:
+  - trophy-paradise-lost
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.powerpyx.com/gta-6-discharge-time-walkthrough/

@@ -29,7 +29,7 @@ cutoff:
   - never: true
     status: disputed
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
-    note: Playday says the vaults aren't permanently missable, and games.gg says they stay after the credits.
+    note: Playday and Metaforge say the vaults aren't missable, and games.gg and Metaforge say they stay after the story.
 notes: "Eight vaults, and 100% needs all 8 (GamesFuze). PowerPyx says each pays about $100,000 in marked bills and always brings a 4-star wanted level. Beebom gives $65,000 to $205,000 across the eight. Five large vaults give the Maximum Withdrawal trophy, and robbing an armored truck gives A Classic Blitz Play."
 sources:
   - https://www.powerpyx.com/?p=381223
@@ -38,3 +38,4 @@ sources:
   - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
   - https://gamesfuze.com/gta-6-wiki/100-percent-completion/
   - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
+  - https://metaforge.app/gta-6/gta-6-chapter-4-missables-point-of-no-return

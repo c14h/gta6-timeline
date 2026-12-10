@@ -7,9 +7,12 @@ aka:
 type: task
 requires:
   - chapter: 4
-    status: assumed
-    source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-    note: Our estimate. games.gg lists it as a Chapter 4 missable, and Timesaver says it's docked there from Chapter 4.
+    source: https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+    note: Red Bull and IGN place it in Chapter 4. games.gg lists it as a Chapter 4 missable, and Timesaver says it's docked there from Chapter 4.
+  - mission: another-life
+    status: disputed
+    source: https://metaforge.app/gta-6/gta-6-ocean-beach-another-life-pool-day-walkthrough
+    note: Only Metaforge says it's waiting by the Y Hotel once Another Life is done.
 start:
   - do: Take the pink and blue Squalo speedboat. It has a crate of explosives on board
     where: Canal docks near the Y Hotel, Washington Beach
@@ -17,13 +20,17 @@ start:
 cutoff:
   - chapter: 5
     source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-    note: games.gg says Chapter 4 only, and Timesaver repeats it.
+    note: games.gg says Chapter 4 only, and Timesaver repeats it. Metaforge advises taking it during Chapter 4 to be safe.
   - never: true
     status: disputed
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
     note: Playday gives no cutoff.
-notes: Ultimate Edition only.
+notes: Ultimate Edition only. IGN says scuba gear and a weapon chest are with it, and Red Bull says it shows in the map's Personal section.
 sources:
   - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
   - https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
   - https://timesaver.gg/tools/gta-6/cars/shitzu-squalo
+  - https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+  - https://www.ign.com/wikis/gta-6/Chapter_4_Walkthrough_and_Guide
+  - https://metaforge.app/gta-6/gta-6-ocean-beach-another-life-pool-day-walkthrough
+  - https://metaforge.app/gta-6/gta-6-chapter-4-missables-point-of-no-return

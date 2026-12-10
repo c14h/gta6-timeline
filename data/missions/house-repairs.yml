@@ -1,5 +1,5 @@
 id: house-repairs
-title: Fix Up Jason's House (4 repairs)
+title: Fix Up Jason's House (5 repairs)
 aka:
   - Homecoming errands
   - house repairs
@@ -9,15 +9,27 @@ requires:
     source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
 start:
   - where: "Jason's house, Key Lento: stairs, roof, balcony railing, bedroom wall"
+  - do: Paint the wall. This fifth repair only shows up once Lucia's release errands begin, after Feng Shui
+    where: Jason's house, Key Lento
+    source: https://metaforge.app/gta-6/gta-6-jason-house-repairs
 conditions:
   characters:
     - Jason
 cutoff:
-  mission: coming-home
-  at: start
-  source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
-notes: Each repair gives a small boost to the Lucia relationship. Which story mission opens them is unconfirmed. FinalBoss lists "optional errands and house repairs (5)" as opened by Coming Home and done during it, which conflicts with the deadline above. It may be counting Lucia's errands too.
+  - mission: coming-home
+    at: start
+    source: https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
+    note: Metaforge says the relationship boost from repairs is lost once Coming Home starts.
+  - mission: tourist-trap
+    at: start
+    source: https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+    note: Metaforge says the house itself is lost at Tourist Trap. IGN says repairs still count after Lucia comes home.
+notes: Each repair gives a small boost to the Lucia relationship. Which story mission opens them is unconfirmed. Of Zen and Computing lists four repairs; Metaforge and FinalBoss count five. FinalBoss lists "optional errands and house repairs (5)" as opened by Coming Home and done during it. Outputlag says Cal's call for Feng Shui waits until the roof, steps and railing are fixed. Another IGN page says to finish the house before a later story beat, without naming it.
 sources:
   - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
   - https://rankedboost.com/gta/missions/
   - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5
+  - https://metaforge.app/gta-6/gta-6-jason-house-repairs
+  - https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  - https://www.ign.com/wikis/gta-6/All_Home_Repairs
+  - https://outputlag.com/guides/gta-6-feng-shui-mission/

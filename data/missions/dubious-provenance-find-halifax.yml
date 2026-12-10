@@ -10,6 +10,10 @@ requires:
     source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
   - event: Several in-game days pass with no word from Halifax
     source: https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
+  - mission: first-impressions
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-dubious-provenance-mission/
+    note: Outputlag says the silence after Part 1 is scripted, and Part 2 comes back after First Impressions or Crosstown Traffic.
 start:
   - do: If you gave Halifax the statue, wait several in-game days. Then break into the antique store, find the planner and the statue, and confront Halifax at the Sweetbay Inn next door.
     where: Evelyn Andrews Antiques, Capri
@@ -24,9 +28,11 @@ cutoff:
   mission: the-cartel-heist
   at: start
   source: https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
-  note: PowerPyx says an ignored Halifax call disappears at the end of Chapter 3, and Parts 2 and 3 go with it. Beebom says call him before Chapter 3 ends.
-notes: Guides disagree on the routes. PowerPyx says you have to trust Halifax at the motel to reach Part 3. KeenGamer says not trusting him leads straight to the chase, with the same rewards.
+  note: PowerPyx says an ignored Halifax call disappears at the end of Chapter 3, and Parts 2 and 3 go with it. Beebom, Metaforge and Outputlag also say the optional call is gone when Chapter 3 ends.
+notes: Outputlag says that if you trusted Halifax, the chase still happens before The Cartel Heist. Guides disagree on the routes. PowerPyx says you have to trust Halifax at the motel to reach Part 3. KeenGamer says not trusting him leads straight to the chase, with the same rewards.
 sources:
   - https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
   - https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/
   - https://beebom.com/gta-6-chapter-3-missables-items/
+  - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+  - https://outputlag.com/guides/gta-6-dubious-provenance-mission/

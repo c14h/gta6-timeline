@@ -8,6 +8,14 @@ requires:
     note: KeenGamer and Playday also say after Mami Knows Best and Car Service.
   - mission: car-service
     source: https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
+  - mission: top-billing
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-climbing-the-cellerichain-mission/
+    note: Outputlag says Andy's call comes after Top Billing and before First Impressions.
+  - mission: first-impressions
+    status: disputed
+    source: https://metaforge.app/gta-6/gta-6-climbing-the-cellerichain-walkthrough
+    note: Metaforge says Andy texts in Chapter 3 and calls right after First Impressions.
 start:
   - do: Andy calls Lucia, then texts her address. Go to Andy's house and make three package deliveries.
     where: Andy's house, Belville, Leonard County
@@ -23,3 +31,5 @@ sources:
   - https://playday.one/2026/11/26/gta-6-chapter-3-things-not-to-miss/
   - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://outputlag.com/guides/gta-6-climbing-the-cellerichain-mission/
+  - https://metaforge.app/gta-6/gta-6-climbing-the-cellerichain-walkthrough

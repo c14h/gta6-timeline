@@ -6,6 +6,10 @@ requires:
   - mission: girls-trip
     source: https://finalboss.io/gta-6-chapter-2-walkthrough
     note: games.gg, etalongame and Altwire also say after Girls' Trip.
+  - chapter: 2
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/Pick_Up_a_Gun_Walkthrough
+    note: IGN says it starts by itself at the start of Chapter 2, as one of the first optional missions.
 start:
   - do: Follow Lucia's map marker and buy a gun
     where: Gellhorn Outfitters, Port Gellhorn
@@ -20,3 +24,4 @@ sources:
   - https://powerpyx.com/gta-6-full-walkthrough/
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://altwire.net/gta-6-chapter-2-guide/
+  - https://www.ign.com/wikis/gta-6/Pick_Up_a_Gun_Walkthrough

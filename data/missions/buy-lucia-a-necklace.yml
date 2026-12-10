@@ -16,13 +16,21 @@ conditions:
 unlocks:
   - tomas-necklace
 cutoff:
-  mission: coming-home
-  at: start
-  source: https://thenerdstash.com/?p=890447
-  note: The Nerd Stash says buy it before picking up Lucia. Other guides only say "before Chapter 2", so treat Coming Home as the safe deadline.
+  - mission: coming-home
+    at: start
+    source: https://thenerdstash.com/?p=890447
+    note: The Nerd Stash says buy it before picking up Lucia, and Metaforge says it's only on sale before Coming Home. Other guides only say "before Chapter 2", so treat Coming Home as the safe deadline.
+  - mission: clear-skies
+    at: start
+    status: disputed
+    source: https://www.ign.com/wikis/gta-6/Feng_Shui_Walkthrough
+    note: IGN gives Clear Skies as the deadline.
 notes: Raises Lucia's relationship level, which carries over. MeowDB also lists it as missable before picking Lucia up. The necklace can serve as collateral with Linda in Chapter 2.
 sources:
   - https://beebom.com/gta-6-chapter-1-missable-items-activities/
   - https://www.ofzenandcomputing.com/all-missable-things-to-do-before-gta-6-chapter-1-ends/
   - https://meowdb.com/gta6/missables
   - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
+  - https://thenerdstash.com/?p=890447
+  - https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  - https://www.ign.com/wikis/gta-6/Feng_Shui_Walkthrough

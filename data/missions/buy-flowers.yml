@@ -15,11 +15,13 @@ conditions:
 cutoff:
   mission: coming-home
   at: start
-  status: assumed
-  note: games.gg lists it among the errands that come before Coming Home (Lucia's release), but no guide states a cutoff.
+  source: https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  note: Metaforge says it's gone once Coming Home starts. games.gg lists it among the errands before Lucia's release, and Outputlag thinks it likely closes when you pick her up.
 notes: Either bouquet affects the relationship with Lucia.
 sources:
   - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-lucias-release-optional-tasks/
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://powerpyx.com/gta-6-full-walkthrough/
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return
+  - https://outputlag.com/guides/gta-6-lucia-relationship/

@@ -7,13 +7,14 @@ giver: Kenton
 requires:
   - mission: island-dreams
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+    note: Metaforge says the first six sites open after Island Dreams.
 start:
   - where: Island Dreams Boat Charters, Key Lento
 cutoff:
   never: true
   source: https://finalboss.io/gta-6-kenton-underwater-discoveries
   note: FinalBoss says the dives stay open after the story.
-notes: Kenton is gone for all of Chapter 2, so finds can't be handed in then; he returns in Chapter 3, where clearing at least 3 dive sites leads to Maritime Dispute. 100% needs 5 of his 7 treasure sets.
+notes: Kenton is gone for all of Chapter 2, so finds can't be handed in then, and Metaforge says the dive sites themselves are closed in Chapter 2. Both return in Chapter 3, along with the next batch of sites, and there clearing at least 3 dive sites leads to Maritime Dispute. 100% needs 5 of his 7 treasure sets.
 sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://thegameswiki.com/gta6/wiki/missable-content-and-points-of-no-return/history/da3cd3e9-fb29-4ad4-a3f3-80ff455b191e
@@ -21,3 +22,4 @@ sources:
   - https://timesaver.gg/blog/gta-6-100-percent-completion
   - https://www.keengamer.com/articles/guides/gta-6-all-7-kentons-treasure-set-locations-and-rewards/
   - https://finalboss.io/gta-6-kenton-underwater-discoveries
+  - https://metaforge.app/gta-6/gta-6-underwater-discoveries-locations

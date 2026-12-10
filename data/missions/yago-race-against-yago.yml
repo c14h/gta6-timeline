@@ -7,7 +7,7 @@ giver: Yago
 requires:
   - mission: yago-bumper-to-bumper
     source: https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/
-    note: Yago texts Jason a few in-game days after Bumper to Bumper (etalongame).
+    note: Yago texts Jason a few in-game days after Bumper to Bumper (etalongame, Metaforge).
 start:
   - do: Go to the pink "Limited Time" hourglass marker, talk to Santiago, pick the second race (Freeway Run) and rent a car
     where: Salton, Vice City
@@ -21,8 +21,8 @@ cutoff:
     at: start
     source: https://beatcopgame.com/gta-6-chapter-3-missables-guide/
     note: Beatcopgame says it stops appearing after The Cartel Heist. Games.gg also says to finish the Yago races before it.
-missable: The hourglass timer can run out first. KeenGamer says the race and Brother to Brother then both disappear.
-notes: Part 3 of Yago's strand. First place pays $3,800 before the rental, and it opens Brother to Brother. Beebom says missing it can block the strand. GTABase calls it missable and not needed for 100%. PowerPyx says missable quests don't count for trophies, yet it lists Yago's strand as counting.
+missable: The hourglass timer can run out first. KeenGamer and Metaforge say the race fails and the rest of Yago's strand can go with it.
+notes: Part 3 of Yago's strand. First place pays $3,800 before the rental, and it opens Brother to Brother. Beebom says missing it can block the strand. GTABase calls it missable and not needed for 100%. PowerPyx says missable quests don't count for trophies, yet it lists Yago's strand as counting. Team Respawn marks it optional and missable, and lists it after Clonin' Keys, Makin' GS. IGN's Yago page has no such step, and its strand goes from Bumper to Bumper straight to Brother to Brother.
 sources:
   - https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/
   - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
@@ -33,3 +33,6 @@ sources:
   - https://meowdb.com/gta6/missables
   - https://www.gtaboom.com/gta-6-side-missions-and-errands
   - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+  - https://www.teamrespawn.net/gta-6/tracker/?view=quests
+  - https://www.ign.com/wikis/gta-6/Yago_Jim%C3%A9nez

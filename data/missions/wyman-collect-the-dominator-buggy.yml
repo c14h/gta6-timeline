@@ -7,7 +7,7 @@ giver: Wyman
 requires:
   - mission: billy-thrillbillies
     source: https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
-    note: PowerPyx gives the order as Thrillbillies, then Collect the Dominator Buggy, then Find Cars for Wyman.
+    note: PowerPyx gives the order as Thrillbillies, then Collect the Dominator Buggy, then Find Cars for Wyman. IGN gives the same order.
   - event: Own the Ultimate Edition
     source: https://allthings.how/gta-6-dominator-buggy/
 start:
@@ -17,7 +17,9 @@ start:
 unlocks:
   - wymans-dominator-buggy
   - paradise-garage
-notes: Ultimate Edition only. Find Cars for Wyman comes next.
+notes: Ultimate Edition only. Find Cars for Wyman comes next. Outputlag says it may close when Chapter 2 ends (Checking Out) and hasn't seen it come back, but no other guide gives a deadline.
 sources:
   - https://allthings.how/gta-6-dominator-buggy/
   - https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+  - https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)
+  - https://outputlag.com/guides/gta-6-missables/

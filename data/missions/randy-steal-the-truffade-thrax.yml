@@ -1,0 +1,29 @@
+id: randy-steal-the-truffade-thrax
+title: Mansion Thrax
+aka:
+  - Steal the Truffade Thrax
+type: stranger
+giver: Randy
+requires:
+  - mission: randy-steal-the-declasse-mamba-gt
+    source: https://metaforge.app/gta-6/gta-6-mansion-thrax-truffade-thrax-location
+    note: Metaforge says Randy asks for the Thrax once every other car on his list is delivered, and the Mamba GT and Thrax are later additions. PowerPyx lists it as Randy's fourth mission, after the Mamba GT.
+start:
+  - do: Take the ferry across and steal the Truffade Thrax
+    where: Ferry from Waxman Island to Dalton Island
+    source: https://metaforge.app/gta-6/gta-6-mansion-thrax-truffade-thrax-location
+cutoff:
+  - chapter: 5
+    source: https://beebom.com/gta-6-chapter-4-missables-items/
+    note: Beebom lists the Thrax among Chapter 4 additions to the Wish List, to get before Chapter 4 ends.
+  - never: true
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-randy-wishlist-cars/
+    note: Outputlag says Randy's strand stays open after the credits.
+notes: The last car on Randy's Wish List. Some guides place it in Chapter 3, at the Dalton Island club.
+sources:
+  - https://metaforge.app/gta-6/gta-6-mansion-thrax-truffade-thrax-location
+  - https://metaforge.app/gta-6/gta-6-randys-wish-list-car-locations
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://outputlag.com/guides/gta-6-randy-wishlist-cars/

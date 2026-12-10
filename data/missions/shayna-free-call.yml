@@ -12,7 +12,7 @@ requires:
   - mission: childs-play
     status: disputed
     source: https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/
-    note: FandomWire and FinalBoss say Shayna calls after Child's Play. Mmoso and GuruGamer mention both trigger points.
+    note: FandomWire, FinalBoss and Outputlag say Shayna calls after Child's Play. Mmoso and GuruGamer mention both trigger points.
 start:
   - do: Drive near Hamlet as Lucia until Shayna asks for a ride, pick her up at the prison's hourglass marker and drive her to Raph's house
     where: Prison pickup, then Southside
@@ -21,8 +21,8 @@ conditions:
   time: Limited time. The hourglass marker expires, and its length isn't published.
   characters:
     - Lucia
-missable: Gone for good if the hourglass timer runs out (Beebom, KeenGamer).
-notes: Talking the gang down gets about $1,200 in drugs. Fighting and looting gives fenceable goods worth up to about $5,000-$6,500, and PowerPyx adds about $1,500 from the house. Guides differ a little on which choices keep Shayna alive. PowerPyx says it doesn't count toward Strangers & Freaks.
+missable: Gone for good if the hourglass timer runs out (Beebom, KeenGamer, Metaforge).
+notes: Talking the gang down gets about $1,200 in drugs. Fighting and looting gives fenceable goods worth up to about $5,000-$6,500, and PowerPyx adds about $1,500 from the house. Guides differ a little on which choices keep Shayna alive. PowerPyx says it doesn't count toward Strangers & Freaks. Team Respawn lists Pick Up Shayna in Chapter 3, between South Leonida Real Estate and Hidden Charges, as optional and time-sensitive.
 sources:
   - https://www.powerpyx.com/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough/
   - https://beebom.com/gta-6-chapter-4-missables-items/
@@ -32,3 +32,6 @@ sources:
   - https://gurugamer.com/pc-console/critical-mistakes-to-avoid-in-gta-6-chapter-4-27609
   - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5
   - https://meowdb.com/gta6/missables
+  - https://metaforge.app/gta-6/gta-6-chapter-4-missables-point-of-no-return
+  - https://outputlag.com/guides/gta-6-missables/
+  - https://www.teamrespawn.net/gta-6/tracker/?view=quests

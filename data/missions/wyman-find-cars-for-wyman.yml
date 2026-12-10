@@ -1,0 +1,28 @@
+id: wyman-find-cars-for-wyman
+title: Find Cars for Wyman
+aka:
+  - Wyman's Cars
+  - Motel Scrapper
+  - Classic Car Collection
+type: stranger
+giver: Wyman
+requires:
+  - mission: wyman-collect-the-dominator-buggy
+    source: https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)
+    note: IGN and Red Bull say Wyman gets in touch some time after you have the buggy. Metaforge says it starts from Wyman's group chat during Thrillbillies, with the buggy first.
+  - event: Own the Ultimate Edition
+    source: https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)
+start:
+  - do: Scan each wrecked classic with WAiNK, then pay Wyman to rebuild it and collect it at his scrapyard
+    where: Wrecks around Leonida
+    source: https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)
+unlocks:
+  - wymans-classic-cars
+notes: Five cars in a fixed order (Metaforge). IGN gives $50 per scan and $1,500 labor per car. One Kit Car wreck needs the Cut-Off Tool from Meet the Heders, and the Deviant is a $1,000 BuckMe payment followed by Pick Up the Deviant (Metaforge). PowerPyx says it seems to break if you start it in Chapter 4.
+sources:
+  - https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)
+  - https://metaforge.app/gta-6/gta-6-wymans-cars-classic-car-locations
+  - https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses
+  - https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+  - https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough/
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

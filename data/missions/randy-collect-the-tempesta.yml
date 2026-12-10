@@ -1,0 +1,22 @@
+id: randy-collect-the-tempesta
+title: Collect the Tempesta
+type: stranger
+giver: Randy
+requires:
+  - mission: randy-delivery-day
+    source: https://metaforge.app/gta-6/gta-6-rauls-tempesta-free-supercar
+    note: Randy calls or texts after Delivery Day. PowerPyx lists it as his last mission.
+start:
+  - do: Open Collect the Tempesta in the map's Personal tab and pick up the car
+    where: Garage in Balsero
+    source: https://metaforge.app/gta-6/gta-6-rauls-tempesta-free-supercar
+unlocks:
+  - rauls-tempesta
+  - domestic-timbers-garage
+notes: Beebom and games.gg describe a Pegassi Tempesta as a Chapter 4 Wish List car to steal from an estate in Millport, so they may be mixing it up with this reward. A tow-truck encounter also involves a Tempesta for Randy.
+sources:
+  - https://metaforge.app/gta-6/gta-6-rauls-tempesta-free-supercar
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://www.redbull.com/int-en/gta-6-garages
+  - https://beebom.com/gta-6-chapter-4-missables-items/
+  - https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/

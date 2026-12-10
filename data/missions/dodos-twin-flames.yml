@@ -1,0 +1,22 @@
+id: dodos-twin-flames
+title: Twin Flames
+aka:
+  - Shut Down the Fracking Site
+  - Dodos Rising
+type: stranger
+giver: Tyler
+requires:
+  - mission: dodos-sisters-of-the-sea
+    source: https://www.ign.com/wikis/gta-6/Twin_Flames
+    note: IGN and PowerPyx say it comes after both protest missions.
+  - mission: dodos-bring-out-the-chimp
+    source: https://www.ign.com/wikis/gta-6/Twin_Flames
+start:
+  - do: Answer Tyler's text, then drive the portable-toilet truck into the fracking site
+    where: Gas station, Watson Bay, Mariana County
+    source: https://www.ign.com/wikis/gta-6/Twin_Flames
+notes: You choose whether to save Steve. PowerPyx plays it as Lucia, while IGN doesn't limit it to one character.
+sources:
+  - https://www.ign.com/wikis/gta-6/Twin_Flames
+  - https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/
+  - https://powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough

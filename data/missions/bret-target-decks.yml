@@ -14,10 +14,16 @@ start:
 conditions:
   characters:
     - Jason
-notes: All 15 decks are needed for 100% (FinalBoss, Timesaver). KeenGamer and bloxodes tie the Fair Game trophy to it. PowerPyx says Bret has his own trophy but doesn't name it.
+cutoff:
+  never: true
+  source: https://metaforge.app/gta-6/gta-6-chapter-2-missables-point-of-no-return
+  note: Metaforge says the decks keep coming after Veteran Hunted. Outputlag says Bret stays after the story.
+notes: All 15 decks are needed for 100% (FinalBoss, Timesaver). KeenGamer and bloxodes tie the Fair Game trophy to it, but Red Bull, Team Respawn and Outputlag tie it to the legendary animals (Bret's Snapmatic Animals). PowerPyx says Bret has his own trophy but doesn't name it.
 sources:
   - https://finalboss.io/gta-6-bret-hunting-decks
   - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/
   - https://www.powerpyx.com/gta-6-all-brets-target-decks-locations/
   - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
   - https://timesaver.gg/blog/gta-6-100-percent-completion
+  - https://metaforge.app/gta-6/gta-6-chapter-2-missables-point-of-no-return
+  - https://outputlag.com/guides/gta-6-hunting-bret-vogel/

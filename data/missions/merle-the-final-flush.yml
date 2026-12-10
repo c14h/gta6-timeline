@@ -11,11 +11,15 @@ requires:
   - chapter: 1
     status: assumed
     note: PowerPyx says any chapter, but no guide names a mission that opens it. It needs WAiNK, which unlocks during Chapter 1. Some guides say it starts later.
+  - chapter: 3
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-the-final-flush-mission/
+    note: Outputlag places it in Chapter 3, with posters near the Chapter 3 apartment.
 start:
   - do: Scan a "Stop, Don't Flush!" No Flushers poster with WAiNK, then reply TRUTH
     where: Public restrooms, e.g. the Watson Bay campground, Corsair Key or a Nine1Nine restroom
     source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
-    note: Guides list different poster locations.
+    note: Guides list different poster locations. Outputlag names a Nine1Nine restroom and a gym toilet north of the Chapter 3 apartment, and says to reply OKAY after TRUTH. Team Respawn calls them No Flushers QR codes.
   - do: Meet Dr. Merle, then solve the control panel at the sewage plant
     where: Frank's Waffles, Tequesta
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
@@ -29,3 +33,5 @@ sources:
   - https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets
+  - https://outputlag.com/guides/gta-6-the-final-flush-mission/
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist

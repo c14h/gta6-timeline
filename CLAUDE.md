@@ -56,7 +56,10 @@ npm run dev     # build + serve site/ locally
 - Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
   assumed story missions are folded. Story missions in the same layer (none needs the others) sit in one dashed
   "Any order" block, and lines between rows go to and from the block, one per pair. Each side entry is placed in a branch lane next to the requirement
-  that comes latest in the story (see `anchorOf`). Chapter-start entries sit beside the chapter's first story row (a `.starts` group at the top of its right-hand
+  that comes latest in the story (see `anchorOf`). In tree views each chapter's side column opens with an "Optional missions" header (`.opthead`); its Hide button
+  hides all side content in every chapter (`hideOpt`, `hideOptional` in localStorage), leaving one `.optpill` with the
+  count per chapter. Path views keep the plain "Available once Chapter N begins" label and never hide.
+  Chapter-start entries sit beside the chapter's first story row (a `.starts` group at the top of its right-hand
   column), with lines forking off the timeline just below the chapter heading; that row's own entries branch off below its
   story mission. A view without that row (a path view) gives them a row of their own.
   An entry whose requirements are all cards of the same list gets a merge block (`.br.merge`): those cards in a column,
@@ -65,12 +68,15 @@ npm run dev     # build + serve site/ locally
   A line of two or more linked side entries straight off the timeline (a card with nested entries, or a merge block)
   shows folded as one `.gcell` named after their shared giver (else the entries that open it), with "+" to open and
   a "−" on its first card to fold it again (`openGroups`, until reload). Path views never fold. Story cards have a
-  slightly more solid fill than side cards (`.node.story`).
+  more solid fill than side cards (`.node.story`), and side-entry lines are drawn fainter than the story spine.
+  Chapter headings are buttons that fold the chapter to one card with its counts (`foldedChapters` in localStorage;
+  not in path views).
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
 - A sticky top bar on every page (on screens up to 720px it slides away while scrolling down and returns on scroll up): the logo (home link) and a small search that widens in use, then "Your progress"
   (chapter `#spoil` + optional last story mission played `#spoilm`), the "Time sensitive" switch (`#ts`), which toggles
   the `#missables` view, and the character dropdown (`#who`: Jason & Lucia, Jason or Lucia, stored as `who`): picking one hides
-  side content only the other character can do (`offChar`) from the tree and Time sensitive, never story missions. The Full tree switch (`#fulltree`, toggles the `#all` view; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.
+  side content only the other character can do (`offChar`) from the tree and Time sensitive, never story missions. The Full tree switch (`#fulltree`, toggles the `#all` view; changing "Your progress" by hand leaves it for the
+  tree, while a script's change event (`isTrusted` false, e.g. the tracker) doesn't; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.
   The "Your progress" choice lives only in the bar (no second copy on the landing page).
 - "Your progress" (stored in localStorage; new visitors get Chapter 1, mission #4) is one global setting.
   `hidden()` = a later chapter: left out of every view, and `hiddenNote` says how much. `blurred()` = in the chosen

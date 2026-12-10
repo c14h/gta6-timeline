@@ -105,6 +105,10 @@
   .tree svg.edges path { stroke-width: 1.5; }
   .bandlabel { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
   .bandlabel::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  button.bandlabel { width: 100%; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; text-align: left; }
+  button.bandlabel:hover { color: #ff7dbb; }
+  .bandlabel .chev { flex: none; width: 6px; height: 6px; margin: 0 1px 3px 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+  .bandlabel[aria-expanded="false"] .chev { transform: rotate(-45deg); margin-bottom: 0; }
   .row { display: flex; gap: 12px; justify-content: center; margin: 0 0 22px; flex-wrap: wrap; }
   .node { position: relative; z-index: 1; min-width: 180px; max-width: 280px; padding: 9px 13px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; text-align: left; color: var(--text); font: inherit; }
   .node:hover { border-color: var(--teal); }
@@ -116,9 +120,9 @@
   .node.collapsed { background: none; border-style: dashed; color: var(--muted); text-align: center; }
   .node.spoiler .t { filter: blur(6px); user-select: none; }
   /* side cards: the left edge says whether it's missable (amber), confirmed not missable (teal) or unknown (grey) */
-  .node.story { background: #261d38; border-color: #4a3b66; }
+  .node.story { background: linear-gradient(#32264c, #2a2040); border-color: #5e4c84; box-shadow: 0 2px 10px #0005; }
   .node.side { border-left: 4px solid #5d5079; }
-  .br > .gcell { padding-right: 46px; }
+  .br > .node.gcell { padding-right: 46px; }
   .gcell { background: linear-gradient(#ffffff06, #ffffff06), var(--panel); box-shadow: 4px 4px 0 -1px var(--bg), 4px 4px 0 0 var(--line); }
   .gcell .plus, .fold { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel2); color: var(--teal); font: 600 16px/1 var(--font); }
   .gcell .plus { right: 12px; top: 50%; transform: translateY(-50%); }
@@ -167,6 +171,12 @@
   .mcols.less { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
   .mcols.more.less { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
   .startlabel { font-size: 12px; color: var(--muted); margin: 0 0 2px 2px; }
+  .opthead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 6px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .opttog { font: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+  .opttog:hover, .optpill:hover { border-color: var(--teal); color: var(--text); }
+  .optpill { position: relative; width: 100%; text-align: left; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); background: none; border: 1px dashed #2fe0d055; border-radius: 12px; padding: 9px 44px 9px 12px; cursor: pointer; }
+  .optpill .n { color: var(--muted); font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+  .optpill .plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel2); font-size: 15px; letter-spacing: 0; }
   .also { font-size: 12px; color: var(--muted); margin: 4px 0 0 4px; }
 
   /* detail drawer */
@@ -385,8 +395,10 @@
   const progressPos = () => { const lm = limitMission(); if (lm) return storyPos.get(lm.id); const f = storyOf(limit())[0]; return f ? storyPos.get(f.id) - 1 : -1; };
   // this line says what was left out
   const hiddenNote = (n, what) => n ? `<p class="hiddennote">${n} more ${n === 1 ? what[0] : what[1]} in later chapters ${n === 1 ? "is" : "are"} hidden. Change "Your progress" at the top to see ${n === 1 ? "it" : "them"}.</p>` : "";
-  spoil.onchange = () => { peek = false; store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
-  spoilm.onchange = () => { peek = false; store.set("spoilm", spoilm.value); fillMissions(); route(); };
+  // picking your progress by hand leaves the full tree for the tree at that point (a script's change event doesn't)
+  const reroute = e => { if (e.isTrusted && location.hash === "#all") location.hash = ""; else route(); };
+  spoil.onchange = e => { peek = false; store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); reroute(e); };
+  spoilm.onchange = e => { peek = false; store.set("spoilm", spoilm.value); fillMissions(); reroute(e); };
   // Jason / Lucia: hide side content only the other character can do. Story missions always stay (they're the
   // spine, and most don't say who you play).
   const whoSel = document.getElementById("who"), who = { Jason: true, Lucia: true };
@@ -597,6 +609,9 @@
   }
 
   const openGroups = new Set();
+  let hideOpt = (() => { try { return localStorage.getItem("hideOptional") === "1"; } catch { return false; } })();
+  // chapters folded to one card from their heading (not in path views); kept across visits
+  const foldedCh = new Set((() => { try { return JSON.parse(localStorage.getItem("foldedChapters")) || []; } catch { return []; } })());
   function render(view, { target, items = [], footer = "" }) {
     const tree = document.getElementById("tree"), children = view.children || new Map(), lane = children.size > 0;
     // skip: entries drawn elsewhere (in a merge block's right-hand column)
@@ -641,16 +656,38 @@
       const av = due ? "av-miss" : ms.every(m => m.open) ? "av-open" : "av-unknown";
       return `<div class="br"><button class="node side gcell ${av}${hid ? " spoiler" : ""}" data-gid="${roots[0]}" data-grp="${esc(key)}" aria-expanded="false"><div class="t">${types.length === 1 ? `<span class="ti" aria-hidden="true">${TYPE_ICON[types[0]]}</span>` : ""}${esc(name)}</div><div class="m">${ids.length} linked missions${!hid && !giver && roots.length === 1 ? ` · starts with ${esc(M.get(roots[0]).title)}` : ""}</div>${due ? `<div class="cut">⏳ ${due} with a deadline</div>` : ""}<span class="plus" aria-hidden="true">+</span></button></div>`;
     };
+    // the side entries hanging off a chapter's rows, nested ones included
+    const sideOf = ch => {
+      const seen = new Set(), walk = id => { for (const c of children.get(id) || []) if (!seen.has(c)) { seen.add(c); walk(c); } };
+      view.filter(r => r.chapter === ch).forEach(r => { r.ids.forEach(walk); if (r.starts) walk(r.starts); });
+      return seen;
+    };
     let html = "", lastCh = null, k = 0;
     for (const row of view) {
-      if (row.chapter !== lastCh) { html += `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`; lastCh = row.chapter; }
+      const folded = !target && foldedCh.has(row.chapter), first = row.chapter !== lastCh;
+      if (first) {
+        lastCh = row.chapter;
+        html += target ? `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`
+          : `<button class="bandlabel" data-chapfold="${row.chapter}" aria-expanded="${!folded}"><span class="chev" aria-hidden="true"></span>${esc(chapName(row.chapter))}</button>`;
+        if (folded) {
+          const ids = view.filter(r => r.chapter === row.chapter).flatMap(r => r.ids), seen = sideOf(row.chapter);
+          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" data-chapfold="${row.chapter}" data-ids="${ids.join(" ")}">${ids.length} story mission${ids.length === 1 ? "" : "s"}${seen.size ? ` · ${seen.size} side entr${seen.size === 1 ? "y" : "ies"}` : ""}<div class="m">chapter folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
+        }
+      }
+      if (folded) { k++; continue; }
       const spine = row.collapsed
         ? `<button class="node collapsed" data-run="${k}" data-first="${row.ids[0]}" data-last="${row.ids.at(-1)}">⋯ ${row.ids.length} story missions in a row ⋯<div class="m">tap to expand</div></button>`
         : row.ids.length > 1
           ? `<div class="together" data-group title="None of these needs the others, so you can play them in any order"><div class="tg">Any order</div>${row.ids.map(id => nodeHTML(id, target)).join("")}</div>`
           : row.ids.map(id => nodeHTML(id, target)).join("");
-      const st = row.starts ? `<div class="starts"><div class="startlabel">Available once ${esc(chapShort(row.chapter))} begins</div>${branchHTML(row.starts, undefined, true)}</div>` : "";
-      const br = st + (row.collapsed ? "" : row.ids.map(id => branchHTML(id, undefined, true)).join(""));
+      // tree views: the chapter's side column opens with "Optional missions", which hides all of them (hideOpt)
+      // so the story stands alone; a path view keeps the plain "available once" label and never hides them
+      const n = first && !target && lane ? sideOf(row.chapter).size : 0;
+      const head = !n ? "" : hideOpt
+        ? `<button class="optpill" data-opt aria-expanded="false">Optional missions <span class="n">${n}</span><span class="plus" aria-hidden="true">+</span></button>`
+        : `<div class="opthead"><span>Optional missions</span><button class="opttog" data-opt aria-expanded="true">Hide</button></div>`;
+      const st = row.starts ? `<div class="starts">${target ? `<div class="startlabel">Available once ${esc(chapShort(row.chapter))} begins</div>` : ""}${branchHTML(row.starts, undefined, true)}</div>` : "";
+      const br = head + (hideOpt && !target ? "" : st + (row.collapsed ? "" : row.ids.map(id => branchHTML(id, undefined, true)).join("")));
       html += `<div class="lane${lane ? "" : " single"}"><div class="spine">${spine}</div>${lane ? `<div class="branches">${br}</div>` : ""}</div>`;
       k++;
     }
@@ -659,6 +696,20 @@
     tree.querySelectorAll("[data-run]").forEach(b => b.onclick = () => { const ch = view.children; view = view.flatMap((r, i) => i === +b.dataset.run ? r.ids.map((id, j) => ({ chapter: r.chapter, ids: [id], ...(j === 0 && r.starts && { starts: r.starts }) })) : [r]); view.children = ch; window.__last = [view, { target, items, footer }]; render(view, { target, items, footer }); });
     tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
     tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
+    tree.querySelectorAll("[data-chapfold]").forEach(b => b.onclick = () => {
+      const c = +b.dataset.chapfold; foldedCh.has(c) ? foldedCh.delete(c) : foldedCh.add(c);
+      try { localStorage.setItem("foldedChapters", JSON.stringify([...foldedCh])); } catch {}
+      render(view, { target, items, footer });
+      document.querySelector(`#tree button.bandlabel[data-chapfold="${c}"]`)?.focus({ preventScroll: true });
+    });
+    tree.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+      hideOpt = !hideOpt; try { localStorage.setItem("hideOptional", hideOpt ? "1" : ""); } catch {}
+      const y = b.getBoundingClientRect().top, lane = [...tree.querySelectorAll(":scope > .lane")].indexOf(b.closest(".lane"));
+      render(view, { target, items, footer });
+      // keep the same chapter under the pointer, and the focus on its toggle
+      const nb = tree.querySelectorAll(":scope > .lane")[lane]?.querySelector("[data-opt]");
+      if (nb) { scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); }
+    });
     tree.querySelectorAll("[data-grp]").forEach(b => b.onclick = () => {
       const g = b.dataset.grp; openGroups.has(g) ? openGroups.delete(g) : openGroups.add(g);
       render(view, { target, items, footer });
@@ -684,6 +735,7 @@
     tree.querySelectorAll("[data-id]").forEach(el => any.set(el.dataset.id, el.getBoundingClientRect()));
     tree.querySelectorAll("[data-run]").forEach(el => { const r = el.getBoundingClientRect(); pos.set("run:" + el.dataset.first, r); pos.set("runend:" + el.dataset.last, r); });
     tree.querySelectorAll("[data-item]").forEach(el => pos.set("item:" + el.dataset.item, el.getBoundingClientRect()));
+    tree.querySelectorAll("[data-ids]").forEach(el => { const r = el.getBoundingClientRect(); el.dataset.ids.split(" ").forEach(id => pos.set(id, r)); });
     const at = (id, end) => pos.get(id) || pos.get(end ? "runend:" + id : "run:" + id);
     const line = (a, b, cls) => {
       if (!a || !b) return "";
@@ -706,7 +758,7 @@
     // side entries: connect each card to what it hangs off (a story mission, the chapter start or a parent side entry)
     const styleOf = (from, to) => { const e = (inE.get(to) || []).find(x => x.from === from); return !e ? "as" : e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok"; };
     const spineNode = tree.querySelector(".spine .node:not(.collapsed)"), spineX = spineNode ? spineNode.getBoundingClientRect().left + spineNode.getBoundingClientRect().width / 2 - box.left : null;
-    const pathTag = (d, cls) => `<path d="${d}" fill="none" stroke-width="2" ${cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : `stroke="#2fe0d0"`}/>`;
+    const pathTag = (d, cls) => `<path d="${d}" fill="none" stroke-width="2" stroke-opacity=".6" ${cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : `stroke="#2fe0d0"`}/>`;
     const side = (d, cls) => p += pathTag(d, cls);
     // under a parent side entry: an elbow down the parent's left edge (o = the origin of the coordinates)
     const elbow = (el, o) => {
@@ -728,7 +780,7 @@
         const x1 = pr.left - box.left + Math.max(3, Math.min(12, (x2 - (pr.left - box.left)) / 2)), r = Math.min(8, x2 - x1);
         side(`M${x1},${pr.bottom - box.top} V${y2 - r} Q${x1},${y2} ${x1 + r},${y2} H${x2}`, styleOf(pEl.dataset.id, id));
       } else if (holder.classList.contains("starts")) {   // "available once chapter N begins": branch off the timeline
-        const a = anchorOf(id).parent, lbl = holder.querySelector(":scope > .startlabel").getBoundingClientRect();
+        const a = anchorOf(id).parent, lbl = (holder.querySelector(":scope > .startlabel") || holder).getBoundingClientRect();
         const sp = holder.closest(".lane").querySelector(":scope > .spine > *");
         if (sp) {
           // beside the chapter's first story mission: fork off the timeline just above it, then down the gap between

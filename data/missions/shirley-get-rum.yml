@@ -7,13 +7,13 @@ aka:
 type: stranger
 giver: Shirley
 requires:
-  - mission: pipework
-    source: https://thenerdstash.com/?p=890447
-    note: Shirley calls out to Jason outside his house. Beebom and Of Zen and Computing also name Pipework.
   - mission: unwanted-attention
+    source: https://www.gtabase.com/gta-6/missions/get-shirleys-rum
+    note: GTABase and Red Bull say Shirley calls Jason over after Unwanted Attention, on the way to Pipework.
+  - mission: pipework
     status: disputed
-    source: https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide
-    note: Red Bull says Shirley sends Jason for the rum after Unwanted Attention.
+    source: https://thenerdstash.com/?p=890447
+    note: The Nerd Stash, Beebom and Of Zen and Computing name Pipework.
 start:
   - where: Gate next to Jason's house, Key Lento
 cutoff:

@@ -9,9 +9,8 @@ requires:
     source: https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/
     note: Yago messages a few in-game days after Race Against Yago. KeenGamer says it vanishes if Race Against Yago's timer expires.
   - mission: yago-bumper-to-bumper
-    status: disputed
-    source: https://www.ign.com/wikis/gta-6/Yago_Jim%C3%A9nez
-    note: IGN has no Race Against Yago step. It says Yago calls for this one straight after Bumper to Bumper.
+    source: https://www.gtabase.com/gta-6/strangers/brother-to-brother
+    note: GTABase says it needs Bumper to Bumper and Race Against Yago. IGN has no Race Against Yago step and says Yago calls straight after Bumper to Bumper.
 start:
   - do: Read Yago's message and go to the back door
     where: El Rincon Notorio, Little Cuba

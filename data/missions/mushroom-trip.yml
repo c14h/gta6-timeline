@@ -1,0 +1,18 @@
+id: mushroom-trip
+title: Mushroom Trip
+aka:
+  - Obstacle Course
+  - Backrooms maze
+type: encounter
+requires:
+  - chapter: 1
+    source: https://metaforge.app/gta-6/gta-6-mushroom-trip-guide
+    note: Metaforge says any time in free roam (Jason from the start, Lucia once she's out of prison). GTABase files it under Chapter 2.
+start:
+  - do: Eat the mystery package in the orange shipping container, then get through the maze
+    where: Southeast shore of Lake Tallaloko, north of Millport
+    source: https://www.gtabase.com/gta-6/strangers/mushroom-trip
+notes: No map marker. Finishing it gives the character who ate a permanent max Stamina boost and the Mind Maze tattoo; giving up gives nothing (GTABase, Metaforge).
+sources:
+  - https://www.gtabase.com/gta-6/strangers/mushroom-trip
+  - https://metaforge.app/gta-6/gta-6-mushroom-trip-guide

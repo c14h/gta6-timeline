@@ -1,0 +1,20 @@
+id: defeat-satan
+title: Defeat Satan
+aka:
+  - Hellhole ritual
+type: stranger
+giver: Dave and Beelzebub
+requires:
+  - chapter: 2
+    source: https://www.gtabase.com/gta-6/strangers/defeat-satan
+    note: GTABase files it under Chapter 2, and Metaforge says it's available from Chapter 2 on.
+start:
+  - do: Go late at night, alone, when the garage is open and lit red. Talk to the two metalheads and ride their van to the ritual in the woods
+    where: Circles of Hell house, north Port Gellhorn, a block south of the water tower
+    source: https://metaforge.app/gta-6/gta-6-defeat-satan-guide
+conditions:
+  time: Night, about 10 p.m. to 1 a.m. (GTABase) or 4 a.m. (Metaforge)
+notes: "No map marker. Rewards: a permanent max Health boost, the Hellspawn Comshot 12 shotgun, a Circles of Hell top and a tattoo (GTABase, Metaforge). Metaforge says the garage stays shut if your partner is with you, and GTABase that it can stay shut if another random event is nearby."
+sources:
+  - https://www.gtabase.com/gta-6/strangers/defeat-satan
+  - https://metaforge.app/gta-6/gta-6-defeat-satan-guide

@@ -4,8 +4,10 @@ type: stranger
 giver: Kirk
 requires:
   - mission: kirk-search-for-tree-effigies
-    source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+    source: https://www.gtabase.com/gta-6/strangers/help-kirk-find-mr-mangrove
+    note: GTABase says Kirk texts a few days after Search for Tree Effigies, at night, already in Chapter 1. IGN agrees the strand can be finished in Chapter 1.
   - chapter: 2
+    status: disputed
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
     note: KeenGamer, GamingProMax and The Games Wiki say Chapter 2; FinalBoss says "Chapter 2 or later". None names a story mission.
 start:

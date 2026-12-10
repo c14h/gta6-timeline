@@ -23,13 +23,13 @@ conditions:
     - Jason
     - Lucia
 cutoff:
+  - never: true
+    source: https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist
+    note: GTABase, Playday, Metaforge and Outputlag say the vaults aren't missable, and GTABase, games.gg and Metaforge say all 8 can be done after the story.
   - chapter: 5
+    status: disputed
     source: https://beebom.com/gta-6-chapter-4-missables-items/
     note: Beebom says the vaults are missable after Chapter 4.
-  - never: true
-    status: disputed
-    source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
-    note: Playday and Metaforge say the vaults aren't missable, and games.gg and Metaforge say they stay after the story.
 notes: "Eight vaults, and 100% needs all 8 (GamesFuze). PowerPyx says each pays about $100,000 in marked bills and always brings a 4-star wanted level. Beebom gives $65,000 to $205,000 across the eight. Five large vaults give the Maximum Withdrawal trophy, and robbing an armored truck gives A Classic Blitz Play."
 sources:
   - https://www.powerpyx.com/?p=381223

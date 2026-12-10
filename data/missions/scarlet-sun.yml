@@ -1,0 +1,21 @@
+id: scarlet-sun
+title: Scarlet Sun
+aka:
+  - Return to Scarlet
+  - Aura Reading
+type: stranger
+giver: Scarlet Sun
+requires:
+  - chapter: 2
+    source: https://www.gtabase.com/gta-6/strangers/scarlet-sun
+    note: GTABase files it under Chapter 2. PowerPyx lists it with no chapter.
+start:
+  - do: Get an aura reading at her roadside stand, then wait a few in-game days for her text
+    where: Roadside stand, usually in Grayson (it can move)
+    source: https://www.gtabase.com/gta-6/strangers/scarlet-sun
+notes: No reward (GTABase). Team Respawn lists meeting the psychic as a random event.
+sources:
+  - https://www.gtabase.com/gta-6/strangers/scarlet-sun
+  - https://www.powerpyx.com/?p=380594
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist

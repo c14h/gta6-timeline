@@ -1,0 +1,23 @@
+id: no-paws-clause
+title: No Paws Clause
+aka:
+  - Chase the fox-suit man
+type: stranger
+giver: Chase
+requires:
+  - chapter: 3
+    source: https://www.gtabase.com/gta-6/strangers/no-paws-clause
+    note: GTABase says it's a night encounter from Chapter 3 on. Metaforge places it in Vice City but gives no chapter.
+start:
+  - do: At night, find the man in a fox costume cornered by police and give him a ride
+    where: Miramar Drive, Crosstown, Vice City (GTABase); Metaforge says near Fleeca Field
+    source: https://www.gtabase.com/gta-6/strangers/no-paws-clause
+conditions:
+  time: Night, about 9 p.m. to 4 a.m.
+notes: You choose the Furry DW-9 or cash (GTABase says $15,000, Metaforge $20,000). Afterwards the furries' house with guns and armour can be looted (GTABase, Team Respawn).
+sources:
+  - https://www.gtabase.com/gta-6/strangers/no-paws-clause
+  - https://metaforge.app/gta-6/gta-6-no-paws-clause-furry
+  - https://www.teamrespawn.net/gta-6/tracker/?view=checklist
+  - https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide
+  - https://timesaver.gg/blog/gta-6-random-events

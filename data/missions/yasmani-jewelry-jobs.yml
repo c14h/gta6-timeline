@@ -1,6 +1,6 @@
 id: yasmani-jewelry-jobs
 title: Yasmani's Jewelry Jobs
-type: stranger
+type: story
 giver: Yasmani
 requires:
   - mission: boobie-time
@@ -16,10 +16,7 @@ conditions:
     - Lucia
 unlocks:
   - snap-gun
-cutoff:
-  never: true
-  source: https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
-notes: Pays $20,000 for the objective items, plus any extra loot. Hand in the first item to get the Snap Gun (FandomWire); IGN says robbing any one store gives it. Afterwards Yasmani buys jewelry, and the 20 jewelry stores open as Smash 'n' Grabs. IGN lists it as a Chapter 3 main mission between Top Billing and First Impressions, and Team Respawn lists it after Boobie Time with no Optional flag. Outputlag says you meet Yasmani after Boobie Time, but his first call can come as early as Here Kitty Kitty.
+notes: Pays $20,000 for the objective items, plus any extra loot. Hand in the first item to get the Snap Gun (FandomWire); IGN says robbing any one store gives it. Afterwards Yasmani buys jewelry, and the 20 jewelry stores open as Smash 'n' Grabs. GTABase (as story mission 56), IGN (between Top Billing and First Impressions) and Team Respawn (after Boobie Time, not optional) list it as a Chapter 3 main mission; PowerPyx and FinalBoss file it under Strangers & Freaks. Outputlag says you meet Yasmani after Boobie Time, but his first call can come as early as Here Kitty Kitty.
 sources:
   - https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
   - https://finalboss.io/gta-6-strangers-and-freaks
@@ -27,3 +24,4 @@ sources:
   - https://www.ign.com/wikis/gta-6/Chapter_3_Walkthrough_and_Guide
   - https://www.teamrespawn.net/gta-6/tracker/?view=quests
   - https://outputlag.com/guides/gta-6-yasmani-jobs/
+  - https://www.gtabase.com/gta-6/missions/yasmanis-jewelry-jobs

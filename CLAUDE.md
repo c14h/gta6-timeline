@@ -56,9 +56,18 @@ npm run dev     # build + serve site/ locally
 - Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
   assumed story missions are folded. Story missions in the same layer (none needs the others) sit in one dashed
   "Any order" block, and lines between rows go to and from the block, one per pair. Each side entry is placed in a branch lane next to the requirement
-  that comes latest in the story (see `anchorOf`). Chapter-start entries get their own row at the top of their chapter.
+  that comes latest in the story (see `anchorOf`). Chapter-start entries sit beside the chapter's first story row (a `.starts` group at the top of its right-hand
+  column), with lines forking off the timeline just below the chapter heading; that row's own entries branch off below its
+  story mission. A view without that row (a path view) gives them a row of their own.
+  An entry whose requirements are all cards of the same list gets a merge block (`.br.merge`): those cards in a column,
+  the entry in a column to their right, with a line from each. On narrow screens only that block scrolls sideways
+  (the next column peeks in, with a fade); lines inside it live in its own `svg.medges`.
+  A line of two or more linked side entries straight off the timeline (a card with nested entries, or a merge block)
+  shows folded as one `.gcell` named after their shared giver (else the entries that open it), with "+" to open and
+  a "−" on its first card to fold it again (`openGroups`, until reload). Path views never fold. Story cards have a
+  slightly more solid fill than side cards (`.node.story`).
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
-- A sticky top bar on every page: the logo (home link) and a small search that widens in use, then "Your progress"
+- A sticky top bar on every page (on screens up to 720px it slides away while scrolling down and returns on scroll up): the logo (home link) and a small search that widens in use, then "Your progress"
   (chapter `#spoil` + optional last story mission played `#spoilm`), the "Time sensitive" switch (`#ts`), which toggles
   the `#missables` view, and the character dropdown (`#who`: Jason & Lucia, Jason or Lucia, stored as `who`): picking one hides
   side content only the other character can do (`offChar`) from the tree and Time sensitive, never story missions. The Full tree switch (`#fulltree`, toggles the `#all` view; no element may have an id equal to a view name, or the browser scrolls to it) and the Legend popup sit at the top right of the content, below the bar.

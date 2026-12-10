@@ -14,6 +14,7 @@ start:
     source: https://www.gtabase.com/gta-6/strangers/no-paws-clause
 conditions:
   time: Night, about 9 p.m. to 4 a.m.
+missable: If you wait too long or drive off, the police shoot Chase and the mission is gone (GTABase).
 notes: You choose the Furry DW-9 or cash (GTABase says $15,000, Metaforge $20,000). Afterwards the furries' house with guns and armour can be looted (GTABase, Team Respawn).
 sources:
   - https://www.gtabase.com/gta-6/strangers/no-paws-clause

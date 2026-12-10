@@ -19,6 +19,10 @@ start:
   - do: Talk to the stuntman in white
     where: Park at the south end of Ocean Beach
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx lists Papa Audacity's strand as Strangers & Freaks content not marked missable, and says those questlines are still there after the story."
 notes: Part 1 of Papa Audacity's six-part strand. No direct reward, but it counts toward Strangers & Freaks. ConquestCapped says to keep the same character for all six parts.
 sources:
   - https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/
@@ -27,3 +31,4 @@ sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://www.redbull.com/int-en/gta-6-best-side-missions
   - https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

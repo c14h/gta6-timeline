@@ -14,7 +14,12 @@ conditions:
   characters:
     - Jason
     - Lucia
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says no trophy is missable, You WAiNKer! (100 scans) included."
 notes: PowerPyx counts 108 locations in 5 categories; 100 are needed for the You WAiNKer! trophy and 100%. Other guides count 89 or 112.
 sources:
   - https://powerpyx.com/gta-6-all-waink-scan-locations
   - https://www.gameleap.com/articles/gta-6-phone-apps
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

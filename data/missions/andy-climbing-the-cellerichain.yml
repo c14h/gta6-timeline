@@ -23,6 +23,10 @@ start:
 conditions:
   characters:
     - Lucia
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says all of Andy's quests are still available after the story."
 notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. First of Andy's five Cellerica missions. Gives Pure Manifestick and a Cellerica Cap. Games.gg says a magazine is in Andy's garage. PowerPyx says Andy's strand doesn't count toward Strangers & Freaks.
 sources:
   - https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/
@@ -33,3 +37,4 @@ sources:
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://outputlag.com/guides/gta-6-climbing-the-cellerichain-mission/
   - https://metaforge.app/gta-6/gta-6-climbing-the-cellerichain-walkthrough
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

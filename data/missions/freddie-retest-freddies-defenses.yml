@@ -17,6 +17,10 @@ start:
   - do: Bulldoze the orange container off the tunnel hatch, get past the mines and drones, and use the intercom. A few in-game days later Freddie texts that his defenses are upgraded; break in again and reach the bunker door.
     where: Unmarked compound on the northwest shore of Lake Leonida (Ripe Pick'ns Grove), North Leonard County
     source: https://outputlag.com/guides/gta-6-hurricane/
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx lists it under Any Chapter, not marked missable. Outputlag says it isn't tied to the story, so it shouldn't be missable."
 notes: "A hurricane alert follows and you choose Stay or Leave. Either way hurricanes join the weather cycle (Beebom). Cash rewards differ: $5,000 to $7,500 (Outputlag), $5,000 for staying only (FinalBoss), $10,000 (KeenGamer). Staying also gives Freddie's gold Benefactor Dubsta. Outputlag says Jason only and that it shouldn't be missable."
 sources:
   - https://outputlag.com/guides/gta-6-hurricane/
@@ -27,3 +31,4 @@ sources:
   - https://paidfreedroid.com/2026/11/gta-6-freddie-gibbs-bunker-mission-guide-unlock-hurricanes-dubsta.html
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://playday.one/2026/11/27/gta-6-chapter-5-things-not-to-miss/
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

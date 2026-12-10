@@ -13,6 +13,10 @@ start:
   - do: Get an aura reading at her roadside stand, then wait a few in-game days for her text
     where: Roadside stand, usually in Grayson (it can move)
     source: https://www.gtabase.com/gta-6/strangers/scarlet-sun
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx lists Scarlet Sun under Any Chapter, not marked missable, and says unmarked entries are still available after the story."
 notes: No reward (GTABase). Team Respawn lists meeting the psychic as a random event.
 sources:
   - https://www.gtabase.com/gta-6/strangers/scarlet-sun

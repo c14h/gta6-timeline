@@ -14,8 +14,10 @@ requires:
 start:
   - where: Capri
     source: https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
-missable: Gone once you leave Capri (Metaforge).
+missable: Gone once you visit any of the stores or leave Capri (PowerPyx, etalongame, Metaforge).
 sources:
   - https://metaforge.app/gta-6/gta-6-dubious-provenance-walkthrough
   - https://allthings.how/gta-6-optional-missions/
   - https://thegameswiki.com/gta6/wiki/capri
+  - https://powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough
+  - https://etalongame.com/en/gta-6-walkthrough/

@@ -17,7 +17,12 @@ start:
 conditions:
   characters:
     - Lucia
-notes: Counts toward the optional missions for 100% (etalongame). gta.wiki's table may pair it with Checking Out, but no guide states a deadline.
+cutoff:
+  mission: checking-out
+  at: start
+  source: https://gta.wiki/w/Missions_in_GTA_VI
+  note: gta.wiki's optional missions table lists it as available until Checking Out. Beebom lists it among the motel tasks to finish while they're available.
+notes: Counts toward the optional missions for 100% (etalongame).
 sources:
   - https://finalboss.io/gta-6-chapter-2-walkthrough
   - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-pick-up-a-gun-mission/
@@ -25,3 +30,5 @@ sources:
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://altwire.net/gta-6-chapter-2-guide/
   - https://www.ign.com/wikis/gta-6/Pick_Up_a_Gun_Walkthrough
+  - https://gta.wiki/w/Missions_in_GTA_VI
+  - https://beebom.com/gta-6-chapter-2-missables-items/

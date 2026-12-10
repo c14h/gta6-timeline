@@ -21,10 +21,15 @@ conditions:
 unlocks:
   - yago-race-car
 cutoff:
-  mission: the-cartel-heist
-  at: start
-  source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
-  note: Games.gg says to do it before The Cartel Heist. PowerPyx and ConquestCapped give no deadline.
+  - never: true
+    source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+    note: PowerPyx, FinalBoss, ConquestCapped, Bloxodes and etalongame mark only Race Against Yago as missable in this strand, and say the rest stays available after the story.
+  - mission: the-cartel-heist
+    at: start
+    status: disputed
+    source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+    note: Games.gg advises finishing it before the heist because some missions are locked for several hours in Chapter 4. It doesn't say they're gone for good.
+missable: Lost if Race Against Yago's timer runs out before you finish it (KeenGamer).
 notes: Final part of Yago's strand, which then counts toward Strangers & Freaks. You get Yago's race car.
 sources:
   - https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/
@@ -32,3 +37,4 @@ sources:
   - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
   - https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
   - https://www.ign.com/wikis/gta-6/Yago_Jim%C3%A9nez
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

@@ -17,6 +17,10 @@ start:
   - do: Open a Snapmatic post from a farm looking for a pilot
     source: https://www.itechpost.com/articles/237919/20261130/gta-6-snapmatic-turns-game-social-media-scrolling-hidden-mission-discoveries.htm
     note: Only iTechPost mentions this route.
+cutoff:
+  never: true
+  source: https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  note: "Bloxodes marks it not missable, and PowerPyx says Kyle's quests can be done after the story. Beebom warns that Kyle dying or his plane crashing can break the later missions."
 notes: Pays $400 and adds Kyle to your contacts. gta.wiki names the strand's missions Aerial Application, Hazardous Materials and Buddy?. Make a manual save first. Beebom and ConquestCapped warn that Kyle dying or his plane crashing may break the later missions. Outputlag says Lucia plays it.
 sources:
   - https://finalboss.io/gta-6-kyle-questline
@@ -27,3 +31,4 @@ sources:
   - https://beebom.com/gta-6-chapter-2-missables-items/
   - https://www.ign.com/wikis/gta-6/McKittrick_Farm_Walkthrough
   - https://outputlag.com/guides/gta-6-check-out-mckittrick-farm-mission/
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks

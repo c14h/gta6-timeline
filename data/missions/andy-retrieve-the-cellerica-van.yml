@@ -14,9 +14,14 @@ start:
 conditions:
   characters:
     - Lucia
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says all of Andy's quests are still available after the story."
 notes: KeenGamer says Andy's jobs are still open in Chapter 4; no guide gives a deadline. Pays $1,800 through BuckMe (Bloxodes).
 sources:
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://finalboss.io/gta-6-chapter-3-walkthrough
   - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
   - https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

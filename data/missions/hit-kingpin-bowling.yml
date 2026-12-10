@@ -14,9 +14,14 @@ start:
     where: Kingpin Bowling, southern Port Gellhorn
     source: https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough
 cutoff:
-  never: true
-  source: https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough
-  note: PowerPyx says the icon comes back in Chapter 3 as an Illegal Operation and the trophy isn't missable. KeenGamer and etalongame say missed items return in Chapter 3.
+  - never: true
+    source: https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough
+    note: PowerPyx says the icon comes back in Chapter 3 as an Illegal Operation and the trophy isn't missable. KeenGamer and etalongame say missed items return in Chapter 3.
+  - mission: checking-out
+    at: start
+    status: disputed
+    source: https://gta.wiki/w/Missions_in_GTA_VI
+    note: gta.wiki's Chapter 2 optional table lists it until Checking Out, probably the Chapter 2 mission marker. PowerPyx and KeenGamer say the robbery respawns in Chapter 3.
 notes: Taking all three valuables earns the Let's Go Bowling trophy (PowerPyx). PowerPyx and KeenGamer call the shotgun the Gutterball Moreland 850; Beebom puts a gun of that name on the motel bed in Checking Out.
 sources:
   - https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough
@@ -24,3 +29,4 @@ sources:
   - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://altwire.net/gta-6-chapter-2-guide/
+  - https://gta.wiki/w/Missions_in_GTA_VI

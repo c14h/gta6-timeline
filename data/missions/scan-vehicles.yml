@@ -12,9 +12,14 @@ conditions:
   characters:
     - Jason
     - Lucia
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says vehicle scans count toward 100%, and nothing toward 100% is missable after the story."
 notes: 277 base models (Standout variants don't count); 100% needs 200. Counts toward the Whip It Good trophy (discover 100 vehicles).
 sources:
   - https://www.gameleap.com/articles/gta-6-phone-apps
   - https://www.keengamer.com/articles/guides/gta-6-unwanted-attention-walkthrough/
   - https://allthings.how/?p=367092
   - https://finalboss.io/gta-6-vehicle-scanning
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

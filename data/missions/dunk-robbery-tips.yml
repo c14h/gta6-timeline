@@ -14,6 +14,10 @@ start:
   - do: Read Dunk's texts, then pick a tip under Robberies on the map. Sell what you find to Dunk at his trailer.
     where: Lost Vista and Scattered Pines trailer parks, the Starlet Motel, and a 24/7 northeast of Emerald Springs
     source: https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx doesn't mark it missable and says unmarked strands stay available after the story. Bloxodes marks it not missable too."
 notes: IGN says Dunk first pays you $1,700, and from Slam Dunk on he works as a fence (IGN, Outputlag). Outputlag says he also points you at the old bowling alley, which is Hit Kingpin Bowling. Guides list the targets differently. PowerPyx says Dunk doesn't count toward Strangers & Freaks.
 sources:
   - https://www.ign.com/wikis/gta-6/Slam_Dunk_Walkthrough
@@ -22,3 +26,4 @@ sources:
   - https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47
   - https://www.powerpyx.com/gta-6-dunks-robbery-tips-locations/
   - https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-side-missions-list-strangers-and-freaks-questlines/
+  - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions

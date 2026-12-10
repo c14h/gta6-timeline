@@ -16,7 +16,12 @@ conditions:
     - Jason
 unlocks:
   - trophy-baited-my-tackle
+cutoff:
+  never: true
+  source: https://etalongame.com/en/gta-6-walkthrough/
+  note: "EtalonGame says Cal's fishing comes back after Chapter 1 and unmarked strands can be finished after the story. PowerPyx doesn't mark it missable either."
 notes: Catch a stoplight parrotfish over 2 lbs and send it to Cal. No deadline reported.
 sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://gta.wiki/?diff=2315607
+  - https://etalongame.com/en/gta-6-walkthrough/

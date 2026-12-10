@@ -11,6 +11,16 @@ start:
     where: Green car icon next to the Port Gellhorn police station
     source: https://finalboss.io/gta-6-chapter-2-walkthrough
     note: etalongame says to get it back through Scooter Bros.
+cutoff:
+  - mission: checking-out
+    at: start
+    status: assumed
+    source: https://gta.wiki/w/Missions_in_GTA_VI
+    note: Our reading of gta.wiki's Chapter 2 optional table, which groups it with Hit Avery Pawn under Checking Out. Altwire advises doing it before then but says later availability isn't established.
+  - never: true
+    status: disputed
+    source: https://outputlag.com/guides/gta-6-missables/
+    note: Outputlag says police heat blocks the impound for a few Chapter 3 missions, but it isn't lost for good.
 notes: Lucia's car is impounded after Breakfast Run. PowerPyx says it's one of four optional tasks marked after Coffee Break. Altwire and Outputlag recommend doing it before Checking Out. Outputlag says police heat early in Chapter 3 blocks the impound for a few missions, but it isn't lost for good.
 sources:
   - https://powerpyx.com/gta-6-impounded-vehicle-walkthrough
@@ -19,3 +29,4 @@ sources:
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://altwire.net/gta-6-chapter-2-guide/
   - https://outputlag.com/guides/gta-6-missables/
+  - https://gta.wiki/w/Missions_in_GTA_VI

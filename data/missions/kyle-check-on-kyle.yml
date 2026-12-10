@@ -16,6 +16,10 @@ start:
   - do: Read Kyle's texts and go to the marked barn. Police surround it, and you choose whether to help Kyle or the Mutandis agent.
     where: McKittrick Farm, Kelly County
     source: https://finalboss.io/gta-6-kyle-questline
+cutoff:
+  never: true
+  source: https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
+  note: "PowerPyx says you can do all of Kyle's quests after the story. Bloxodes marks it not missable. The strand can still break if Kyle dies or his plane crashes in Check Out McKittrick Farm."
 notes: Last part of Kyle's strand. Helping the police or the Mutandis agent pays $5,000; sparing Kyle pays nothing. Both endings count for Strangers & Freaks (ConquestCapped). Playday says sparing Kyle unlocks more content. Metaforge says it isn't missable, but Kyle's strand ends early if Kyle dies or the plane crashes in Check Out McKittrick Farm.
 sources:
   - https://finalboss.io/gta-6-kyle-questline

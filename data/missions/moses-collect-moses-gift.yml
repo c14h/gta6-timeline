@@ -14,6 +14,10 @@ start:
     source: https://finalboss.io/gta-6-moses-vehicle-deliveries
 unlocks:
   - moses-sultan
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx lists it under Chapter 2, not marked missable, and says unmarked strands stay available after the story."
 notes: PowerPyx says Moses doesn't count toward the Strangers & Freaks trophy.
 sources:
   - https://finalboss.io/gta-6-moses-vehicle-deliveries

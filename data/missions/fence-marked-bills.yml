@@ -11,6 +11,10 @@ requires:
 start:
   - do: Sell the marked bills from bank and Payday Loans robberies to a fence
     source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx lists no missable trophies, Dime on the Dollar ($250,000 laundered) included. Some fences disappear during the story, but others take their place."
 notes: 100% needs $250,000 laundered, which also earns the Dime on the Dollar trophy (PowerPyx).
 sources:
   - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

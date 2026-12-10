@@ -14,7 +14,12 @@ start:
     source: https://metaforge.app/gta-6/gta-6-defeat-satan-guide
 conditions:
   time: Night, about 10 p.m. to 1 a.m. (GTABase) or 4 a.m. (Metaforge)
+cutoff:
+  never: true
+  source: https://www.pushsquare.com/guides/gta-6-satan-walkthrough
+  note: "Push Square says it can be done any time after Chapter 2 and isn't missable. AltWire repeats this."
 notes: "No map marker. Rewards: a permanent max Health boost, the Hellspawn Comshot 12 shotgun, a Circles of Hell top and a tattoo (GTABase, Metaforge). Metaforge says the garage stays shut if your partner is with you, and GTABase that it can stay shut if another random event is nearby."
 sources:
   - https://www.gtabase.com/gta-6/strangers/defeat-satan
   - https://metaforge.app/gta-6/gta-6-defeat-satan-guide
+  - https://www.pushsquare.com/guides/gta-6-satan-walkthrough

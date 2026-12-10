@@ -18,6 +18,10 @@ start:
     source: https://www.teamrespawn.net/gta-6/tracker/?view=checklist
 unlocks:
   - trophy-positive-mental-attitude
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says meditations count toward 100% and nothing toward 100% is missable. Only the Chapter 1 balcony meditation with Lucia can be missed, and the trophy doesn't need it."
 notes: 18 meditations in all, counting the Chapter 1 balcony one with Lucia. 100% needs 15 of them, and the trophy needs all 18. No guide gives a deadline for the outdoor spots.
 sources:
   - https://outputlag.com/guides/gta-6-meditation-spots/

@@ -20,6 +20,10 @@ conditions:
 unlocks:
   - hunting
   - killtelligence-sm-69
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: "PowerPyx says Bret's questline, which starts with Veteran Hunted, is still available after the story."
 notes: Play it alone. Rewards are $500 through BuckMe and the Killtelligence SM-69 rifle. Beebom's Chapter 3 guide says to do it then if you missed it, so it doesn't close at the end of Chapter 2.
 sources:
   - https://gta.wiki/w/Veteran_Hunted
@@ -27,3 +31,4 @@ sources:
   - https://powerpyx.com/gta-6-veteran-hunted-meet-bret-walkthrough
   - https://beebom.com/gta-6-chapter-3-missables-items/
   - https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap

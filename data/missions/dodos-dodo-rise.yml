@@ -16,6 +16,10 @@ start:
 conditions:
   characters:
     - Lucia
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
+  note: "PowerPyx lists the Dodos strand under Any Chapter, not marked missable, and says unmarked strands stay available after the story."
 notes: Last mission of the Dodos Rising strand. Yvonne pays $5,000.
 sources:
   - https://www.ign.com/wikis/gta-6/Dodo,_Rise!

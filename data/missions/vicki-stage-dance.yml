@@ -16,6 +16,7 @@ conditions:
 cutoff:
   - mission: moses
     at: start
+    status: assumed
     source: https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables
     note: IGN and MeowDB say it's only there right after Girls' Trip. Our reading of that is before the next story mission, Moses, starts.
   - mission: afternoon-delight

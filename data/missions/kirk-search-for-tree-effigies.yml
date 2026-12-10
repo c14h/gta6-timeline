@@ -5,5 +5,10 @@ giver: Kirk
 requires:
   - mission: kirk-search-for-the-skunk-ape
     source: https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+cutoff:
+  never: true
+  source: https://bloxodes.com/wiki/gta-6/strangers-and-freaks
+  note: "Bloxodes marks it not missable and says these errands stay available after the story. PowerPyx doesn't mark it missable either."
 sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
+  - https://bloxodes.com/wiki/gta-6/strangers-and-freaks

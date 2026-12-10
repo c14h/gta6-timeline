@@ -12,7 +12,12 @@ start:
 conditions:
   time: The day after Day Release, before 16:00
 missable: Declining Lucia's call skips it, and it fails if you don't reach her before 4 p.m. (GTABase, Metaforge)
-notes: Timed. etalongame says the call isn't guaranteed, and Metaforge says it only comes once, so it's missable. No guide names a story mission that closes it.
+cutoff:
+  mission: swamped
+  at: start
+  source: https://gta.wiki/w/Missions_in_GTA_VI
+  note: gta.wiki's optional missions table lists it as available until Swamped, without saying start or finish.
+notes: Timed. etalongame says the call isn't guaranteed, and Metaforge says it only comes once, so it's missable.
 sources:
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5
@@ -21,3 +26,4 @@ sources:
   - https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/
   - https://metaforge.app/gta-6/gta-6-walkthrough-all-missions
   - https://www.gtabase.com/gta-6/missions/clock-out
+  - https://gta.wiki/w/Missions_in_GTA_VI

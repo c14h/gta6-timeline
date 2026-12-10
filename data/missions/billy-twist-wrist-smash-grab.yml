@@ -12,8 +12,19 @@ start:
   - do: Read Billy's text, then use the bench at his marker to start the armored van job
     where: Port Gellhorn
     source: https://finalboss.io/gta-6-billy-questline
+cutoff:
+  - never: true
+    source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+    note: PowerPyx says all of Billy's quests are still available after the story, and etalongame agrees.
+  - mission: checking-out
+    at: start
+    status: disputed
+    source: https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5
+    note: FinalBoss's missables checklist says to finish Billy's Port Gellhorn jobs before Checking Out.
 notes: Pays $2,000. You keep the Highwayman Sanchez if you store it in a garage. AllThingsHow lists it as the Chapter 2 optional card "Join Billy on a Job". Beebom says Billy's strand continues into Chapter 3.
 sources:
   - https://finalboss.io/gta-6-billy-questline
   - https://allthings.how/gta-6-optional-missions/
   - https://beebom.com/gta-6-chapter-2-missables-items/
+  - https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  - https://finalboss.io/grand-theft-auto-vi-missables-checklist-for-chapters-1-5

@@ -27,6 +27,11 @@ cutoff:
     at: start
     source: https://www.keengamer.com/articles/guides/gta-6-chapter-3-guide-all-missables-and-things-to-do-before-the-cartel-heist/
     note: KeenGamer, games.gg, FandomWire and Metaforge say you lose laptop access when you leave the apartment for the Y Hotel during Ocean Beach. Gurugamer says leaving the apartment locks the puzzle for good. IGN says the Growler and the garage are Chapter 3 only.
+  - mission: the-cartel-heist
+    at: start
+    status: disputed
+    source: https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710
+    note: Xboxplay says to do it before the Cartel Heist starts, though it also says Hang Out keeps free roam until you go back into the apartment.
 notes: KeenGamer says you keep the Growler once you have it.
 sources:
   - https://beebom.com/gta-6-chapter-3-missables-items/
@@ -36,3 +41,4 @@ sources:
   - https://gurugamer.com/pc-console/critical-mistakes-to-avoid-in-gta-6-chapter-4-27609
   - https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables
   - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
+  - https://xboxplay.games/gta-6/gta-6-all-missables-points-of-no-return-full-guide-77710

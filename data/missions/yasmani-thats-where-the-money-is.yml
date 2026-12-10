@@ -28,12 +28,13 @@ cutoff:
     source: https://gamertagmythras.com/blog/gta-6/gta-6-chapter-4-walkthrough
     note: Gamertagmythras says to do it before Sunset.
   - chapter: 5
+    status: disputed
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom says the vault jobs are missable after Chapter 4.
+    note: Beebom lists the vault jobs in its Chapter 4 missables article and says they're worth doing before the chapter ends, but its deadline column only says they unlock after VCIA Takedown.
   - never: true
     status: disputed
     source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-    note: games.gg and Playday say the vaults are still there after the credits. Outputlag says nothing on its 100% list (all 8 vaults included) is missable, and nothing is lost when Chapter 4 ends.
+    note: games.gg and Playday say the vaults are still there after the credits. GTA6Walk says this mission can be done after the story and isn't lost by moving on to Sunset. Outputlag says nothing on its 100% list (all 8 vaults included) is missable, and nothing is lost when Chapter 4 ends.
 notes: The loot is worth about $80,000 in marked bills. It can give the A Classic Blitz Play trophy if you don't have it yet, and it opens Yasmani's security van tips (bank vaults). Beebom says you need the Dye Pack Jammer from Chapter 3. If you finish this before Gold Blammer triggers, PowerPyx says the strand skips ahead with no penalty.
 sources:
   - https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/
@@ -47,3 +48,4 @@ sources:
   - https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/
   - https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/
   - https://outputlag.com/guides/gta-6-100-percent-completion/
+  - https://www.gta6walk.com/walkthrough/thats-where-the-money-is/

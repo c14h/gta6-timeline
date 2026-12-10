@@ -28,9 +28,10 @@ cutoff:
   - never: true
     status: disputed
     source: https://outputlag.com/guides/gta-6-randy-wishlist-cars/
-    note: Outputlag says Randy's strand stays open after the credits.
+    note: Outputlag says Randy's strand stays open after the credits. ViceBoard says the strand isn't missable and stays open after the story.
 sources:
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://finalboss.io/gta-6-randy-wish-list
   - https://beebom.com/gta-6-chapter-4-missables-items/
   - https://outputlag.com/guides/gta-6-randy-wishlist-cars/
+  - https://viceboard.com/side-missions/randy/

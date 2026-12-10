@@ -22,7 +22,7 @@ cutoff:
   - never: true
     status: disputed
     source: https://allthings.how/gta-6-optional-missions/
-    note: AllThingsHow says there's no fixed cutoff.
+    note: AllThingsHow says there's no fixed cutoff, and GTA6CollectiblesMap lists the party under what isn't missable in Chapter 4.
 notes: Eddie pitches an NFT. Paying gets you nothing back, and you can refuse and get away by bike over the solar panels. Guides give the price as $20,000 (Beebom, games.gg) or $50,000 (PowerPyx, bitcoin.com), and AllThingsHow says it's $20,000 for Lucia and $50,000 for Jason. PowerPyx says it doesn't count toward Strangers & Freaks.
 sources:
   - https://www.powerpyx.com/gta-6-attend-eddie-acostas-party-walkthrough/
@@ -32,3 +32,4 @@ sources:
   - https://news.bitcoin.com/gta-6-mocks-crypto-bros-with-hilarious-50k-nft-scam-quest
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables
+  - https://gta6collectiblesmap.com/articles/gta-6-chapter-4-and-5-missables

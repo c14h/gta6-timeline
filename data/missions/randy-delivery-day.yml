@@ -13,9 +13,15 @@ start:
     source: https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough
 unlocks:
   - trophy-supply-and-demand
+cutoff:
+  never: true
+  source: https://viceboard.com/side-missions/randy/
+  note: ViceBoard says Randy's strand, which ends with Delivery Day, isn't missable and stays open after the story. GTA VI Vice City Hub and Outputlag agree. It still needs the Thrax, which Beebom says to get before Chapter 4 ends.
 notes: Pays $25,000 (Metaforge). Collect the Tempesta follows.
 sources:
   - https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://www.teamrespawn.net/gta-6/tracker/?view=achievements
   - https://www.redbull.com/gb-en/gta-6-trophies-achievements-overview
+  - https://viceboard.com/side-missions/randy/
+  - https://gtavicecityhub.com/missions/delivery-day

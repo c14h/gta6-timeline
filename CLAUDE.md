@@ -82,6 +82,9 @@ npm run dev     # build + serve site/ locally
   bottom opens one each.
 - A mission drawer starts with where it sits (`whereHTML`): story missions show their neighbours by number, side
   entries in a strand (joined by undisputed side-to-side links, `strandOf`) show its steps, both with ← → buttons.
+- The drawer is a dialog: `openDrawer()` moves focus to its ✕ and makes the bar, `main` and the bottom bar `inert`;
+  `close()` undoes that and returns focus to the opener. Open it through `openDrawer()`, never by adding `.open`.
+- The "Your progress" mission picker names missions only up to the chosen one plus 3; later ones read "Later mission".
 - The detail drawer dims the page behind it slightly, and clicking the dimmed part closes it like ✕. The `.scrim`
   must stay directly after `#drawer`, because CSS shows it with `.drawer.open + .scrim`.
 - Don't use `alert`/`confirm`, because the page is also published inside a sandboxed iframe.

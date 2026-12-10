@@ -23,6 +23,7 @@ const MISSION_KEYS = ["id", "title", "aka", "type", "giver", "objectives", "requ
 const REQUIRE_KEYS = ["mission", "chapter", "event", "status", "source", "note"];
 const START_KEYS = ["do", "where", "source", "note"];
 const CONDITION_KEYS = ["time", "characters"];
+const CHARACTERS = ["Jason", "Lucia"];
 const CUTOFF_KEYS = ["mission", "chapter", "never", "at", "status", "source", "note"];
 const UNLOCK_KEYS = ["id", "name", "kind", "notes", "missable", "sources"];
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -86,7 +87,14 @@ for (const m of missions) {
   }
   if (m.conditions !== undefined) {
     if (!isObj(m.conditions)) err(f, "`conditions` must be a map (time, characters)");
-    else for (const k of unknownKeys(m.conditions, CONDITION_KEYS)) err(f, `conditions: unknown field \`${k}\` (use ${CONDITION_KEYS.join(", ")})`);
+    else {
+      for (const k of unknownKeys(m.conditions, CONDITION_KEYS)) err(f, `conditions: unknown field \`${k}\` (use ${CONDITION_KEYS.join(", ")})`);
+      // the site filters and labels by these, so a bare name instead of a list would break it
+      const ch = m.conditions.characters;
+      if (ch !== undefined && (!Array.isArray(ch) || !ch.length || ch.some(c => !CHARACTERS.includes(c)) || new Set(ch).size !== ch.length))
+        err(f, `conditions: characters must be a list of ${CHARACTERS.join(" and/or ")}, e.g. [Lucia]`);
+      if (m.conditions.time !== undefined && typeof m.conditions.time !== "string") err(f, "conditions: time must be text");
+    }
   }
 }
 const itemById = new Map();

@@ -136,8 +136,9 @@
   .also { font-size: 12px; color: var(--muted); margin: 4px 0 0 4px; }
 
   /* detail drawer */
-  .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s ease; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
-  .drawer.open { transform: none; }
+  /* hidden (not just off-screen) while closed, so its old content can't be reached with Tab */
+  .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
+  .drawer.open { transform: none; visibility: visible; transition: transform .2s ease; }
   /* a light dim behind the open drawer; clicking it closes the drawer, like ✕ */
   .scrim { position: fixed; inset: 0; z-index: 19; background: #0005; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .drawer.open + .scrim { opacity: 1; pointer-events: auto; }
@@ -263,7 +264,7 @@
   <div class="tree" id="tree"></div>
   <div id="more"><button class="btn" id="expand">Show the full tree →</button></div>
 </main>
-<aside class="drawer" id="drawer" aria-live="polite"></aside><div class="scrim" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details"></aside><div class="scrim" aria-hidden="true"></div>
 <div class="modal blur" id="spoilnote" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spoilTitle">
   <h3 id="spoilTitle">Heads up: spoilers</h3>
   <p class="for">This is a map of the story, so mission names, the people you meet and what disappears when all give parts of it away.</p>
@@ -323,9 +324,12 @@
   function fillMissions() {
     const ms = storyOf(+spoil.value);
     spoilm.hidden = ms.length < 2; // Prologue (one mission) and Everything have nothing to narrow
-    spoilm.innerHTML = `<option value="">All missions</option>` + ms.map(m => `<option value="${m.id}">#${m.order} · ${esc(m.title)}</option>`).join("");
     // new visitors start at Chapter 1, mission #4, so the rest of the chapter is blurred
     const want = store.get("spoilm") ?? (store.get("spoil") === null ? ms.find(m => m.chapter === 1 && m.order === 4)?.id : "");
+    // names up to your mission and the next 3 (likely the ones you just played); later ones by number only, like the
+    // blurred cards. Every mission stays pickable. With "All missions" (the whole chapter played) all are named.
+    const sel = ms.find(m => m.id === want), upTo = sel ? sel.order + 3 : Infinity;
+    spoilm.innerHTML = `<option value="">All missions</option>` + ms.map(m => `<option value="${m.id}">#${m.order} · ${m.order <= upTo ? esc(m.title) : "Later mission"}</option>`).join("");
     spoilm.value = ms.some(m => m.id === want) ? want : "";
   }
   spoil.value = store.get("spoil") || (chs.includes(1) ? "1" : "99"); // new visitors: spoiler-free up to Chapter 1
@@ -346,7 +350,7 @@
   // this line says what was left out
   const hiddenNote = (n, what) => n ? `<p class="hiddennote">${n} more ${n === 1 ? what[0] : what[1]} in later chapters ${n === 1 ? "is" : "are"} hidden. Change "Your progress" at the top to see ${n === 1 ? "it" : "them"}.</p>` : "";
   spoil.onchange = () => { peek = false; store.set("spoil", spoil.value); store.set("spoilm", ""); fillMissions(); route(); };
-  spoilm.onchange = () => { peek = false; store.set("spoilm", spoilm.value); route(); };
+  spoilm.onchange = () => { peek = false; store.set("spoilm", spoilm.value); fillMissions(); route(); };
   // Jason / Lucia: hide side content only the other character can do. Story missions always stay (they're the
   // spine, and most don't say who you play).
   const whoSel = document.getElementById("who"), who = { Jason: true, Lucia: true };
@@ -692,7 +696,26 @@
 
   // ---- drawer ----
   const drawer = document.getElementById("drawer");
-  const close = () => drawer.classList.remove("open");
+  // The drawer acts as a dialog: opening it moves focus to its ✕ and makes the page behind inert (no Tab, no clicks);
+  // closing it gives focus back to whatever opened it, if that's still on the page.
+  let opener = null;
+  const behind = () => [".bar", "main", ".contribbar"].map(sel => document.querySelector(sel)).filter(Boolean);
+  function openDrawer() {
+    wireDrawer();
+    if (!drawer.classList.contains("open")) opener = document.activeElement;
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-label", drawer.querySelector("h3")?.textContent || "Details");
+    behind().forEach(el => el.inert = true);
+    drawer.scrollTop = 0;
+    drawer.querySelector(".close").focus({ preventScroll: true });
+  }
+  const close = () => {
+    if (!drawer.classList.contains("open")) return;
+    drawer.classList.remove("open");
+    behind().forEach(el => el.inert = false);
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
+  };
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   drawer.nextElementSibling.onclick = close; // the .scrim
   // ---- contribute dialog ----
@@ -772,7 +795,7 @@
     if (masked(m) && !force) {
       const why = hidden(m) ? `It's in ${esc(chapShort(m.chapter))}, after your progress (${esc(limitText())}).` : `It comes after your progress (${esc(limitText())}).`;
       drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button><h3>Spoiler ahead</h3><p>${why}</p><div class="actions"><button class="btn" id="reveal">Show it anyway</button></div>`;
-      wireDrawer(); drawer.classList.add("open");
+      openDrawer();
       drawer.querySelector("#reveal").onclick = () => { if (blurred(m)) { revealed.add(id); route(); } openMission(id, true); };
       return;
     }
@@ -813,7 +836,7 @@
         <button class="btn" data-path="${id}">Show path here</button>
         <button class="btn" data-contrib="both" data-mission="${id}">✎ Suggest edit</button>
       </div>`;
-    wireDrawer(); drawer.classList.add("open");
+    openDrawer();
   }
   function openItem(iid) {
     const it = I.get(iid), by = unlockedBy.get(iid) || [];
@@ -824,7 +847,7 @@
       <dt>Sources</dt><dd>${sourceList(it.sources)}</dd></dl>
       <div class="actions"><button class="btn" data-unlock="${iid}">Show path here</button>
       <button class="btn" data-contrib="both" data-item="${iid}">✎ Suggest edit</button></div>`;
-    wireDrawer(); drawer.classList.add("open");
+    openDrawer();
   }
   function wireDrawer() {
     drawer.querySelector(".close").onclick = close;

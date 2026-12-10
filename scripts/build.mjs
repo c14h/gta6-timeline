@@ -8,6 +8,7 @@
 //   data/unlocks/<id>.yml     one file per unlock (tool, app, vehicle, trophy...)
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 
@@ -262,6 +263,13 @@ const side = missions.filter((m) => m.type !== "story").length;
 console.log(`✓ ${storyOrder.length} story missions, ${side} side entries, ${items.length} unlocks, ${edges.length} links ` +
   `(${count("confirmed")} confirmed, ${count("assumed")} assumed, ${count("disputed")} disputed)`);
 
+// Short id of the commit being built: GITHUB_SHA on Actions, else git. Null if neither is available.
+function commitId() {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
+  try { return execFileSync("git", ["rev-parse", "--short=7", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(); }
+  catch { return null; }
+}
+
 if (!CHECK_ONLY) {
   const pos = new Map(storyOrder.map((id, i) => [id, i]));
   // per chapter: story missions in play order, then side content by title
@@ -271,6 +279,8 @@ if (!CHECK_ONLY) {
   const strip = ({ requires, cutoff, ...rest }) => rest;
   const graph = {
     generated: new Date().toISOString(),
+    version: JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version,
+    commit: commitId(), // the commit this was built from, shown in the footer
     repo: process.env.GITHUB_REPOSITORY || "c14h/gta6-timeline", // set automatically on GitHub Actions
     chapters: spine.filter((c) => Number.isInteger(c?.chapter)).map((c) => ({ chapter: c.chapter, name: c.name ?? "" })),
     missions: sorted.map((m) => ({

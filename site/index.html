@@ -286,10 +286,12 @@
   // ---- header ----
   const nStatus = st => G.edges.filter(e => e.status === st).length;
   const fline = parts => `<div class="fl">${parts.map(x => `<span>${x}</span>`).join("")}</div>`;
+  // version from package.json and the commit the data was built from (either may be missing in an inlined copy)
+  const ver = G.version ? ` · v${G.version}${G.commit ? ` (<a href="https://github.com/${REPO}/commit/${G.commit}" title="The commit this page was built from">${G.commit}</a>)` : ""}` : "";
   document.getElementById("foot").innerHTML =
     fline([`${G.missions.filter(m => m.type === "story").length} story missions · ${G.missions.filter(m => m.type !== "story").length} side entries · ${G.items.length} unlocks`,
       `${nStatus("confirmed")} of ${G.edges.length} links confirmed (<a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">help check the rest</a>)`]) +
-    fline(["Fan-made, not affiliated with Rockstar Games", `Updated ${new Date(G.generated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })} · <a href="https://github.com/${REPO}">Source on GitHub</a>`, "No cookies, anonymous visit counts via Cloudflare"]);
+    fline(["Fan-made, not affiliated with Rockstar Games", `Updated ${new Date(G.generated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}${ver} · <a href="https://github.com/${REPO}">Source on GitHub</a>`, "No cookies, anonymous visit counts via Cloudflare"]);
 
   // ---- spoiler limit ----
   const spoil = document.getElementById("spoil");

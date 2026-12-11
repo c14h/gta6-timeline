@@ -641,6 +641,10 @@
   let hideOpt = (() => { try { return localStorage.getItem("hideOptional") === "1"; } catch { return false; } })();
   // chapters folded to one card from their heading (not in path views); kept across visits
   const foldedCh = new Set((() => { try { const v = JSON.parse(localStorage.getItem("foldedChapters")); return Array.isArray(v) ? v : []; } catch { return []; } })());
+  // path views fold what comes long before the target: earlier chapters to one card each, and in the target's own
+  // chapter the story before the mission just ahead of it. A tap opens each (pathOpen: chapter numbers and "early"),
+  // until another target is shown.
+  const pathOpen = new Set(); let pathOpenFor = null;
   function render(view, { target, items = [], footer = "" }) {
     const tree = document.getElementById("tree"), children = view.children || new Map(), lane = children.size > 0;
     // skip: entries drawn elsewhere (in a merge block's right-hand column)
@@ -693,19 +697,51 @@
       view.filter(r => r.chapter === ch).forEach(r => { r.ids.forEach(walk); if (r.starts) walk(r.starts); });
       return seen;
     };
+    const sideOfRows = rows => {
+      const seen = new Set(), walk = id => { for (const c of children.get(id) || []) if (!seen.has(c)) { seen.add(c); walk(c); } };
+      rows.forEach(r => { r.ids.forEach(walk); if (r.starts) walk(r.starts); });
+      return seen;
+    };
+    const counted = (ids, seen) => `${ids.length} story mission${ids.length === 1 ? "" : "s"}${seen.size ? ` · ${seen.size} side entr${seen.size === 1 ? "y" : "ies"}` : ""}`;
+    // path view: T is the chapter of the story mission the target is (or hangs off); early = the rows of T before the
+    // one just ahead of it (a side target keeps only the mission it hangs off), folded when that's two or more missions
+    let T = null, early = new Set(), earlyAll = new Set();
+    if (target) {
+      if (pathOpenFor !== target) { pathOpen.clear(); pathOpenFor = target; }
+      let a = target; while (a && M.get(a)?.type !== "story") a = anchorOf(a).parent;
+      const tRow = view.findIndex(r => r.ids.includes(a));
+      if (tRow >= 0) {
+        T = view[tRow].chapter;
+        const keepFrom = tRow - (M.get(target).type === "story" ? 1 : 0);
+        view.forEach((r, i) => { if (i < keepFrom && r.chapter === T) earlyAll.add(i); });
+        if ([...earlyAll].flatMap(i => view[i].ids).length < 2) earlyAll.clear();
+        if (!pathOpen.has("early")) early = earlyAll;
+      }
+    }
     let html = "", lastCh = null, k = 0;
     for (const row of view) {
-      const folded = !target && foldedCh.has(row.chapter), first = row.chapter !== lastCh;
+      // (a chapter with a single story mission in view isn't worth a card of its own)
+      const canFold = target ? T !== null && row.chapter < T && view.filter(r => r.chapter === row.chapter).flatMap(r => r.ids).length > 1 : true;
+      const folded = target ? canFold && !pathOpen.has(row.chapter) : foldedCh.has(row.chapter), first = row.chapter !== lastCh;
       if (first) {
         lastCh = row.chapter;
-        html += target ? `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`
-          : `<button class="bandlabel" data-chapfold="${row.chapter}" aria-expanded="${!folded}"><span class="chev" aria-hidden="true"></span>${esc(chapName(row.chapter))}</button>`;
+        // path view: earlier chapters fold (data-pathfold); the target's chapter folds its early part, if it has one
+        const pk = canFold ? row.chapter : row.chapter === T && earlyAll.size ? "early" : null;
+        html += target && pk === null ? `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`
+          : `<button class="bandlabel" ${target ? `data-pathfold="${pk}"` : `data-chapfold="${row.chapter}"`} aria-expanded="${pk === "early" ? !early.size : !folded}"><span class="chev" aria-hidden="true"></span>${esc(chapName(row.chapter))}</button>`;
         if (folded) {
           const ids = view.filter(r => r.chapter === row.chapter).flatMap(r => r.ids), seen = sideOf(row.chapter);
-          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" data-chapfold="${row.chapter}" data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="${esc(chapName(row.chapter))}, folded: ${ids.length} story mission${ids.length === 1 ? "" : "s"}${seen.size ? `, ${seen.size} side entr${seen.size === 1 ? "y" : "ies"}` : ""}. Show it">${ids.length} story mission${ids.length === 1 ? "" : "s"}${seen.size ? ` · ${seen.size} side entr${seen.size === 1 ? "y" : "ies"}` : ""}<div class="m">chapter folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
+          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" ${target ? `data-pathfold="${row.chapter}"` : `data-chapfold="${row.chapter}"`} data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="${esc(chapName(row.chapter))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show it">${counted(ids, seen)}<div class="m">chapter folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
         }
       }
       if (folded) { k++; continue; }
+      if (early.has(k)) {
+        if (k === Math.min(...early)) {
+          const rows = [...early].map(i => view[i]), ids = rows.flatMap(r => r.ids), seen = sideOfRows(rows);
+          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" data-pathfold="early" data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="Earlier in ${esc(chapShort(T))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show them">${counted(ids, seen)} before these<div class="m">folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
+        }
+        k++; continue;
+      }
       const spine = row.collapsed
         ? `<button class="node collapsed" data-run="${k}" data-first="${row.ids[0]}" data-last="${row.ids.at(-1)}">⋯ ${row.ids.length} story missions in a row ⋯<div class="m">tap to expand</div></button>`
         : row.ids.length > 1
@@ -732,6 +768,12 @@
       try { localStorage.setItem("foldedChapters", JSON.stringify([...foldedCh])); } catch {}
       render(view, { target, items, footer });
       document.querySelector(`#tree button.bandlabel[data-chapfold="${c}"]`)?.focus({ preventScroll: true });
+    });
+    tree.querySelectorAll("[data-pathfold]").forEach(b => b.onclick = () => {
+      const c = b.dataset.pathfold === "early" ? "early" : +b.dataset.pathfold;
+      pathOpen.has(c) ? pathOpen.delete(c) : pathOpen.add(c);
+      render(view, { target, items, footer });
+      document.querySelector(`#tree button.bandlabel[data-pathfold="${c}"]`)?.focus({ preventScroll: true });
     });
     tree.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
       hideOpt = !hideOpt; try { localStorage.setItem("hideOptional", hideOpt ? "1" : ""); } catch {}

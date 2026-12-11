@@ -67,10 +67,12 @@ npm run dev     # build + serve site/ locally
   (the next column peeks in, with a fade); lines inside it live in its own `svg.medges`.
   A line of two or more linked side entries straight off the timeline (a card with nested entries, or a merge block)
   shows folded as one `.gcell` named after their shared giver (else the entries that open it; `data-members` lists them), with "+" to open and
-  a "−" on its first card to fold it again (`openGroups`, until reload). Path views never fold. Story cards have a
+  a "−" on its first card to fold it again (`openGroups`, until reload). Path views never fold lines. Story cards have a
   more solid fill than side cards (`.node.story`), and side-entry lines are drawn fainter than the story spine.
   Chapter headings are buttons that fold the chapter to one card with its counts (`foldedChapters` in localStorage;
-  not in path views).
+  not in path views). Path views fold on their own (`pathOpen`, reset per target): each earlier chapter with two or
+  more missions in view is one card, and the target's chapter folds the rows before the mission just ahead of it (a
+  side target keeps only the mission it hangs off) when that's two or more missions; a tap or the heading opens them.
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
 - A sticky top bar on every page (on screens up to 720px it slides away while scrolling down and returns on scroll up): the logo (home link) and a small search that widens in use, then "Your progress"
   (chapter `#spoil` + optional last story mission played `#spoilm`), the "Time sensitive" switch (`#ts`), which toggles

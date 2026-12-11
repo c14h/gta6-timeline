@@ -1073,6 +1073,9 @@
     const reqs = [
       ...req.map(e => `<li>${e.chapterStart !== undefined ? `Available once <b>${esc(chapShort(e.chapterStart))}</b> begins (after ${mlink(e.from)})` : mlink(e.from)} ${statusTag(e.status, e.source)}${noteHTML(masked(M.get(e.from)) ? "" : e.note)}</li>`),
       ...(m.gates || []).map(g => `<li>${esc(g.event)} ${statusTag(g.status, g.source)}${noteHTML(g.note)}</li>`),
+      // restrictions while playing: one character only (both is the normal case and isn't mentioned), a time of day
+      ...(m.conditions?.characters?.length === 1 ? [`<li><b>${esc(m.conditions.characters[0])}</b> only</li>`] : []),
+      ...(m.conditions?.time ? [`<li>When: ${esc(m.conditions.time)}</li>`] : []),
     ];
     drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
       <div class="kicker">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
@@ -1090,9 +1093,8 @@
         ${sec("Requires", reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)")}
         ${m.start?.length ? sec("How to start", `<ul>${m.start.map(s => `<li>${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` ${statusTag("confirmed", s.source)}` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}</li>`).join("")}</ul>`) : ""}
         ${(() => { // the short facts share one band, a label beside each value
-          const kv = [["Starts with objective", m.objectives?.length && m.objectives.map(esc).join(" / ")], ["When", m.conditions?.time && esc(m.conditions.time)],
-            ["Given by", m.giver && esc(m.giver)], ["Playable as", m.conditions?.characters?.length && m.conditions.characters.map(esc).join(", ")],
-            ["Missable", m.missable && esc(m.missable === true ? "Yes" : m.missable)]].filter(([, v]) => v);
+          const kv = [["Starts with objective", m.objectives?.length && m.objectives.map(esc).join(" / ")],
+            ["Given by", m.giver && esc(m.giver)], ["Missable", m.missable && esc(m.missable === true ? "Yes" : m.missable)]].filter(([, v]) => v);
           return kv.length ? sec("Details", `<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`) : ""; })()}
         ${(() => { // the next story mission(s), then the side content this one opens up
           const list = es => `<ul>${es.map(e => `<li>${mlink(e.to)}</li>`).join("")}</ul>`;

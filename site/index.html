@@ -15,9 +15,8 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: radial-gradient(1200px 500px at 70% -10%, #3a1640 0%, transparent 60%), var(--bg); color: var(--text); font: 15px/1.45 var(--font); min-height: 100vh; }
   a { color: var(--teal); }
-  .bar { transition: transform .25s ease; }
   @media (max-width: 720px) { .bar.away { transform: translateY(-100%); } } /* phones: slid away while scrolling down (see the scroll handler); a wider window never hides it */
-  .bar { position: sticky; top: 0; z-index: 10; background: #110d1bdd; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { position: sticky; top: 0; z-index: 10; transition: transform .25s ease; background: #110d1bdd; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   /* sticky bar: logo and search on top, then "Your progress" chapter + mission and the Time sensitive switch */
   .barin { max-width: 980px; margin: 0 auto; padding: 10px 20px 8px; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
   .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; }
@@ -42,7 +41,7 @@
   .tools .btn { padding: 6px 12px; font-size: 13px; }
   .switch.teal input:checked + .sw { background: #2fe0d026; border-color: var(--teal); }
   .switch.teal input:checked + .sw::after { background: var(--teal); }
-  .tools .legend { left: auto; right: 0; }
+  .tools .legend { right: 0; }
   .tools .clearsel { margin-right: auto; border-color: var(--pink); }
   .tools .clearsel[hidden] { display: none; }
   /* Jason / Lucia: whose side content to show; teal while it filters */
@@ -68,7 +67,7 @@
     .nest { margin-left: 6px; padding-left: 8px; }
     .nest .nest .nest { margin-left: 2px; padding-left: 6px; }
   }
-  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 32px; }
+  main { max-width: 980px; margin: 0 auto; padding: 10px 20px 32px; }
   .search { position: relative; z-index: 2; } /* its suggestion list stays above the bar's switches, which are positioned too */
   .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
   .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #ff4fa333; }
@@ -84,7 +83,7 @@
   .key summary { list-style: none; }
   .key summary::-webkit-details-marker { display: none; }
   .key[open] summary { border-color: var(--pink); }
-  .legend { position: absolute; left: 0; top: calc(100% + 6px); max-width: calc(100vw - 24px); z-index: 15; width: 300px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 30px #0008; }
+  .legend { position: absolute; top: calc(100% + 6px); max-width: calc(100vw - 24px); z-index: 15; width: 300px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 30px #0008; }
   .legend i { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--teal); }
   .legend i.as { border-top: 2px dashed var(--assumed); }
   .legend i.dp { border-top: 2px dotted var(--pink); }
@@ -158,12 +157,10 @@
   /* an entry that needs two cards of the same list: they stack in a column, the entry sits in a column to their right
      and lines from each card meet it. On a narrow screen the block scrolls sideways (only the block, never the page),
      and a fade at the edge shows there's more. The padding keeps the done-badge from being clipped. */
-  .br.merge > .mcols { position: relative; display: flex; align-items: flex-start; gap: 28px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  .br.merge > .mcols { position: relative; display: flex; scroll-snap-type: x proximity; align-items: flex-start; gap: 28px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scrollbar-width: none; padding: 10px 10px 10px 0; margin: -10px -10px -10px 0; }
   .mcols::-webkit-scrollbar { display: none; }
-  .mcols > .mpar, .mcols > .mkid { flex: 1 0 150px; min-width: 150px; display: flex; flex-direction: column; gap: 8px; }
-  .mcols { scroll-snap-type: x proximity; }
-  .mcols > .mpar, .mcols > .mkid { scroll-snap-align: start; }
+  .mcols > .mpar, .mcols > .mkid { flex: 1 0 150px; min-width: 150px; display: flex; flex-direction: column; gap: 8px; scroll-snap-align: start; }
   /* phones: the left column leaves room for the right one to peek in, so it's clear the block scrolls */
   @media (max-width: 560px) { .br.merge > .mcols { gap: 18px; } .mcols > .mpar { flex: 0 0 calc(100% - 46px); min-width: 0; } }
   .mcols > svg.medges { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; opacity: .7; }
@@ -200,20 +197,24 @@
   .drawer ul { margin: 0; padding-left: 18px; }
   .drawer li + li { margin-top: 8px; }
   .drawer .sub2 { color: var(--muted); font-size: 13px; }
+  /* a label over a list ("Gone once this mission starts:") is a line of its own, with room above when a list precedes it */
+  .sec .sb > .sub2 { display: block; }
+  .sec .sb > ul + .sub2, .sec .sb > :not(ul):not(.sub2) + ul { margin-top: 8px; }
   .sec .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
   .sec .kv dt { color: var(--muted); }
   .sec .kv dd { margin: 0; }
   /* a claim's status: a book confirmed, ? disputed, ~ assumed; it links to the source when there is one */
-  .mk { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; vertical-align: 1px;
+  .mk { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; vertical-align: 1px;
     font: 700 12px/1 var(--font); text-decoration: none; }
   .mk.ok { background: #2fe0d022; color: var(--teal); }
   .mk.dp { background: #ff4fa322; color: var(--pink); }
   .mk.as { background: #6d5f8833; color: #c3b6dd; }
   a.mk:hover, a.mk:focus-visible { outline: 1px solid currentColor; }
+  a.mk::before { content: ""; position: absolute; inset: -4px; } /* a 28px tap target around the 20px mark */
+  .legend .mk { margin: 0 8px 0 3px; }
   .srcs { margin: 0; overflow-wrap: anywhere; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .sec:last-of-type + .actions { margin-top: 24px; }
-  .actions a { text-decoration: none; }
   /* top of the drawer: where this mission sits (story neighbours, or the steps of a side strand), with ← → */
   .where .nav { display: flex; gap: 6px; }
   .where .nav .btn { padding: 2px 12px; line-height: 1.2; }
@@ -240,7 +241,7 @@
   .sheet p { margin: 0 0 10px; }
   .spoillist { margin: 0 0 10px; padding-left: 18px; }
   .spoillist li { margin: 0 0 6px; }
-  .sheet .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .sheet .actions { margin-top: 14px; }
   .btn.primary { background: var(--pink); border-color: var(--pink); color: #14101d; font-weight: 600; }
   .controls.pulse { animation: pulse 1.2s ease-out 2; border-radius: 12px; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 #ff4fa3aa; } 100% { box-shadow: 0 0 0 12px #ff4fa300; } }
@@ -265,7 +266,6 @@
 
   /* landing */
   body:not(.is-home) #more { display: none; }
-  main { padding-top: 10px; }
   .is-home #summary { display: none; }
   .moremiss { text-align: center; margin: 6px 0 4px; }
   .moremiss .btn { border-style: dashed; color: var(--muted); }
@@ -314,6 +314,8 @@
           <span><i class="dp"></i>disputed (guides disagree)</span>
           <span><i class="it"></i>unlock (tool, app, feature)</span>
           <span><i class="tg"></i>dashed box: play these in any order</span>
+          <b>Details panel</b>
+          <span class="marks"></span>
         </div>
       </details>
   </div>
@@ -348,7 +350,8 @@
   const REPO = G.repo || "c14h/gta6-timeline";
   const M = new Map(G.missions.map(m => [m.id, m]));
   const I = new Map(G.items.map(i => [i.id, i]));
-  const chapName = c => c === 0 ? "Prologue" : `Chapter ${c}` + (G.chapters.find(x => x.chapter === c)?.name ? ` · ${G.chapters.find(x => x.chapter === c).name}` : "");
+  const chapTitle = new Map(G.chapters.map(x => [x.chapter, x.name]));
+  const chapName = c => c === 0 ? "Prologue" : `Chapter ${c}` + (chapTitle.get(c) ? ` · ${chapTitle.get(c)}` : "");
   const inE = new Map(), outE = new Map();
   for (const e of G.edges) { (inE.get(e.to) || inE.set(e.to, []).get(e.to)).push(e); (outE.get(e.from) || outE.set(e.from, []).get(e.from)).push(e); }
   const unlockedBy = new Map(); for (const e of G.itemEdges) (unlockedBy.get(e.to) || unlockedBy.set(e.to, []).get(e.to)).push(e.from);
@@ -365,6 +368,8 @@
     return src ? `<a class="mk ${cls}" href="${esc(src)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ic}</a>`
       : `<span class="mk ${cls}" role="img" title="${t}" aria-label="${t}">${ic}</span>`;
   };
+  document.querySelector(".legend .marks").outerHTML = ["confirmed: opens the source", "disputed: guides disagree", "assumed: not confirmed"]
+    .map(t => `<span>${statusTag(t.split(":")[0]).replace(/ role="img"/, ' aria-hidden="true"')}${t}</span>`).join("");
   // a drawer section: a band with a title bar
   const sec = (title, body) => `<section class="sec"><h4>${title}</h4><div class="sb">${body}</div></section>`;
   const chapShort = c => chapName(c).split(" · ")[0];
@@ -476,7 +481,12 @@
     q.setAttribute("aria-expanded", String(sugg.style.display === "block"));
     if (o[sel]) q.setAttribute("aria-activedescendant", o[sel].id); else q.removeAttribute("aria-activedescendant");
   }
-  q.addEventListener("input", () => { searchAll = false; suggest(); });
+  // the search stays wide while it holds text; emptying it on a path view (it holds the mission's name) goes back
+  q.addEventListener("input", () => {
+    searchAll = false; suggest();
+    q.closest(".search").classList.toggle("used", !!q.value);
+    if (!q.value && isPath(location.hash)) goBack();
+  });
   q.addEventListener("keydown", ev => {
     if (sugg.style.display !== "block") return;
     if (ev.key === "Escape") { sugg.style.display = "none"; mark(); return; }
@@ -488,7 +498,7 @@
     if (ev.target.closest("button[data-all]")) { ev.stopPropagation(); searchAll = true; suggest(); q.focus(); return; }
     const b = ev.target.closest("button[data-i]"); if (b) go(hits[+b.dataset.i]);
   });
-  // open the key popup toward whichever side has room
+  // a click elsewhere closes the suggestions and the Legend
   document.addEventListener("click", ev => {
     if (!ev.target.closest(".search") && sugg.style.display === "block") { sugg.style.display = "none"; mark(); }
     const key = document.querySelector(".key"); if (key.open && !ev.target.closest(".key")) key.open = false;
@@ -502,8 +512,6 @@
   // Time sensitive: switches to the "Before it's gone" list and back to the tree
   const ts = document.getElementById("ts");
   ts.onchange = () => { q.value = ""; location.hash = ts.checked ? "missables" : ""; };
-  // the search stays wide while it holds text
-  q.addEventListener("input", () => q.closest(".search").classList.toggle("used", !!q.value));
   const cutOf = new Map((G.cutoffs || []).map(c => [c.id, c]));
   // the other way round: side entries whose (safest) deadline is this mission, split by "before it starts" / "before it ends"
   const dueBy = new Map();
@@ -520,9 +528,8 @@
     const t = M.get(c.until), nm = missionRef(t, M.get(c.id)?.chapter);
     return short ? `until ${nm} ${c.at === "finish" ? "ends" : "starts"}` : `Until <b>${esc(nm)}</b> ${c.at === "finish" ? "is finished" : "starts"}`;
   };
-  const cutText = (c, short) => short
-    ? `⏳ ${cutWhen(c, true)}${c.status === "assumed" ? " (estimate)" : ""}${c.claims ? " · guides differ" : ""}`
-    : cutWhen(c);
+  // a card's deadline line
+  const cutText = c => `⏳ ${cutWhen(c, true)}${c.status === "assumed" ? " (estimate)" : ""}${c.claims ? " · guides differ" : ""}`;
 
   // ---- graph helpers ----
   function ancestors(id) {
@@ -550,13 +557,13 @@
     // disputed requirements don't place the card or show as "also needs" (the detail panel still lists them)
     const es = inE.get(id) || [], firm = es.filter(e => e.status !== "disputed");
     const ps = (firm.length ? firm : es).map(e => e.from);
-    const posOf = pid => storyPos.has(pid) ? storyPos.get(pid) : anchorOf(pid).pos;
+    const pidPos = pid => storyPos.has(pid) ? storyPos.get(pid) : anchorOf(pid).pos;
     // how far down a side line a requirement sits (0 for a story mission), so a tie goes to the deeper one: a card that
     // needs both steps 2 and 3 of a strand hangs under step 3, not beside it
     const depthOf = pid => storyPos.has(pid) ? 0 : anchorOf(pid).depth + 1;
     let best = null;
-    for (const pid of ps) if (!best || posOf(pid) > posOf(best) || (posOf(pid) === posOf(best) && !storyPos.has(pid) && depthOf(pid) >= depthOf(best))) best = pid;
-    const a = { parent: best, pos: best ? posOf(best) : -1, depth: best ? depthOf(best) : 0, also: ps.filter(x => x !== best) };
+    for (const pid of ps) if (!best || pidPos(pid) > pidPos(best) || (pidPos(pid) === pidPos(best) && !storyPos.has(pid) && depthOf(pid) >= depthOf(best))) best = pid;
+    const a = { parent: best, pos: best ? pidPos(best) : -1, depth: best ? depthOf(best) : 0, also: ps.filter(x => x !== best) };
     anchorMemo.set(id, a); return a;
   }
 
@@ -634,13 +641,13 @@
     const cls = ["node", m.type === "story" ? "story" : "", id === target ? "target" : "", sp ? "spoiler" : "", m.type !== "story" ? `side ${cutOf.has(id) ? "av-miss" : m.open ? "av-open" : "av-unknown"}` : ""].join(" ");
     const c = cutOf.get(id), due = m.type === "story" ? dueOf(id) : null;
     const meta = m.type === "story" ? `${esc(chapShort(m.chapter))} · #${m.order}${!sp && m.objectives?.length ? " · " + esc(m.objectives[0]) : ""}` : `${esc(chapShort(m.chapter))}${m.giver && !sp ? " · " + esc(m.giver) : ""}${!sp && m.conditions?.characters?.length === 1 ? " · " + esc(m.conditions.characters[0]) + " only" : ""}`;
-    return `<button class="${cls}" data-id="${id}"><div class="t">${m.type !== "story" ? `<span class="ti" title="${TYPE_NAME[m.type]}" aria-label="${TYPE_NAME[m.type]}">${TYPE_ICON[m.type]}</span>` : ""}${esc(sp ? "Hidden mission name" : m.title)}</div><div class="m">${meta}</div>${c && !sp ? `<div class="cut">${esc(cutText(c, true))}</div>` : ""}${due && !sp ? `<div class="due" title="Side content that's gone once this mission ${due.start.length ? "starts" : "ends"}">⏳ ${due.start.length + due.finish.length} to do before this</div>` : ""}</button>`;
+    return `<button class="${cls}" data-id="${id}"><div class="t">${m.type !== "story" ? `<span class="ti" title="${TYPE_NAME[m.type]}" aria-label="${TYPE_NAME[m.type]}">${TYPE_ICON[m.type]}</span>` : ""}${esc(sp ? "Hidden mission name" : m.title)}</div><div class="m">${meta}</div>${c && !sp ? `<div class="cut">${esc(cutText(c))}</div>` : ""}${due && !sp ? `<div class="due" title="Side content that's gone once this mission ${due.start.length ? "starts" : "ends"}">⏳ ${due.start.length + due.finish.length} to do before this</div>` : ""}</button>`;
   }
 
   const openGroups = new Set();
-  let hideOpt = (() => { try { return localStorage.getItem("hideOptional") === "1"; } catch { return false; } })();
+  let hideOpt = store.get("hideOptional") === "1";
   // chapters folded to one card from their heading (not in path views); kept across visits
-  const foldedCh = new Set((() => { try { const v = JSON.parse(localStorage.getItem("foldedChapters")); return Array.isArray(v) ? v : []; } catch { return []; } })());
+  const foldedCh = new Set((() => { try { const v = JSON.parse(store.get("foldedChapters")); return Array.isArray(v) ? v : []; } catch { return []; } })());
   // path views fold what comes long before the target: earlier chapters to one card each, and in the target's own
   // chapter the story before the mission just ahead of it. A tap opens each (pathOpen: chapter numbers and "early"),
   // until another target is shown.
@@ -691,18 +698,17 @@
       // data-members lets an add-on (the personal tracker) mark a folded line whose entries are all done
       return `<div class="br"><button class="node side gcell ${av}${hid ? " spoiler" : ""}" data-gid="${roots[0]}" data-grp="${esc(key)}" data-members="${ids.join(" ")}" aria-expanded="false"><div class="t">${types.length === 1 ? `<span class="ti" aria-hidden="true">${TYPE_ICON[types[0]]}</span>` : ""}${esc(name)}</div><div class="m">${ids.length} linked missions${!hid && giver && roots.length === 1 ? ` · starts with ${esc(M.get(roots[0]).title)}` : ""}</div>${due ? `<div class="cut">⏳ ${due} with a deadline</div>` : ""}<span class="plus" aria-hidden="true">+</span></button></div>`;
     };
-    // the side entries hanging off a chapter's rows, nested ones included
-    const sideOf = ch => {
-      const seen = new Set(), walk = id => { for (const c of children.get(id) || []) if (!seen.has(c)) { seen.add(c); walk(c); } };
-      view.filter(r => r.chapter === ch).forEach(r => { r.ids.forEach(walk); if (r.starts) walk(r.starts); });
-      return seen;
-    };
+    // the side entries hanging off some rows (or a chapter's rows), nested ones included
     const sideOfRows = rows => {
       const seen = new Set(), walk = id => { for (const c of children.get(id) || []) if (!seen.has(c)) { seen.add(c); walk(c); } };
       rows.forEach(r => { r.ids.forEach(walk); if (r.starts) walk(r.starts); });
       return seen;
     };
+    const sideOf = ch => sideOfRows(view.filter(r => r.chapter === ch));
     const counted = (ids, seen) => `${ids.length} story mission${ids.length === 1 ? "" : "s"}${seen.size ? ` · ${seen.size} side entr${seen.size === 1 ? "y" : "ies"}` : ""}`;
+    // a folded chapter, or a path view's folded early rows: one card that opens them (attr says which), named for
+    // screen readers; data-ids lets the lines that reach those missions end at the card
+    const foldedLane = (attr, ids, title, label, sub) => `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" ${attr} data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="${label}">${title}<div class="m">${sub}</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
     // path view: T is the chapter of the story mission the target is (or hangs off); early = the rows of T before the
     // one just ahead of it (a side target keeps only the mission it hangs off), folded when that's two or more missions
     let T = null, early = new Set(), earlyAll = new Set();
@@ -727,18 +733,20 @@
         lastCh = row.chapter;
         // path view: earlier chapters fold (data-pathfold); the target's chapter folds its early part, if it has one
         const pk = canFold ? row.chapter : row.chapter === T && earlyAll.size ? "early" : null;
+        // the target chapter's heading opens and folds only its early rows, so its name says so
+        const earlyName = pk === "early" ? ` aria-label="${esc(chapName(row.chapter))}: ${early.size ? "show" : "fold"} the earlier missions"` : "";
         html += target && pk === null ? `<div class="bandlabel">${esc(chapName(row.chapter))}</div>`
-          : `<button class="bandlabel" ${target ? `data-pathfold="${pk}"` : `data-chapfold="${row.chapter}"`} aria-expanded="${pk === "early" ? !early.size : !folded}"><span class="chev" aria-hidden="true"></span>${esc(chapName(row.chapter))}</button>`;
+          : `<button class="bandlabel" ${target ? `data-pathfold="${pk}"` : `data-chapfold="${row.chapter}"`} aria-expanded="${pk === "early" ? !early.size : !folded}"${earlyName}><span class="chev" aria-hidden="true"></span>${esc(chapName(row.chapter))}</button>`;
         if (folded) {
           const ids = view.filter(r => r.chapter === row.chapter).flatMap(r => r.ids), seen = sideOf(row.chapter);
-          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" ${target ? `data-pathfold="${row.chapter}"` : `data-chapfold="${row.chapter}"`} data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="${esc(chapName(row.chapter))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show it">${counted(ids, seen)}<div class="m">chapter folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
+          html += foldedLane(target ? `data-pathfold="${row.chapter}"` : `data-chapfold="${row.chapter}"`, ids, counted(ids, seen), `${esc(chapName(row.chapter))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show it`, "chapter folded · tap to show");
         }
       }
       if (folded) { k++; continue; }
       if (early.has(k)) {
         if (k === Math.min(...early)) {
           const rows = [...early].map(i => view[i]), ids = rows.flatMap(r => r.ids), seen = sideOfRows(rows);
-          html += `<div class="lane${lane ? "" : " single"}"><div class="spine"><button class="node collapsed" data-pathfold="early" data-ids="${ids.join(" ")}" aria-expanded="false" aria-label="Earlier in ${esc(chapShort(T))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show them">${counted(ids, seen)} before these<div class="m">folded · tap to show</div></button></div>${lane ? `<div class="branches"></div>` : ""}</div>`;
+          html += foldedLane(`data-pathfold="early"`, ids, `Earlier: ${counted(ids, seen)}`, `Earlier in ${esc(chapShort(T))}, folded: ${counted(ids, seen).replace(" · ", ", ")}. Show them`, "folded · tap to show");
         }
         k++; continue;
       }
@@ -760,23 +768,19 @@
     }
     if (items.length) html += `<div class="bandlabel">Unlocks</div><div class="lane single"><div class="spine">${items.map(i => `<button class="node item${itemMasked(i) ? " spoiler" : ""}" data-item="${i}"><div class="t">${esc(itemMasked(i) ? "Hidden item name" : I.get(i).name)}</div><div class="m">${esc(I.get(i).kind)}</div></button>`).join("")}</div></div>`;
     tree.innerHTML = html + footer + `<svg class="edges"></svg>`;
-    tree.querySelectorAll("[data-run]").forEach(b => b.onclick = () => { const ch = view.children; view = view.flatMap((r, i) => i === +b.dataset.run ? r.ids.map((id, j) => ({ chapter: r.chapter, ids: [id], ...(j === 0 && r.starts && { starts: r.starts }) })) : [r]); view.children = ch; window.__last = [view, { target, items, footer }]; render(view, { target, items, footer }); });
-    tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
-    tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
-    tree.querySelectorAll("[data-chapfold]").forEach(b => b.onclick = () => {
-      const c = +b.dataset.chapfold; foldedCh.has(c) ? foldedCh.delete(c) : foldedCh.add(c);
-      try { localStorage.setItem("foldedChapters", JSON.stringify([...foldedCh])); } catch {}
+    tree.querySelectorAll("[data-run]").forEach(b => b.onclick = () => { const ch = view.children; view = view.flatMap((r, i) => i === +b.dataset.run ? r.ids.map((id, j) => ({ chapter: r.chapter, ids: [id], ...(j === 0 && r.starts && { starts: r.starts }) })) : [r]); view.children = ch; if (target) pathOpen.add("early"); window.__last = [view, { target, items, footer }]; render(view, { target, items, footer }); });
+    // a chapter heading or folded card: toggle it in its set, re-render, keep the focus on the heading
+    const foldToggle = (attr, set, save) => tree.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => {
+      const v = b.getAttribute(attr), c = v === "early" ? v : +v;
+      set.has(c) ? set.delete(c) : set.add(c);
+      if (save) save();
       render(view, { target, items, footer });
-      document.querySelector(`#tree button.bandlabel[data-chapfold="${c}"]`)?.focus({ preventScroll: true });
+      document.querySelector(`#tree button.bandlabel[${attr}="${v}"]`)?.focus({ preventScroll: true });
     });
-    tree.querySelectorAll("[data-pathfold]").forEach(b => b.onclick = () => {
-      const c = b.dataset.pathfold === "early" ? "early" : +b.dataset.pathfold;
-      pathOpen.has(c) ? pathOpen.delete(c) : pathOpen.add(c);
-      render(view, { target, items, footer });
-      document.querySelector(`#tree button.bandlabel[data-pathfold="${c}"]`)?.focus({ preventScroll: true });
-    });
+    foldToggle("data-chapfold", foldedCh, () => store.set("foldedChapters", JSON.stringify([...foldedCh])));
+    foldToggle("data-pathfold", pathOpen);
     tree.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
-      hideOpt = !hideOpt; try { localStorage.setItem("hideOptional", hideOpt ? "1" : ""); } catch {}
+      hideOpt = !hideOpt; store.set("hideOptional", hideOpt ? "1" : "");
       const y = b.getBoundingClientRect().top, lane = [...tree.querySelectorAll(":scope > .lane")].indexOf(b.closest(".lane"));
       render(view, { target, items, footer });
       // keep the same chapter under the pointer, and the focus on its toggle
@@ -810,12 +814,17 @@
     tree.querySelectorAll("[data-item]").forEach(el => pos.set("item:" + el.dataset.item, el.getBoundingClientRect()));
     tree.querySelectorAll("[data-ids]").forEach(el => { const r = el.getBoundingClientRect(); el.dataset.ids.split(" ").forEach(id => pos.set(id, r)); });
     const at = (id, end) => pos.get(id) || pos.get(end ? "runend:" + id : "run:" + id);
+    const strokeOf = cls => cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : cls === "it" ? `stroke="#ffb347"` : `stroke="#2fe0d0"`;
+    // a story line: straight down out of one card into the next
     const line = (a, b, cls) => {
       if (!a || !b) return "";
       const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top, x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top, my = (y1 + y2) / 2;
-      const style = cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : cls === "it" ? `stroke="#ffb347"` : `stroke="#2fe0d0"`;
-      return `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke-width="2" ${style}/>`;
+      return `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke-width="2" ${strokeOf(cls)}/>`;
     };
+    // a side line: sideways out of a card's right edge into the next card's left edge
+    const hcurve = (x1, y1, x2, y2) => { const xm = (x1 + x2) / 2; return `M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`; };
+    // under a parent card: down its left edge (px), then a rounded turn right into the child at (x2, y2)
+    const elbowD = (px, pyBottom, x2, y2) => { const x1 = px + Math.max(3, Math.min(12, (x2 - px) / 2)), r = Math.min(8, x2 - x1); return `M${x1},${pyBottom} V${y2 - r} Q${x1},${y2} ${x1 + r},${y2} H${x2}`; };
     const shown = new Set(view.flatMap(r => r.ids)), grp = new Map();
     tree.querySelectorAll("[data-group]").forEach(g => { const r = g.getBoundingClientRect(); g.querySelectorAll("[data-id]").forEach(el => grp.set(el.dataset.id, r)); });
     let p = "";
@@ -831,14 +840,12 @@
     // side entries: connect each card to what it hangs off (a story mission, the chapter start or a parent side entry)
     const styleOf = (from, to) => { const e = (inE.get(to) || []).find(x => x.from === from); return !e ? "as" : e.status === "disputed" ? "dp" : e.inferred ? "as" : "ok"; };
     const spineNode = tree.querySelector(".spine .node:not(.collapsed)"), spineX = spineNode ? spineNode.getBoundingClientRect().left + spineNode.getBoundingClientRect().width / 2 - box.left : null;
-    const pathTag = (d, cls) => `<path d="${d}" fill="none" stroke-width="2" stroke-opacity=".6" ${cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : `stroke="#2fe0d0"`}/>`;
+    const pathTag = (d, cls) => `<path d="${d}" fill="none" stroke-width="2" stroke-opacity=".6" ${strokeOf(cls)}/>`;
     const side = (d, cls) => p += pathTag(d, cls);
     // under a parent side entry: an elbow down the parent's left edge (o = the origin of the coordinates)
     const elbow = (el, o) => {
       const c = el.getBoundingClientRect(), pEl = el.parentElement.parentElement.parentElement.querySelector(":scope > [data-id]"), pr = pEl.getBoundingClientRect();
-      const x2 = c.left - o.x, y2 = c.top + 22 - o.y, px = pr.left - o.x;
-      const x1 = px + Math.max(3, Math.min(12, (x2 - px) / 2)), r = Math.min(8, x2 - x1);
-      return pathTag(`M${x1},${pr.bottom - o.y} V${y2 - r} Q${x1},${y2} ${x1 + r},${y2} H${x2}`, styleOf(pEl.dataset.id, el.dataset.id));
+      return pathTag(elbowD(pr.left - o.x, pr.bottom - o.y, c.left - o.x, c.top + 22 - o.y), styleOf(pEl.dataset.id, el.dataset.id));
     };
     tree.querySelectorAll(".branches .br > [data-id], .branches .br > [data-gid]").forEach(el => {
       const id = el.dataset.id || el.dataset.gid, c = el.getBoundingClientRect(), sc = el.closest(".mcols");
@@ -850,8 +857,7 @@
       const x2 = Math.max(c.left, sc ? sc.getBoundingClientRect().left : -Infinity) - box.left, y2 = c.top + 22 - box.top;
       if (holder.classList.contains("nest")) {
         const pEl = holder.parentElement.querySelector(":scope > [data-id]"), pr = pEl.getBoundingClientRect();
-        const x1 = pr.left - box.left + Math.max(3, Math.min(12, (x2 - (pr.left - box.left)) / 2)), r = Math.min(8, x2 - x1);
-        side(`M${x1},${pr.bottom - box.top} V${y2 - r} Q${x1},${y2} ${x1 + r},${y2} H${x2}`, styleOf(pEl.dataset.id, id));
+        side(elbowD(pr.left - box.left, pr.bottom - box.top, x2, y2), styleOf(pEl.dataset.id, id));
       } else if (holder.classList.contains("starts")) {   // "available once chapter N begins": branch off the timeline
         const a = anchorOf(id).parent, lbl = (holder.querySelector(":scope > .startlabel") || holder).getBoundingClientRect();
         const sp = holder.closest(".lane").querySelector(":scope > .spine > *");
@@ -873,12 +879,11 @@
         const a = anchorOf(id).parent, s = holder.closest(".lane").querySelector(":scope > .spine > *").getBoundingClientRect();
         const sx = s.left + s.width / 2 - box.left, sb = s.bottom - box.top;
         if (y2 > sb + 12) { side(`M${sx},${sb} V${y2 - 10} Q${sx},${y2} ${sx + 10},${y2} H${x2}`, styleOf(a, id)); return; }
-        const ar = pos.get(a) || s, x1 = ar.right - box.left, y1 = ar.top + Math.min(ar.height / 2, 30) - box.top, xm = (x1 + x2) / 2;
-        side(`M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`, styleOf(a, id));
+        const ar = pos.get(a) || s;
+        side(hcurve(ar.right - box.left, ar.top + Math.min(ar.height / 2, 30) - box.top, x2, y2), styleOf(a, id));
       } else {                                            // beside its story mission
         const a = anchorOf(id).parent, ar = pos.get(a); if (!ar) return;
-        const x1 = ar.right - box.left, y1 = ar.top + Math.min(ar.height / 2, 30) - box.top, xm = (x1 + x2) / 2;
-        side(`M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`, styleOf(a, id));
+        side(hcurve(ar.right - box.left, ar.top + Math.min(ar.height / 2, 30) - box.top, x2, y2), styleOf(a, id));
       }
     });
     for (const e of G.itemEdges) if (items.includes(e.to)) p += line(any.get(e.from) || at(e.from, true), pos.get("item:" + e.to), "it");
@@ -890,8 +895,8 @@
         const k = el.getBoundingClientRect(), kid = el.dataset.id, a = anchorOf(kid);
         for (const pid of [a.parent, ...a.also]) {
           const pe = sc.querySelector(`:scope > .mpar > .br > [data-id="${pid}"]`); if (!pe) continue;
-          const r = pe.getBoundingClientRect(), x1 = r.right - o.x, y1 = r.top + Math.min(r.height / 2, 30) - o.y, x2 = k.left - o.x, y2 = k.top + 22 - o.y, xm = (x1 + x2) / 2;
-          q += pathTag(`M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`, styleOf(pid, kid));
+          const r = pe.getBoundingClientRect();
+          q += pathTag(hcurve(r.right - o.x, r.top + Math.min(r.height / 2, 30) - o.y, k.left - o.x, k.top + 22 - o.y), styleOf(pid, kid));
         }
       });
       sc.querySelectorAll(".nest > .br > [data-id]").forEach(el => { q += elbow(el, o); });
@@ -977,8 +982,6 @@
     document.getElementById("summary").innerHTML = `<div class="summary"><h2>⏳ Before it's gone${limit() < 99 ? ` (your progress: ${esc(limitText())})` : ""}</h2><p>Side missions, encounters and items that disappear as the story moves on, grouped by the mission that closes them. GTA 6 has no mission replay, so make a manual save before each cutoff.</p></div>`;
     const tree = document.getElementById("tree");
     tree.innerHTML = (html || `<p class="empty">Nothing missable recorded up to ${esc(limitText())} yet.</p>`) + charNote(off) + hiddenNote(cut, ["entry", "entries"]);
-    tree.querySelectorAll("[data-id]").forEach(b => b.onclick = () => openMission(b.dataset.id));
-    tree.querySelectorAll("[data-item]").forEach(b => b.onclick = () => openItem(b.dataset.item));
     window.__last = null;
   }
 
@@ -1119,30 +1122,38 @@
       ...(m.conditions?.characters?.length === 1 ? [`<li><b>${esc(m.conditions.characters[0])}</b> only</li>`] : []),
       ...(m.conditions?.time ? [`<li>When: ${esc(m.conditions.time)}</li>`] : []),
     ];
+    const ul = (xs, f) => `<ul>${xs.map(x => `<li>${f(x)}</li>`).join("")}</ul>`;
+    // when it's available: its deadline claims, or "not missable" with any claims against that, or unknown
+    const availHTML = cut ? sec("⏳ Available", cut.claims
+        ? ul(cut.claims, c => `${cutWhen({ ...c, id: cut.id })}${!c.never && c.until === cut.until && c.at === cut.at && c.status === cut.status ? " <b>← safest deadline</b>" : ""} ${statusTag(c.status, c.source)}${cutNote(c)}`)
+        : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${cutNote(cut)}`)
+      : m.type === "story" ? "" : sec("Available", `From ${esc(limitLabel(m.chapter))} on · ${m.open
+        ? `<b class="okline">not missable</b> ${statusTag(m.open.status, m.open.source)}${noteHTML(m.open.note)}${m.open.claims ? ul(m.open.claims.filter(c => !c.never), c => `${cutWhen({ ...c, id })} ${statusTag(c.status, c.source)}${cutNote(c)}`) : ""}`
+        : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <button class="linkbtn" data-contrib="both" data-mission="${id}">Tell us</button>.</span>`}`);
+    // side content that's gone once this mission starts or is finished
+    const d = dueOf(id);
+    const dueHTML = !d ? "" : sec("⏳ Do these first", `${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${ul(d.start, mlink)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${ul(d.finish, mlink)}` : ""}`);
+    const startHTML = !m.start?.length ? "" : sec("How to start", ul(m.start, s => `${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` ${statusTag("confirmed", s.source)}` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}`));
+    // the short facts share one band, a label beside each value
+    const kv = [["Starts with objective", m.objectives?.length && m.objectives.map(esc).join(" / ")],
+      ["Given by", m.giver && esc(m.giver)], ["Missable", m.missable && esc(m.missable === true ? "Yes" : m.missable)]].filter(([, v]) => v);
+    const detailsHTML = kv.length ? sec("Details", `<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`) : "";
+    // the next story mission(s), then the side content this one opens up
+    const st = next.filter(e => M.get(e.to).type === "story"), sd = next.filter(e => M.get(e.to).type !== "story");
+    const nextHTML = (st.length ? sec("Leads to", ul(st, e => mlink(e.to))) : "") + (sd.length ? sec("Opens up", ul(sd, e => mlink(e.to))) : "");
+    const unHTML = !un.length ? "" : sec("Unlocks", ul(un, u => `<button class="linkbtn" data-unlock="${u}">${esc(itemMasked(u) ? "Hidden item" : I.get(u).name)}</button>`));
     drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
       <div class="kicker">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
       <h3>${esc(m.title)}</h3>
       ${m.aka?.length ? `<div class="aka">also: ${m.aka.map(esc).join(", ")}</div>` : ""}
       ${whereHTML(id)}
-        ${cut ? sec("⏳ Available", cut.claims
-          ? `<ul>${cut.claims.map(c => `<li>${cutWhen({ ...c, id: cut.id })}${!c.never && c.until === cut.until && c.at === cut.at && c.status === cut.status ? " <b>← safest deadline</b>" : ""} ${statusTag(c.status, c.source)}${cutNote(c)}</li>`).join("")}</ul>`
-          : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${cutNote(cut)}`)
-        : m.type === "story" ? "" : sec("Available", `From ${esc(limitLabel(m.chapter))} on · ${m.open
-          ? `<b class="okline">not missable</b> ${statusTag(m.open.status, m.open.source)}${noteHTML(m.open.note)}${m.open.claims ? `<ul>${m.open.claims.filter(c => !c.never).map(c => `<li>${cutWhen({ ...c, id })} ${statusTag(c.status, c.source)}${cutNote(c)}</li>`).join("")}</ul>` : ""}`
-          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <button class="linkbtn" data-contrib="both" data-mission="${id}">Tell us</button>.</span>`}`)}
-        ${(() => { const d = dueOf(id); if (!d) return ""; const li = l => `<ul>${l.map(x => `<li>${mlink(x)}</li>`).join("")}</ul>`;
-          return sec("⏳ Do these first", `${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${li(d.start)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${li(d.finish)}` : ""}`); })()}
+        ${availHTML}
+        ${dueHTML}
         ${sec("Requires", reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)")}
-        ${m.start?.length ? sec("How to start", `<ul>${m.start.map(s => `<li>${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` ${statusTag("confirmed", s.source)}` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}</li>`).join("")}</ul>`) : ""}
-        ${(() => { // the short facts share one band, a label beside each value
-          const kv = [["Starts with objective", m.objectives?.length && m.objectives.map(esc).join(" / ")],
-            ["Given by", m.giver && esc(m.giver)], ["Missable", m.missable && esc(m.missable === true ? "Yes" : m.missable)]].filter(([, v]) => v);
-          return kv.length ? sec("Details", `<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`) : ""; })()}
-        ${(() => { // the next story mission(s), then the side content this one opens up
-          const list = es => `<ul>${es.map(e => `<li>${mlink(e.to)}</li>`).join("")}</ul>`;
-          const st = next.filter(e => M.get(e.to).type === "story"), side = next.filter(e => M.get(e.to).type !== "story");
-          return (st.length ? sec("Leads to", list(st)) : "") + (side.length ? sec("Opens up", list(side)) : ""); })()}
-        ${un.length ? sec("Unlocks", `<ul>${un.map(u => `<li><button class="linkbtn" data-unlock="${u}">${esc(itemMasked(u) ? "Hidden item" : I.get(u).name)}</button></li>`).join("")}</ul>`) : ""}
+        ${startHTML}
+        ${detailsHTML}
+        ${nextHTML}
+        ${unHTML}
         ${m.notes ? sec("Notes", esc(m.notes)) : ""}
         ${sec("Sources", sourceList(m.sources))}
       <div class="actions">
@@ -1211,9 +1222,13 @@
   // a new view starts at the top (reveals and the unblur button re-render in place instead)
   addEventListener("hashchange", () => { peek = false; if (!isPath(location.hash)) backHash = location.hash; route(); window.scrollTo({ top: 0 }); });
   document.querySelector(".tools .clearsel").onclick = goBack;
-  // emptying the search box on a path view (it holds the mission's name) also goes back
-  q.addEventListener("input", () => { if (!q.value && isPath(location.hash)) goBack(); });
-  document.getElementById("tree").addEventListener("click", ev => { const b = ev.target.closest("[data-peek]"); if (b) { peek = b.dataset.peek === "1"; route(); } });
+  // every view's cards open the drawer through this one listener (render() wires only the fold buttons)
+  document.getElementById("tree").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-id], [data-item], [data-peek]"); if (!b) return;
+    if (b.dataset.id) openMission(b.dataset.id);
+    else if (b.dataset.item) openItem(b.dataset.item);
+    else { peek = b.dataset.peek === "1"; route(); }
+  });
   route();
   // first visit: say that the map is full of spoilers and how "Your progress" keeps them down (once per browser)
   if (!store.get("seenSpoilerNote")) {

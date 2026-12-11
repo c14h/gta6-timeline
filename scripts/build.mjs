@@ -138,8 +138,10 @@ for (const c of spine) {
   }
 }
 for (const m of missions) if (m.type === "story" && !chapterOf.has(m.id)) err(m.file, `story mission isn't listed in ${storyFile}`);
-const lastStoryOf = new Map(); // chapter -> its last story mission
-for (const id of storyOrder) lastStoryOf.set(chapterOf.get(id), id);
+const firstStoryOf = new Map(), lastStoryOf = new Map(); // chapter -> its first / last story mission
+for (const id of storyOrder) { const c = chapterOf.get(id); if (!firstStoryOf.has(c)) firstStoryOf.set(c, id); lastStoryOf.set(c, id); }
+const storyIdx = new Map(storyOrder.map((id, i) => [id, i]));
+const prevChapter = (c) => chapterNums[chapterNums.indexOf(c) - 1];
 
 // ---------- requirements -> edges ----------
 const edges = [];
@@ -159,7 +161,7 @@ for (const m of missions) {
     if (r.mission !== undefined && !byId.has(r.mission)) { err(f, `requires unknown mission \`${r.mission}\``); continue; }
     if (r.chapter !== undefined && !chapterNums.includes(r.chapter)) { err(f, `requires unknown chapter ${r.chapter}`); continue; }
     // "once chapter N begins" = after the previous chapter's last story mission, so the first chapter can't be used
-    if (r.chapter !== undefined && !lastStoryOf.has(chapterNums[chapterNums.indexOf(r.chapter) - 1])) { err(f, `\`chapter: ${r.chapter}\` is the start of the game: require the first story mission instead`); continue; }
+    if (r.chapter !== undefined && !lastStoryOf.has(prevChapter(r.chapter))) { err(f, `\`chapter: ${r.chapter}\` is the start of the game: require the first story mission instead`); continue; }
     if (r.event !== undefined && (typeof r.event !== "string" || !r.event.trim())) { err(f, "`event:` must describe what has to happen"); continue; }
     list.push({ ...r, status });
   }
@@ -180,7 +182,7 @@ for (const m of missions) {
     if (r.mission) edges.push({ from: r.mission, ...edgeOf(r, m.id) });
     else if (r.chapter !== undefined) {
       // "available once chapter N begins" = after the previous chapter's last story mission
-      const prev = chapterNums[chapterNums.indexOf(r.chapter) - 1];
+      const prev = prevChapter(r.chapter);
       if (prev !== undefined && lastStoryOf.has(prev)) edges.push({ from: lastStoryOf.get(prev), ...edgeOf(r, m.id), chapterStart: r.chapter });
     } else (gates.get(m.id) ?? gates.set(m.id, []).get(m.id)).push({ event: r.event, status: r.status, source: r.source, note: r.note });
   }
@@ -213,9 +215,6 @@ for (const it of items) if (!itemEdges.some((e) => e.to === it.id)) err(it.file,
 // cutoffs: when side content stops being available. One claim, or a list of competing claims;
 // the earliest undisputed one is the deadline the site shows.
 const cutoffs = [];
-const firstStoryOf = new Map(); // chapter -> its first story mission
-for (const id of [...storyOrder].reverse()) firstStoryOf.set(chapterOf.get(id), id);
-const storyIdx = new Map(storyOrder.map((id, i) => [id, i]));
 for (const m of missions) {
   if (m.cutoff === undefined) continue;
   const f = m.file;
@@ -293,10 +292,9 @@ function commitId() {
 }
 
 if (!CHECK_ONLY) {
-  const pos = new Map(storyOrder.map((id, i) => [id, i]));
   // per chapter: story missions in play order, then side content by title
   const sorted = [...missions].sort((a, b) => chapterFor(a.id) - chapterFor(b.id)
-    || (pos.has(a.id) ? pos.get(a.id) : Infinity) - (pos.has(b.id) ? pos.get(b.id) : Infinity)
+    || (storyIdx.get(a.id) ?? Infinity) - (storyIdx.get(b.id) ?? Infinity)
     || a.title.localeCompare(b.title));
   const strip = ({ requires, cutoff, ...rest }) => rest;
   const graph = {
@@ -308,7 +306,7 @@ if (!CHECK_ONLY) {
     missions: sorted.map((m) => ({
       ...strip(m),
       chapter: chapterFor(m.id),
-      order: pos.has(m.id) ? pos.get(m.id) + 1 : null,
+      order: storyIdx.has(m.id) ? storyIdx.get(m.id) + 1 : null,
       ...(gates.has(m.id) && { gates: gates.get(m.id) }),
     })),
     items, edges, itemEdges, cutoffs,

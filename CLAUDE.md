@@ -71,9 +71,12 @@ npm run dev     # build + serve site/ locally
   more solid fill than side cards (`.node.story`), and side-entry lines are drawn fainter than the story spine.
   Chapter headings are buttons that fold the chapter to one card with its counts (`foldedChapters` in localStorage;
   not in path views). Path views fold on their own (`pathOpen`, reset per target): each earlier chapter with two or
-  more missions in view is one card, and the target's chapter folds the rows before the mission just ahead of it (a
-  side target keeps only the mission it hangs off) when that's two or more missions; a tap or the heading opens them.
+  more missions in view is one card, and the chapter of the story mission the target is or hangs off folds the rows
+  before the mission just ahead of it (a side target keeps only the mission it hangs off; for a chapter-start entry
+  that's the previous chapter's last mission) when that's two or more missions; a tap or the heading opens them.
 - Edge styles: confirmed = solid teal, assumed = dashed, disputed = dotted pink.
+- Card clicks in every view go through one listener on `#tree` (`data-id`, `data-item`, `data-peek`); `render()` wires
+  only the fold buttons. Settings go through `store` (it falls back to memory where localStorage throws).
 - A sticky top bar on every page (on screens up to 720px it slides away while scrolling down and returns on scroll up): the logo (home link) and a small search that widens in use, then "Your progress"
   (chapter `#spoil` + optional last story mission played `#spoilm`), the "Time sensitive" switch (`#ts`), which toggles
   the `#missables` view, and the character dropdown (`#who`: Jason & Lucia, Jason or Lucia, stored as `who`): picking one hides
@@ -103,7 +106,7 @@ npm run dev     # build + serve site/ locally
 - A mission drawer starts with where it sits (`whereHTML`): story missions show their number with ← → buttons, side
   entries in a strand (joined by undisputed side-to-side links, `strandOf`) also list its steps.
 - Below that, each drawer section is a full-width band with a title bar (`sec()`), in four font sizes (24/15/13/12).
-  A claim's status shows as one mark (`statusTag`: a book icon for confirmed, ? disputed, ~ assumed; not ✓, which reads as done) that links to its source.
+  A claim's status shows as one mark (`statusTag`: a book icon for confirmed, ? disputed, ~ assumed; not ✓, which reads as done) that links to its source; the Legend lists the three.
   "Leads to" lists the next story mission(s), "Opens up" the side content it opens. Empty sections are left out; short facts (giver, objective, missable) share one "Details" band.
   "Requires" also lists restrictions while playing: "<Character> only" when just one can do it (both is normal and
   isn't mentioned), and the time of day.

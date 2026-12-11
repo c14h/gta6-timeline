@@ -1,0 +1,27 @@
+id: alien-dreams-free-the-alien
+title: Free the Alien
+aka:
+  - alien rescue
+  - alien facility
+  - secret alien lab
+type: task
+requires:
+  - mission: alien-dreams-dream-puzzle
+    source: https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+    note: VGC says the dream's clues lead to the real facility.
+start:
+  - do: Get into the compound (ram or shoot the gate, or jump the wire in a big vehicle), open the door with the dream's keypad code, then repeat the light panel and the milk to free the alien and carry it out
+    where: Underground facility south of Hamlet
+    source: https://www.ofzenandcomputing.com/gta-6-alien-dreams-quest/
+    note: Beebom and Ofzen put it under South Point Airfield; VGC in the Pelican Valley swamp, west of the road from Key Lento over the Shoeless Keys.
+cutoff:
+  never: true
+  source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  note: games.gg says the questline doesn't disappear when Chapter 3 ends, and Playday lists it among things to do in Chapter 5.
+notes: The last of three parts. The reward is a permanent increase to maximum Health, Stamina and Focus. VGC and Playday say both protagonists get it; Ofzen says only the abducted one does.
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+  - https://www.ofzenandcomputing.com/gta-6-alien-dreams-quest/
+  - https://playday.one/2026/11/23/gta-6-alien-quest-walkthrough/
+  - https://beebom.com/gta-6-alien-dreams-quest-permanent-stat-buffs/
+  - https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/

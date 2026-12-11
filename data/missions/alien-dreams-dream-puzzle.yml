@@ -1,0 +1,30 @@
+id: alien-dreams-dream-puzzle
+title: Solve the Alien Dream
+aka:
+  - alien dream puzzle
+  - UFO dream
+type: task
+requires:
+  - mission: alien-dreams
+    source: https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/
+    note: KeenGamer, VGC and Playday say the dream comes when you next sleep at a safehouse as the character who was abducted.
+start:
+  - do: Sleep at a safehouse as the character who was abducted
+    source: https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+  - do: Crouch through the egg corridor without breaking any, examine the Earth to see where the facility is, and read the keypad code from the lines above its keys
+    source: https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+    note: Ofzen says the code is generated for each save, so the codes guides quote (2431, 3142) may not work for you.
+  - do: Turn all four lights of the panel red, then press the second and fourth buttons to turn them blue. At the three doors, take the milk from the left one to the machine behind the right one; the middle one is radioactive
+    source: https://www.ofzenandcomputing.com/gta-6-alien-dreams-quest/
+    note: Playday gives a longer panel sequence that ends with a lever; Ofzen says there's no lever in that room.
+cutoff:
+  never: true
+  source: https://games.gg/grand-theft-auto-vi/guides/all-chapter-3-missables-in-gta-6/
+  note: games.gg says the questline doesn't disappear when Chapter 3 ends.
+notes: The second of three parts. Note the facility's location and the keypad code; the rescue needs both.
+sources:
+  - https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/
+  - https://www.ofzenandcomputing.com/gta-6-alien-dreams-quest/
+  - https://playday.one/2026/11/23/gta-6-alien-quest-walkthrough/
+  - https://beebom.com/gta-6-alien-dreams-quest-permanent-stat-buffs/
+  - https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/

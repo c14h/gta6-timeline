@@ -98,8 +98,11 @@ npm run dev     # build + serve site/ locally
   via `template=…&mission=…`) and "Edit it yourself" (GitHub's web editor for the entry's file). It always says a free
   GitHub account is needed and the username is public. The drawer's "Suggest edit" offers both; the sticky bar at the
   bottom opens one each.
-- A mission drawer starts with where it sits (`whereHTML`): story missions show their neighbours by number, side
-  entries in a strand (joined by undisputed side-to-side links, `strandOf`) show its steps, both with ← → buttons.
+- A mission drawer starts with where it sits (`whereHTML`): story missions show their number with ← → buttons, side
+  entries in a strand (joined by undisputed side-to-side links, `strandOf`) also list its steps.
+- Below that, each drawer section is a full-width band with a title bar (`sec()`), in four font sizes (24/15/13/12).
+  A claim's status shows as one mark (`statusTag`: a book icon for confirmed, ? disputed, ~ assumed; not ✓, which reads as done) that links to its source.
+  "Leads to" lists the next story mission(s), "Opens up" the side content it opens. Empty sections are left out; short facts (giver, characters, time…) share one "Details" band.
 - The drawer is a dialog: `openDrawer()` moves focus to its ✕ and makes the bar, `main` and the bottom bar `inert`;
   `close()` undoes that and returns focus to the opener. Open it through `openDrawer()`, never by adding `.open`.
 - The "Your progress" mission picker names missions only up to the chosen one plus 3; later ones read "Later mission".

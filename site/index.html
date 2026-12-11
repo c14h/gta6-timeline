@@ -69,7 +69,7 @@
     .nest .nest .nest { margin-left: 2px; padding-left: 6px; }
   }
   main { max-width: 980px; margin: 0 auto; padding: 8px 20px 32px; }
-  .search { position: relative; }
+  .search { position: relative; z-index: 2; } /* its suggestion list stays above the bar's switches, which are positioned too */
   .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
   .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #ff4fa333; }
   .sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: none; max-height: 340px; overflow-y: auto; box-shadow: 0 12px 30px #0008; }
@@ -181,33 +181,46 @@
 
   /* detail drawer */
   /* hidden (not just off-screen) while closed, so its old content can't be reached with Tab */
-  .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
+  .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(500px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; z-index: 20; overflow-y: auto; padding: 22px; box-shadow: -20px 0 40px #0007; }
   .drawer.open { transform: none; visibility: visible; transition: transform .2s ease; }
   /* a light dim behind the open drawer; clicking it closes the drawer, like ✕ */
   .scrim { position: fixed; inset: 0; z-index: 19; background: #0005; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .drawer.open + .scrim { opacity: 1; pointer-events: auto; }
-  .drawer h3 { margin: 4px 0 2px; font-size: 22px; }
+  /* four sizes only: 24 the title, 15 the text, 13 notes, 12 the capitalised labels */
+  .drawer h3 { margin: 4px 0 2px; font-size: 24px; line-height: 1.2; }
+  .drawer .kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); }
+  .drawer .aka { color: var(--muted); }
+  .drawer .btn { font-size: 15px; }
   .drawer .close { float: right; }
-  .drawer dl { margin: 16px 0; }
-  .drawer dt { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 14px; }
-  .drawer dd { margin: 4px 0 0; }
-  .drawer ul { margin: 4px 0 0; padding-left: 18px; }
-  .tag { font-size: 11px; padding: 1px 7px; border-radius: 6px; margin-left: 6px; }
-  .tag.ok { background: #2fe0d022; color: var(--teal); }
-  .tag.as { background: #6d5f8833; color: #c3b6dd; }
-  .tag.dp { background: #ff4fa322; color: var(--pink); }
-  .tag a { color: inherit; }
+  /* each section is a full-width band: a title bar in the lighter tone over its content in the drawer's own */
+  .sec, .where { margin: 20px -22px 0; }
+  .sec > h4, .where .wh { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; margin: 0; padding: 6px 22px;
+    background: var(--panel2); border-block: 1px solid var(--line); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .sec > .sb { padding: 12px 22px 0; }
+  .drawer ul { margin: 0; padding-left: 18px; }
+  .drawer li + li { margin-top: 8px; }
   .drawer .sub2 { color: var(--muted); font-size: 13px; }
+  .sec .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  .sec .kv dt { color: var(--muted); }
+  .sec .kv dd { margin: 0; }
+  /* a claim's status: a book confirmed, ? disputed, ~ assumed; it links to the source when there is one */
+  .mk { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; vertical-align: 1px;
+    font: 700 12px/1 var(--font); text-decoration: none; }
+  .mk.ok { background: #2fe0d022; color: var(--teal); }
+  .mk.dp { background: #ff4fa322; color: var(--pink); }
+  .mk.as { background: #6d5f8833; color: #c3b6dd; }
+  a.mk:hover, a.mk:focus-visible { outline: 1px solid currentColor; }
+  .srcs { margin: 0; overflow-wrap: anywhere; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .sec:last-of-type + .actions { margin-top: 24px; }
   .actions a { text-decoration: none; }
   /* top of the drawer: where this mission sits (story neighbours, or the steps of a side strand), with ← → */
-  .where { margin: 14px 0 0; padding: 10px 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
-  .where .wh { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
   .where .nav { display: flex; gap: 6px; }
-  .where .nav .btn { padding: 3px 12px; font-size: 15px; line-height: 1.2; }
+  .where .nav .btn { padding: 2px 12px; line-height: 1.2; }
   .where .nav .btn:disabled { opacity: .3; cursor: default; border-color: var(--line); }
-  .where ol { list-style: none; margin: 8px 0 0; padding: 0; }
-  .where li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; font-size: 14px; color: var(--muted); }
+  .where ol { list-style: none; margin: 0; padding: 10px 22px 0; }
+  .where li { display: flex; gap: 10px; align-items: baseline; padding: 2px 0; font-size: 13px; color: var(--muted); }
+  .where li + li { margin-top: 0; }
   .where li .n { flex: none; min-width: 2.4em; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
   .where li.cur { color: var(--text); }
   .where li.cur .n { color: var(--pink); }
@@ -343,9 +356,19 @@
   const unlocksOf = id => unlocksBy.get(id) || [];
   const itemMasked = iid => { const by = unlockedBy.get(iid) || []; return by.length > 0 && by.every(mid => masked(M.get(mid))); };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const statusTag = (st, src) => { const cls = st === "confirmed" ? "ok" : st === "disputed" ? "dp" : "as"; return `<span class="tag ${cls}">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${st}</a>` : st}</span>`; };
+  // a claim's status as one mark (a book: confirmed by a source; ? disputed; ~ assumed), linking to its source when it
+  // has one. Not a ✓, which reads as "done" (the personal tracker uses ✓ for that).
+  const BOOK = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 4c-1.6-1.2-3.6-1.5-6-1.2v9.6c2.4-.3 4.4 0 6 1.2 1.6-1.2 3.6-1.5 6-1.2V2.8c-2.4-.3-4.4 0-6 1.2zM8 4v9.6"/></svg>`;
+  const MARK = { confirmed: ["ok", BOOK, "Confirmed"], disputed: ["dp", "?", "Disputed"], assumed: ["as", "~", "Assumed"] };
+  const statusTag = (st, src) => {
+    const [cls, ic, word] = MARK[st] || MARK.assumed, t = src ? `${word}, open the source` : word;
+    return src ? `<a class="mk ${cls}" href="${esc(src)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ic}</a>`
+      : `<span class="mk ${cls}" role="img" title="${t}" aria-label="${t}">${ic}</span>`;
+  };
+  // a drawer section: a band with a title bar
+  const sec = (title, body) => `<section class="sec"><h4>${title}</h4><div class="sb">${body}</div></section>`;
   const chapShort = c => chapName(c).split(" · ")[0];
-  const sourceList = srcs => `<ul>${(srcs || []).map(s => `<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ""))}</a></li>`).join("")}</ul>`;
+  const sourceList = srcs => `<p class="srcs">${(srcs || []).map(s => `<a href="${esc(s)}" target="_blank" rel="noopener" title="${esc(s)}">${esc(new URL(s).hostname.replace(/^www\./, ""))}</a>`).join(" · ")}</p>`;
   // where localStorage throws (a sandboxed iframe) the values live in memory until reload, so the pickers still work
   const mem = new Map();
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return mem.has(k) ? mem.get(k) : null; } }, set(k, v) { mem.set(k, v); try { localStorage.setItem(k, v); } catch {} } };
@@ -1018,11 +1041,11 @@
     const m = M.get(id), name = x => esc(masked(M.get(x)) ? "Hidden mission" : M.get(x).title);
     const go = (x, label, what) => `<button class="btn"${x ? ` data-goto="${x}" title="${what}: ${name(x)}"` : " disabled"} aria-label="${what}">${label}</button>`;
     const row = (n, xs) => `<li${xs.includes(id) ? ` class="cur"` : ""}><span class="n">${n}</span><span>${xs.map(x => x === id ? `<b>${esc(M.get(x).title)}</b>` : `<button class="linkbtn" data-goto="${x}">${name(x)}</button>`).join(" · ")}${xs.length > 1 ? ` <span class="sub2">· any order</span>` : ""}</span></li>`;
-    const box = (head, prev, next, rows) => `<div class="where"><div class="wh"><span>${head}</span><span class="nav">${go(prev, "←", "Previous")}${go(next, "→", "Next")}</span></div><ol>${rows.join("")}</ol></div>`;
+    const box = (head, prev, next, rows) => `<div class="where"><div class="wh"><span>${head}</span><span class="nav">${go(prev, "←", "Previous")}${go(next, "→", "Next")}</span></div>${rows.length ? `<ol>${rows.join("")}</ol>` : ""}</div>`;
+    // the story is one line, so arrows are enough; a side strand can branch, so it lists its steps
     if (m.type === "story") {
       const j = storyAll.findIndex(s => s.id === id);
-      return box(`Story · #${m.order} of ${storyAll.length}`, storyAll[j - 1]?.id, storyAll[j + 1]?.id,
-        storyAll.slice(Math.max(0, j - 2), j + 3).map(s => row(`#${s.order}`, [s.id])));
+      return box(`Story · #${m.order} of ${storyAll.length}`, storyAll[j - 1]?.id, storyAll[j + 1]?.id, []);
     }
     const st = strandOf.get(id); if (!st) return "";
     const k = st.steps.findIndex(xs => xs.includes(id)), before = st.steps[k - 1] || [], after = st.steps[k + 1] || [];
@@ -1052,31 +1075,32 @@
       ...(m.gates || []).map(g => `<li>${esc(g.event)} ${statusTag(g.status, g.source)}${noteHTML(g.note)}</li>`),
     ];
     drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
-      <div class="m" style="color:var(--pink);font-size:12px;letter-spacing:.1em;text-transform:uppercase">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
+      <div class="kicker">${esc(chapName(m.chapter))}${m.order ? ` · #${m.order}` : ""} · ${esc(m.type)}</div>
       <h3>${esc(m.title)}</h3>
-      ${m.aka?.length ? `<div style="color:var(--muted)">also: ${m.aka.map(esc).join(", ")}</div>` : ""}
+      ${m.aka?.length ? `<div class="aka">also: ${m.aka.map(esc).join(", ")}</div>` : ""}
       ${whereHTML(id)}
-      <dl>
-        ${m.objectives?.length ? `<dt>Starts with objective</dt><dd>${m.objectives.map(esc).join(" / ")}</dd>` : ""}
-        ${cut ? `<dt>⏳ Available</dt><dd>${cut.claims
+        ${cut ? sec("⏳ Available", cut.claims
           ? `<ul>${cut.claims.map(c => `<li>${cutWhen({ ...c, id: cut.id })}${!c.never && c.until === cut.until && c.at === cut.at && c.status === cut.status ? " <b>← safest deadline</b>" : ""} ${statusTag(c.status, c.source)}${cutNote(c)}</li>`).join("")}</ul>`
-          : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${cutNote(cut)}`}</dd>`
-        : m.type === "story" ? "" : `<dt>Available</dt><dd>From ${esc(limitLabel(m.chapter))} on · ${m.open
+          : `${cutWhen(cut)} ${statusTag(cut.status, cut.source)}${cutNote(cut)}`)
+        : m.type === "story" ? "" : sec("Available", `From ${esc(limitLabel(m.chapter))} on · ${m.open
           ? `<b class="okline">not missable</b> ${statusTag(m.open.status, m.open.source)}${noteHTML(m.open.note)}${m.open.claims ? `<ul>${m.open.claims.filter(c => !c.never).map(c => `<li>${cutWhen({ ...c, id })} ${statusTag(c.status, c.source)}${cutNote(c)}</li>`).join("")}</ul>` : ""}`
-          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <button class="linkbtn" data-contrib="both" data-mission="${id}">Tell us</button>.</span>`}</dd>`}
+          : `no known deadline<br><span class="sub2">Nobody has reported it closing. Seen it disappear? <button class="linkbtn" data-contrib="both" data-mission="${id}">Tell us</button>.</span>`}`)}
         ${(() => { const d = dueOf(id); if (!d) return ""; const li = l => `<ul>${l.map(x => `<li>${mlink(x)}</li>`).join("")}</ul>`;
-          return `<dt>⏳ Do these first</dt><dd>${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${li(d.start)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${li(d.finish)}` : ""}</dd>`; })()}
-        <dt>Requires</dt><dd>${reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)"}</dd>
-        ${m.start?.length ? `<dt>How to start</dt><dd><ul>${m.start.map(s => `<li>${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` <span class="tag ok"><a href="${esc(s.source)}" target="_blank" rel="noopener">source</a></span>` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}</li>`).join("")}</ul></dd>` : ""}
-        ${m.conditions?.time ? `<dt>When</dt><dd>${esc(m.conditions.time)}</dd>` : ""}
-        ${m.giver ? `<dt>Given by</dt><dd>${esc(m.giver)}</dd>` : ""}
-        ${m.conditions?.characters?.length ? `<dt>Playable as</dt><dd>${m.conditions.characters.map(esc).join(", ")}</dd>` : ""}
-        <dt>Leads to</dt><dd>${next.length ? `<ul>${next.map(e => `<li>${mlink(e.to)}</li>`).join("")}</ul>` : "—"}</dd>
-        ${un.length ? `<dt>Unlocks</dt><dd><ul>${un.map(u => `<li><button class="linkbtn" data-unlock="${u}">${esc(itemMasked(u) ? "Hidden item" : I.get(u).name)}</button></li>`).join("")}</ul></dd>` : ""}
-        ${m.missable ? `<dt>Missable</dt><dd>${esc(m.missable === true ? "Yes" : m.missable)}</dd>` : ""}
-        ${m.notes ? `<dt>Notes</dt><dd>${esc(m.notes)}</dd>` : ""}
-        <dt>Sources</dt><dd>${sourceList(m.sources)}</dd>
-      </dl>
+          return sec("⏳ Do these first", `${d.start.length ? `<span class="sub2">Gone once this mission starts:</span>${li(d.start)}` : ""}${d.finish.length ? `<span class="sub2">Gone once this mission is finished:</span>${li(d.finish)}` : ""}`); })()}
+        ${sec("Requires", reqs.length ? `<ul>${reqs.join("")}</ul>` : "Nothing (start of the game or available any time)")}
+        ${m.start?.length ? sec("How to start", `<ul>${m.start.map(s => `<li>${s.do ? esc(s.do) : ""}${s.do && s.where ? " — " : ""}${s.where ? [].concat(s.where).map(esc).join(" or ") : ""}${s.source ? ` ${statusTag("confirmed", s.source)}` : ""}${s.note ? `<br><span class="sub2">${esc(s.note)}</span>` : ""}</li>`).join("")}</ul>`) : ""}
+        ${(() => { // the short facts share one band, a label beside each value
+          const kv = [["Starts with objective", m.objectives?.length && m.objectives.map(esc).join(" / ")], ["When", m.conditions?.time && esc(m.conditions.time)],
+            ["Given by", m.giver && esc(m.giver)], ["Playable as", m.conditions?.characters?.length && m.conditions.characters.map(esc).join(", ")],
+            ["Missable", m.missable && esc(m.missable === true ? "Yes" : m.missable)]].filter(([, v]) => v);
+          return kv.length ? sec("Details", `<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`) : ""; })()}
+        ${(() => { // the next story mission(s), then the side content this one opens up
+          const list = es => `<ul>${es.map(e => `<li>${mlink(e.to)}</li>`).join("")}</ul>`;
+          const st = next.filter(e => M.get(e.to).type === "story"), side = next.filter(e => M.get(e.to).type !== "story");
+          return (st.length ? sec("Leads to", list(st)) : "") + (side.length ? sec("Opens up", list(side)) : ""); })()}
+        ${un.length ? sec("Unlocks", `<ul>${un.map(u => `<li><button class="linkbtn" data-unlock="${u}">${esc(itemMasked(u) ? "Hidden item" : I.get(u).name)}</button></li>`).join("")}</ul>`) : ""}
+        ${m.notes ? sec("Notes", esc(m.notes)) : ""}
+        ${sec("Sources", sourceList(m.sources))}
       <div class="actions">
         <button class="btn" data-path="${id}">Show path here</button>
         <button class="btn" data-contrib="both" data-mission="${id}">✎ Suggest edit</button>
@@ -1093,10 +1117,10 @@
     shownId = null;
     const it = I.get(iid), by = unlockedBy.get(iid) || [];
     drawer.innerHTML = `<button class="btn close" aria-label="Close">✕</button>
-      <div class="m" style="color:var(--amber);font-size:12px;letter-spacing:.1em;text-transform:uppercase">${esc(it.kind)}</div>
+      <div class="kicker" style="color:var(--amber)">${esc(it.kind)}</div>
       <h3>${esc(it.name)}</h3>${it.notes ? `<p>${esc(it.notes)}</p>` : ""}${it.missable ? `<p style="color:var(--amber)">⏳ Missable: ${esc(it.missable)}</p>` : ""}
-      <dl><dt>Unlocked by</dt><dd><ul>${by.map(mid => `<li><button class="linkbtn" data-goto="${mid}">${esc(masked(M.get(mid)) ? "Hidden mission" : M.get(mid).title)}</button></li>`).join("")}</ul></dd>
-      <dt>Sources</dt><dd>${sourceList(it.sources)}</dd></dl>
+      ${sec("Unlocked by", `<ul>${by.map(mid => `<li><button class="linkbtn" data-goto="${mid}">${esc(masked(M.get(mid)) ? "Hidden mission" : M.get(mid).title)}</button></li>`).join("")}</ul>`)}
+      ${sec("Sources", sourceList(it.sources))}
       <div class="actions"><button class="btn" data-unlock="${iid}">Show path here</button>
       <button class="btn" data-contrib="both" data-item="${iid}">✎ Suggest edit</button></div>`;
     openDrawer();

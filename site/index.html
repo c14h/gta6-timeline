@@ -144,6 +144,7 @@
   .spine { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .lane:not(.single) .spine .node { width: 100%; min-width: 0; max-width: 300px; }
   /* story missions with no order between them: one dashed block, so they don't read as a sequence */
+  .together > .outdot { position: absolute; z-index: 2; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; } /* see drawEdges */
   .together { position: relative; width: 100%; max-width: 318px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 8px 8px; border: 1px dashed #2fe0d066; border-radius: 16px; background: linear-gradient(#2fe0d00a, #2fe0d00a), var(--bg); z-index: 1; }
   .lane.single .together { max-width: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .together .tg { position: absolute; top: 6px; left: 12px; font-size: 11px; letter-spacing: .04em; color: var(--teal); }
@@ -814,7 +815,8 @@
     tree.querySelectorAll("[data-item]").forEach(el => pos.set("item:" + el.dataset.item, el.getBoundingClientRect()));
     tree.querySelectorAll("[data-ids]").forEach(el => { const r = el.getBoundingClientRect(); el.dataset.ids.split(" ").forEach(id => pos.set(id, r)); });
     const at = (id, end) => pos.get(id) || pos.get(end ? "runend:" + id : "run:" + id);
-    const strokeOf = cls => cls === "as" ? `stroke="#9584b3" stroke-dasharray="5 5"` : cls === "dp" ? `stroke="#ff4fa3" stroke-dasharray="2 5" stroke-linecap="round"` : cls === "it" ? `stroke="#ffb347"` : `stroke="#2fe0d0"`;
+    const colorOf = cls => cls === "as" ? "#9584b3" : cls === "dp" ? "#ff4fa3" : cls === "it" ? "#ffb347" : "#2fe0d0";
+    const strokeOf = cls => `stroke="${colorOf(cls)}"` + (cls === "as" ? ` stroke-dasharray="5 5"` : cls === "dp" ? ` stroke-dasharray="2 5" stroke-linecap="round"` : "");
     // a story line: straight down out of one card into the next
     const line = (a, b, cls) => {
       if (!a || !b) return "";
@@ -842,6 +844,15 @@
     const spineNode = tree.querySelector(".spine .node:not(.collapsed)"), spineX = spineNode ? spineNode.getBoundingClientRect().left + spineNode.getBoundingClientRect().width / 2 - box.left : null;
     const pathTag = (d, cls) => `<path d="${d}" fill="none" stroke-width="2" stroke-opacity=".6" ${strokeOf(cls)}/>`;
     const side = (d, cls) => p += pathTag(d, cls);
+    // a side line out of a story card: sideways from its right edge. Inside an "Any order" box the line would seem to
+    // come from the box, so a dot on the card's edge shows which mission it leaves from. The box is opaque and covers
+    // the svg, so the dots are elements in the box (.outdot), placed below.
+    const dots = new Map();
+    const fromCard = (a, ar, x2, y2, cls) => {
+      const x1 = ar.right - box.left, y1 = ar.top + Math.min(ar.height / 2, 30) - box.top;
+      side(hcurve(x1, y1, x2, y2), cls);
+      if (grp.has(a) && !dots.has(a)) dots.set(a, { x: ar.right, y: y1 + box.top, color: colorOf(cls) });
+    };
     // under a parent side entry: an elbow down the parent's left edge (o = the origin of the coordinates)
     const elbow = (el, o) => {
       const c = el.getBoundingClientRect(), pEl = el.parentElement.parentElement.parentElement.querySelector(":scope > [data-id]"), pr = pEl.getBoundingClientRect();
@@ -880,11 +891,10 @@
         const a = anchorOf(id).parent, s = holder.closest(".lane").querySelector(":scope > .spine > *").getBoundingClientRect();
         const sx = s.left + s.width / 2 - box.left, sb = s.bottom - box.top;
         if (y2 > sb + 12) { side(`M${sx},${sb} V${y2 - 10} Q${sx},${y2} ${sx + 10},${y2} H${x2}`, styleOf(a, id)); return; }
-        const ar = pos.get(a) || s;
-        side(hcurve(ar.right - box.left, ar.top + Math.min(ar.height / 2, 30) - box.top, x2, y2), styleOf(a, id));
+        fromCard(a, pos.get(a) || s, x2, y2, styleOf(a, id));
       } else {                                            // beside its story mission
         const a = anchorOf(id).parent, ar = pos.get(a); if (!ar) return;
-        side(hcurve(ar.right - box.left, ar.top + Math.min(ar.height / 2, 30) - box.top, x2, y2), styleOf(a, id));
+        fromCard(a, ar, x2, y2, styleOf(a, id));
       }
     });
     for (const e of G.itemEdges) if (items.includes(e.to)) p += line(any.get(e.from) || at(e.from, true), pos.get("item:" + e.to), "it");
@@ -906,6 +916,14 @@
       s2.setAttribute("width", sc.scrollWidth); s2.setAttribute("height", sc.scrollHeight); s2.innerHTML = q;
       edgeHint(sc);
     });
+    tree.querySelectorAll(".together > .outdot").forEach(d => d.remove());
+    for (const [a, d] of dots) {
+      const g = tree.querySelector(`.together > [data-id="${a}"]`)?.parentElement; if (!g) continue;
+      const r = g.getBoundingClientRect(), i = document.createElement("i");
+      i.className = "outdot"; i.setAttribute("aria-hidden", "true");
+      i.style.cssText = `left:${d.x - r.left - 4}px;top:${d.y - r.top - 4}px;background:${d.color}`;
+      g.append(i);
+    }
     svg.setAttribute("width", box.width); svg.setAttribute("height", box.height);
     svg.innerHTML = p;
   }

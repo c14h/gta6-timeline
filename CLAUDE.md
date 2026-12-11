@@ -55,7 +55,8 @@ npm run dev     # build + serve site/ locally
   (or a hidden-content note when "Your progress" is Chapter 1 or earlier).
 - Tree layout: story missions form a spine on the left, layered by longest path. Runs of three or more plain
   assumed story missions are folded. Story missions in the same layer (none needs the others) sit in one dashed
-  "Any order" block, and lines between rows go to and from the block, one per pair. Each side entry is placed in a branch lane next to the requirement
+  "Any order" block, and lines between rows go to and from the block, one per pair. A side line leaving a card in the block
+  gets a dot on that card's edge (`.outdot`, an element: the block is opaque and covers the svg). Each side entry is placed in a branch lane next to the requirement
   that comes latest in the story (see `anchorOf`; between two side requirements at the same point, the deeper one). In tree views each chapter's side column opens with an "Optional missions" header (`.opthead`); its Hide button
   hides all side content in every chapter (`hideOpt`, `hideOptional` in localStorage), leaving one `.optpill` with the
   count per chapter. Path views keep the plain "Available once Chapter N begins" label and never hide.

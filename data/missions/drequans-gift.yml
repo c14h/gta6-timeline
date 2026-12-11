@@ -13,9 +13,10 @@ start:
     where: Alley behind the Pay 'n' Spray, La Perle
     source: https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/
 cutoff:
-  chapter: 5
+  mission: sunset
+  at: start
   source: https://beebom.com/gta-6-chapter-4-missables-items/
-  note: Beebom lists it among the things to do before Chapter 4 ends. GTA6House says to register the bike before then (taking the Y Hotel ticket that starts Sunset), or you lose it.
+  note: Beebom lists it among the things to do before Chapter 4 ends. GTA6House says to register the bike before then, when taking the Y Hotel ticket starts Sunset, or you lose it.
 unlocks:
   - kds-sfb-1000
 notes: The gift is a Nagasaki SFB 1000 race bike. It costs $3,150 to register and sells for $5,000 or more.

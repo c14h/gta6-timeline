@@ -18,9 +18,10 @@ start:
     where: Canal docks near the Y Hotel, Washington Beach
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
 cutoff:
-  - chapter: 5
+  - mission: sunset
+    at: start
     source: https://games.gg/grand-theft-auto-vi/guides/chapter-4-missables-and-items-gta-6/
-    note: games.gg says Chapter 4 only, and Timesaver repeats it. Metaforge advises taking it during Chapter 4 to be safe.
+    note: games.gg says Chapter 4 only, and Timesaver repeats it. Metaforge advises taking it during Chapter 4 to be safe. We read that as ending when Sunset starts, since Beebom's FAQ and GTA6House say Chapter 4 ends when you take the Y Hotel ticket that starts it.
   - never: true
     status: disputed
     source: https://playday.one/2026/11/26/gta-6-chapter-4-things-not-to-miss/
@@ -34,3 +35,4 @@ sources:
   - https://www.ign.com/wikis/gta-6/Chapter_4_Walkthrough_and_Guide
   - https://metaforge.app/gta-6/gta-6-ocean-beach-another-life-pool-day-walkthrough
   - https://metaforge.app/gta-6/gta-6-chapter-4-missables-point-of-no-return
+  - https://gta6.house/library/vehicles/nagasaki-sfb-1000

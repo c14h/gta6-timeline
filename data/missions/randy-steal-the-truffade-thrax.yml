@@ -13,9 +13,10 @@ start:
     where: Ferry from Waxman Island to Dalton Island
     source: https://metaforge.app/gta-6/gta-6-mansion-thrax-truffade-thrax-location
 cutoff:
-  - chapter: 5
+  - mission: sunset
+    at: start
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom lists the Thrax among Chapter 4 additions to the Wish List, to get before Chapter 4 ends.
+    note: Beebom lists the Thrax among Chapter 4 additions to the Wish List, to get before Chapter 4 ends. Beebom's FAQ and GTA6House say Chapter 4 ends when you take the Y Hotel ticket that starts Sunset, so that is the deadline.
   - never: true
     status: disputed
     source: https://outputlag.com/guides/gta-6-randy-wishlist-cars/
@@ -27,3 +28,4 @@ sources:
   - https://powerpyx.com/gta-6-all-strangers-freaks-side-missions
   - https://beebom.com/gta-6-chapter-4-missables-items/
   - https://outputlag.com/guides/gta-6-randy-wishlist-cars/
+  - https://gta6.house/library/vehicles/nagasaki-sfb-1000

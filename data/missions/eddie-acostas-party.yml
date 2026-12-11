@@ -16,9 +16,10 @@ start:
     where: Heathcliff Heights, Catalan Island
     source: https://etalongame.com/en/gta-6-walkthrough/
 cutoff:
-  - chapter: 5
+  - mission: sunset
+    at: start
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom says it's missable once Chapter 4 ends.
+    note: Beebom says it's missable once Chapter 4 ends. Beebom's FAQ and GTA6House say Chapter 4 ends when you take the Y Hotel ticket that starts Sunset, so that is the deadline.
   - never: true
     status: disputed
     source: https://allthings.how/gta-6-optional-missions/
@@ -33,3 +34,4 @@ sources:
   - https://etalongame.com/en/gta-6-walkthrough/
   - https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables
   - https://gta6collectiblesmap.com/articles/gta-6-chapter-4-and-5-missables
+  - https://gta6.house/library/vehicles/nagasaki-sfb-1000

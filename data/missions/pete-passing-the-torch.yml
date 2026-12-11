@@ -25,9 +25,10 @@ conditions:
 unlocks:
   - pete-hangar-kz-59
 cutoff:
-  - chapter: 5
+  - mission: sunset
+    at: start
     source: https://beebom.com/gta-6-chapter-4-missables-items/
-    note: Beebom's table gives Pilot Pete's questline the deadline "before Chapter 4 ends", and games.gg says to finish his questline during the chapter. AllThingsHow still lists later Pete jobs as optional in Chapter 5.
+    note: Beebom's table gives Pilot Pete's questline the deadline "before Chapter 4 ends", and games.gg says to finish his questline during the chapter. AllThingsHow still lists later Pete jobs as optional in Chapter 5. Beebom's FAQ and GTA6House say Chapter 4 ends when you take the Y Hotel ticket that starts Sunset, so that is the deadline.
   - never: true
     status: disputed
     source: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
@@ -44,3 +45,4 @@ sources:
   - https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return
   - https://metaforge.app/gta-6/gta-6-the-last-mile-passing-the-torch-walkthrough
   - https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide
+  - https://gta6.house/library/vehicles/nagasaki-sfb-1000

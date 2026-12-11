@@ -849,6 +849,7 @@
     };
     tree.querySelectorAll(".branches .br > [data-id], .branches .br > [data-gid]").forEach(el => {
       const id = el.dataset.id || el.dataset.gid, c = el.getBoundingClientRect(), sc = el.closest(".mcols");
+      if (!c.width) return; // hidden with CSS (a user style can hide cards): no line to it
       const br = el.parentElement;
       // in a merge block only the cards on its left get a line from outside; the rest is drawn in the block (below)
       if (sc && !br.parentElement.classList.contains("mpar")) return;
@@ -893,13 +894,14 @@
       const r0 = sc.getBoundingClientRect(), o = { x: r0.left - sc.scrollLeft, y: r0.top }; let q = "";
       sc.querySelectorAll(":scope > .mkid > .br > [data-id]").forEach(el => {
         const k = el.getBoundingClientRect(), kid = el.dataset.id, a = anchorOf(kid);
+        if (!k.width) return;
         for (const pid of [a.parent, ...a.also]) {
           const pe = sc.querySelector(`:scope > .mpar > .br > [data-id="${pid}"]`); if (!pe) continue;
-          const r = pe.getBoundingClientRect();
+          const r = pe.getBoundingClientRect(); if (!r.width) continue;
           q += pathTag(hcurve(r.right - o.x, r.top + Math.min(r.height / 2, 30) - o.y, k.left - o.x, k.top + 22 - o.y), styleOf(pid, kid));
         }
       });
-      sc.querySelectorAll(".nest > .br > [data-id]").forEach(el => { q += elbow(el, o); });
+      sc.querySelectorAll(".nest > .br > [data-id]").forEach(el => { if (el.getBoundingClientRect().width) q += elbow(el, o); });
       const s2 = sc.querySelector(":scope > svg.medges");
       s2.setAttribute("width", sc.scrollWidth); s2.setAttribute("height", sc.scrollHeight); s2.innerHTML = q;
       edgeHint(sc);

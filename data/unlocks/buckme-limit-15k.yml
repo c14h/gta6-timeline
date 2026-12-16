@@ -1,0 +1,8 @@
+id: buckme-limit-15k
+name: "BuckMe limit: $15,000"
+kind: feature
+notes: "The starting checking limit, once Buck Me sets up the account. Each higher limit comes with the main story (Vice, KeenGamer); saving more in Family Savings doesn't raise it on its own (GTA EXP)."
+sources:
+  - https://www.vice.com/en/article/gta-6-how-to-increase-bank-limit/
+  - https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/
+  - https://meowdb.com/gta6/buckme

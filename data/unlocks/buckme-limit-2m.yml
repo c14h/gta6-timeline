@@ -1,0 +1,9 @@
+id: buckme-limit-2m
+name: "BuckMe limit: $2,000,000 (Premium / Black)"
+kind: feature
+notes: "Arrives on its own as Chapter 4 begins, even without the $500,000 Family Savings goal (Vice, KeenGamer, GTA EXP). The app calls it Premium, BuckMe's message a Black Checking Account (meowdb). No higher limit exists."
+sources:
+  - https://www.vice.com/en/article/gta-6-how-to-increase-bank-limit/
+  - https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/
+  - https://gtaexp.com/guides/guides/gta-6-buckme-app
+  - https://meowdb.com/gta6/buckme

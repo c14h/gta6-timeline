@@ -5,6 +5,8 @@ requires:
   - mission: breakfast-run
     source: https://www.powerpyx.com/gta-6-coffee-break-walkthrough/
     note: Starts straight after Breakfast Run.
+unlocks:
+  - buckme-limit-100k
 sources:
   - https://bloxodes.com/wiki/gta-6/story-missions
   - https://www.powerpyx.com/gta-6-coffee-break-walkthrough/

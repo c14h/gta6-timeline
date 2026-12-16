@@ -1,0 +1,9 @@
+id: buckme-limit-500k
+name: "BuckMe limit: $500,000 (Gold)"
+kind: feature
+notes: "Vice and KeenGamer give it after Credit Check, and meowdb's players say the same. Reaching the $100,000 Family Savings goal earlier doesn't raise it (GTA EXP: a savings target doesn't skip the story step). BuckMe texts you when the new limit is approved, and it applies at once (KeenGamer)."
+sources:
+  - https://www.vice.com/en/article/gta-6-how-to-increase-bank-limit/
+  - https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/
+  - https://meowdb.com/gta6/buckme
+  - https://gtaexp.com/guides/guides/gta-6-buckme-app

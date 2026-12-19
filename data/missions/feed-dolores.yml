@@ -1,0 +1,27 @@
+id: feed-dolores
+title: Feed Dolores
+aka:
+  - Dolores the snake
+  - Delores
+type: task
+requires:
+  - mission: gone-fishing
+    source: https://allthings.how/gta-6-dolores-snake-how-to-feed/
+    note: All Things How says you first get into the house at the end of Gone Fishing.
+start:
+  - do: Walk up to the glass tank in the kitchen and press Triangle / Y at "Feed Dolores"
+    where: Jason's house, Key Lento
+    source: https://allthings.how/gta-6-dolores-snake-how-to-feed/
+conditions:
+  characters:
+    - Jason
+cutoff:
+  mission: tourist-trap
+  at: start
+  status: assumed
+  note: GamingProMax says the tank is destroyed when the house burns at the end of Chapter 1, and that Dolores (who survives, under the back stairs) can't be fed after that. Tourist Trap already keeps you away from Key Lento, as with Shirley's Rum, so we take that as the last chance.
+notes: "Gives Jason a small Focus boost: +3% on GamingProMax's screenshot, an unknown amount per GameRiv. No guide calls it permanent or lists it with the permanent upgrades. Guides disagree on whether feeding her again helps: GameRiv says you can, GamingProMax says don't count on it, and All Things How says the prompt goes away after a feed."
+sources:
+  - https://gameriv.com/gta-6-how-to-get-a-free-focus-boost-by-feeding-dolores-the-snake/
+  - https://allthings.how/gta-6-dolores-snake-how-to-feed/
+  - https://gamingpromax.com/gta-6-delores-the-snake/

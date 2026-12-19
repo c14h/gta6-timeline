@@ -1,0 +1,19 @@
+id: save-the-injured-hunter
+title: Save the Injured Hunter
+aka:
+  - Injured hunter
+  - Todd the hunter
+type: encounter
+requires:
+  - chapter: 1
+    status: assumed
+    note: GameRiv calls it a random roadside event you can find relatively early, without naming a chapter.
+start:
+  - do: Listen for a gunshot and look for two hunters by the road. Fetch their pickup, drive the injured one to the hospital and stop at the emergency entrance. If they aren't there, leave and come back later
+    where: Dirt roads south of Hamlet, around Grassrivers
+    source: https://gameriv.com/gta-6-how-to-get-the-hunters-secret-sniper-rifle-by-saving-an-injured-npc/
+unlocks:
+  - hunters-laird-350
+notes: "GameRiv says the rescue gives +3% Focus, reportedly for good; no other guide lists it. Killing the hunters for the rifle skips the rescue and may lose the Focus boost (GameRiv). The hunter is reportedly named Todd."
+sources:
+  - https://gameriv.com/gta-6-how-to-get-the-hunters-secret-sniper-rifle-by-saving-an-injured-npc/

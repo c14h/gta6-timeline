@@ -1,0 +1,24 @@
+id: iguana-shooting-contest
+title: Iguana Shooting Contest
+aka:
+  - Iguana Shooting Challenge
+  - Iguana target practice
+type: encounter
+giver: Leonida Ecological Society
+requires:
+  - chapter: 2
+    source: https://metaforge.app/gta-6/gta-6-iguana-shooting-contest
+    note: Metaforge says Chapter 2 onwards. GameRiv just says free roam, and gta6.house doesn't know yet.
+start:
+  - do: Follow the gunshots to three men practising their aim, join their target practice, then take the $250 bet and shoot more iguanas than they do
+    where: Woods by a road construction site, east of Port Gellhorn
+    source: https://gameriv.com/gta-6-permanent-stat-upgrades/
+    note: gta6.house places them in Port Gellhorn and calls them ecologists.
+conditions:
+  time: Daytime (Metaforge)
+notes: "Win it for a permanent max Focus boost (GameRiv, gta6.house, Six Stars Wanted, Metaforge); losing gives nothing. Guides differ on the cash: $250 (GameRiv, gta6.house) or $1,000 (Metaforge). No map marker."
+sources:
+  - https://gameriv.com/gta-6-permanent-stat-upgrades/
+  - https://gta6.house/guides/gta-6-permanent-stat-upgrades-health-stamina-focus
+  - https://sixstarswanted.games/guides/permanent-stat-boosts/
+  - https://metaforge.app/gta-6/gta-6-iguana-shooting-contest

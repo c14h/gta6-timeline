@@ -1,0 +1,19 @@
+id: mill-station-experimental-drug
+title: Find the Experimental Drug
+aka:
+  - Mill Station Radar Base
+  - Experimental injection
+type: encounter
+requires:
+  - chapter: 1
+    status: assumed
+    note: GameRiv says free roam and gta6.house doesn't know yet; no guide names a chapter or mission.
+start:
+  - do: Get in through the open roof hatch, deal with the guards, and take the drug from the metal table in the room with the operating chair
+    where: Mill Station Radar Base, Grassrivers, north of Watson Bay
+    source: https://gameriv.com/gta-6-permanent-stat-upgrades/
+    note: gta6.house describes a guarded compound west of Grass Rivers, Marina County, with the drug in a locker in the main building.
+notes: "Gives a permanent max Health boost (GameRiv, gta6.house). Guides differ on the rest of the loot: a Hostile Super400 shotgun and a safe (GameRiv) or cash in the locker (gta6.house). No map marker."
+sources:
+  - https://gameriv.com/gta-6-permanent-stat-upgrades/
+  - https://gta6.house/guides/gta-6-permanent-stat-upgrades-health-stamina-focus

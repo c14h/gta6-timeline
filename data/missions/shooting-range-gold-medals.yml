@@ -1,0 +1,23 @@
+id: shooting-range-gold-medals
+title: Shooting Range Gold Medals
+aka:
+  - The Shootist
+type: activity
+requires:
+  - chapter: 2
+    status: assumed
+    note: PowerPyx and Timesaver give no story gate. Our guess, because Rodgers Ranch is in Kelly County, where other side content starts in Chapter 2.
+start:
+  - do: Buy a $5 Waiver Pass from the clerk. Only 3 of the 6 challenges are open at first, and each one you play opens a linked one
+    where: Rodgers Ranch & Shooting Range, northeast of Port Gellhorn, Kelly County (24 golds); Griffin Shooting Range, northwest Vice City near the Black Eagle Ammu-Nation (18 golds)
+    source: https://powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges
+cutoff:
+  never: true
+  source: https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap
+  note: PowerPyx lists the ranges as not missable.
+notes: "Gold on every course at a range raises max Focus for good, once per range (gta6.house; GameRiv says the same without a count). All 42 golds give The Shootist trophy and count toward 100% (PowerPyx). Weapons can be rented for $10."
+sources:
+  - https://powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges
+  - https://timesaver.gg/blog/gta-6-shooting-range
+  - https://gta6.house/guides/gta-6-permanent-stat-upgrades-health-stamina-focus
+  - https://gameriv.com/gta-6-permanent-stat-upgrades/
